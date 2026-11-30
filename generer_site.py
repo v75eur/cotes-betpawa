@@ -87,10 +87,15 @@ def iso_jour(ddmm, auj):
     return d if d >= auj else None
 
 
+PREMIERES_DIVISIONS = {
+    "England": {"premier league"}, "Spain": {"laliga", "la liga"}, "Italy": {"serie a"},
+    "Germany": {"bundesliga"}, "France": {"ligue 1"}}
+
+
 def code_modele(ligue):
     pays, _, nom = ligue.partition(" / ")
     code = CODES.get(pays)
-    if code and not EXCLUS.search(nom or ""):
+    if code and nom.strip().lower() in PREMIERES_DIVISIONS.get(pays, ()):
         return code
     return None
 
