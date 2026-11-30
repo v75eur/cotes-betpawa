@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classements - Radar BetPawa</title>
+<meta name="description" content="Classements des 5 grands championnats, mis à jour automatiquement. Les 6 premiers clubs en évidence.">
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--card2:#eef2f9;--line:#dde4f0;--text:#14203a;--muted:#5d6b86;--accent:#13a54a;--accent-soft:#dff5e7;--gold:#b7791f;--gold-soft:#fdf1d8;--red:#c53030;--red-soft:#fde4e4;--shadow:0 1px 2px rgba(20,32,58,.06),0 6px 18px rgba(20,32,58,.06)}
+@media (prefers-color-scheme:dark){:root{--bg:#0a1120;--card:#121b2e;--card2:#18243b;--line:#243251;--text:#e9eef9;--muted:#93a3c0;--accent:#2fd267;--accent-soft:#12331f;--gold:#f6b93b;--gold-soft:#3a2d0f;--red:#ff7b7b;--red-soft:#3b1717;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.top{background:var(--accent);color:#04210f;text-align:center;font-size:13px;font-weight:600;padding:8px 12px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+nav{display:flex;gap:8px;padding:14px 0 4px}
+nav a{flex:1;text-align:center;text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 12px;font-weight:700;font-size:14px}
+nav a.on{background:var(--accent);border-color:var(--accent);color:#04210f}
+h1{margin:14px 0 2px;font-size:24px;letter-spacing:-.3px}
+.sub{margin:0 0 10px;color:var(--muted);font-size:13.5px}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:6px 0 10px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:7px 14px;font:inherit;font-size:13.5px;cursor:pointer}
+.filters button.on{background:var(--accent);border-color:var(--accent);color:#04210f;font-weight:700}
+.chip{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--muted);margin:0 6px 6px 0}
+.chip b{color:var(--text)}
+h2{font-size:15px;margin:16px 2px 8px;color:var(--muted);letter-spacing:.3px}
+.podium{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media (min-width:640px){.podium{grid-template-columns:repeat(3,1fr)}}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:10px 12px}
+.pc.g{border-color:var(--gold);background:var(--gold-soft)}
+.pc .r{font-size:12px;color:var(--muted);font-weight:700}
+.pc .n{font-weight:800;font-size:16px;line-height:1.2;margin:2px 0}
+.pc .s{font-size:12.5px;color:var(--muted)}
+.pc .s b{color:var(--text);font-size:15px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.sc{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:520px}
+th,td{padding:9px 6px;text-align:center;border-top:1px solid var(--line);white-space:nowrap}
+th{background:var(--card2);color:var(--muted);font-weight:700;font-size:12px;border-top:0}
+td.c,th.c{text-align:left;padding-left:10px}
+td.c{font-weight:700;white-space:normal}
+td.p{font-weight:800}
+tr.t6 td:first-child{box-shadow:inset 4px 0 0 var(--accent)}
+tr.t2 td:first-child{box-shadow:inset 4px 0 0 var(--gold)}
+tr.t6 td{background:var(--accent-soft)}
+tr.t2 td{background:var(--gold-soft)}
+tr.bas td:first-child{box-shadow:inset 4px 0 0 var(--red)}
+.f{display:inline-flex;gap:3px}
+.f i{width:18px;height:18px;border-radius:5px;font-style:normal;font-size:10.5px;font-weight:800;display:grid;place-items:center;color:#fff}
+.f .V{background:#13a54a}.f .N{background:#8a94a8}.f .D{background:#c53030}
+.pos{color:var(--accent)}.neg{color:var(--red)}
+.leg{font-size:12.5px;color:var(--muted);margin:10px 2px}
+.leg span{display:inline-block;margin-right:12px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.empty{text-align:center;color:var(--muted);padding:40px 16px;background:var(--card);border:1px dashed var(--line);border-radius:16px}
+footer{padding:18px 0 40px;color:var(--muted);font-size:12.5px;text-align:center}
+</style>
+</head>
+<body>
+<div class="top">⚽ Cotes issues de <b>betPawa Bénin</b> · 🔞 Réservé aux personnes de 18 ans et plus</div>
+<div class="wrap">
+  <nav><a href="index.html">⚽ Matchs</a><a href="classement.html" class="on">🏆 Classements</a></nav>
+  <h1>🏆 Classements</h1>
+  <p class="sub">Les 5 grands championnats, recalculés automatiquement à partir des résultats.</p>
+  <div class="filters" id="lig"></div>
+  <div id="meta"></div>
+  <div id="vue"><div class="empty">⏳ Chargement…</div></div>
+  <footer>
+    <p>Classement calculé automatiquement d'après les résultats de football-data.co.uk (points, puis différence de buts, puis buts marqués). Les règles de départage propres à chaque championnat peuvent donner un ordre légèrement différent à égalité de points. Les résultats peuvent avoir un ou deux jours de retard.</p>
+    <p>🔞 Site réservé aux personnes de 18 ans et plus. Ce n'est pas un conseil de pari.</p>
+  </footer>
+</div>
+<script>
+(function(){
+  var data = null, cur = 0;
+  function el(t, c, x){ var e = document.createElement(t); if (c) e.className = c; if (x !== undefined && x !== null) e.textContent = x; return e; }
+  function sg(n){ return n > 0 ? "+" + n : String(n); }
+  function dFR(iso){ var p = iso.split("-"); return p[2] + "/" + p[1]; }
+  function forme(f){
+    var s = el("span", "f");
+    f.forEach(function(x){ s.appendChild(el("i", x, x)); });
+    return s;
+  }
+  function vue(){
+    var L = data.ligues[cur], box = document.getElementById("vue"), meta = document.getElementById("meta");
+    box.textContent = ""; meta.textContent = "";
+    [["🏟️ ", L.nb_matchs + " matchs joués"], ["📅 Dernier résultat : ", dFR(L.dernier)], ["🗓️ Saison ", data.saison]].forEach(function(a){
+      var c = el("span", "chip"); c.appendChild(document.createTextNode(a[0])); c.appendChild(el("b", null, a[1])); meta.appendChild(c);
+    });
+    box.appendChild(el("h2", null, "⭐ LES 6 PREMIERS"));
+    var pod = el("div", "podium");
+    L.clubs.slice(0, 6).forEach(function(e){
+      var c = el("div", "pc" + (e.rang <= 2 ? " g" : ""));
+      c.appendChild(el("div", "r", (e.rang === 1 ? "🥇 " : e.rang === 2 ? "🥈 " : e.rang === 3 ? "🥉 " : "") + e.rang + (e.rang === 1 ? "er" : "e")));
+      c.appendChild(el("div", "n", e.club));
+      var s = el("div", "s"); s.appendChild(el("b", null, e.pts + " pts"));
+      s.appendChild(document.createTextNode(" · " + e.j + " J · " + e.ppm.toFixed(2) + " pts/match"));
+      c.appendChild(s);
+      var f = el("div"); f.style.marginTop = "6px"; f.appendChild(forme(e.forme)); c.appendChild(f);
+      pod.appendChild(c);
+    });
+    box.appendChild(pod);
+    box.appendChild(el("h2", null, "TABLEAU COMPLET"));
+    var bx = el("div", "box"), sc = el("div", "sc"), t = el("table");
+    var th = el("tr");
+    [["#", ""], ["Club", "c"], ["Pts", ""], ["J", ""], ["V", ""], ["N", ""], ["D", ""], ["BM", ""], ["BE", ""], ["Diff", ""], ["Forme", ""]].forEach(function(h){ th.appendChild(el("th", h[1], h[0])); });
+    t.appendChild(th);
+    var n = L.clubs.length;
+    L.clubs.forEach(function(e){
+      var tr = el("tr", e.rang <= 2 ? "t2" : e.rang <= 6 ? "t6" : (e.rang > n - 3 ? "bas" : ""));
+      tr.appendChild(el("td", null, e.rang));
+      tr.appendChild(el("td", "c", e.club));
+      tr.appendChild(el("td", "p", e.pts));
+      [e.j, e.v, e.n, e.d, e.bm, e.be].forEach(function(x){ tr.appendChild(el("td", null, x)); });
+      tr.appendChild(el("td", e.diff > 0 ? "pos" : e.diff < 0 ? "neg" : "", sg(e.diff)));
+      var tf = el("td"); tf.appendChild(forme(e.forme)); tr.appendChild(tf);
+      t.appendChild(tr);
+    });
+    sc.appendChild(t); bx.appendChild(sc); box.appendChild(bx);
+    var lg = el("div", "leg");
+    [["var(--gold)", "Top 2"], ["var(--accent)", "3e à 6e"], ["var(--red)", "3 derniers"]].forEach(function(a){
+      var s = el("span"); var i = el("i"); i.style.background = a[0]; s.appendChild(i); s.appendChild(document.createTextNode(a[1])); lg.appendChild(s);
+    });
+    box.appendChild(lg);
+  }
+  function boutons(){
+    var b = document.getElementById("lig"); b.textContent = "";
+    data.ligues.forEach(function(L, i){
+      var x = el("button", i === cur ? "on" : "", L.drapeau + " " + L.nom);
+      x.onclick = function(){ cur = i; boutons(); vue(); };
+      b.appendChild(x);
+    });
+  }
+  fetch("classement.json?t=" + Date.now(), {cache: "no-store"})
+    .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(d){
+      data = d;
+      if (!d.ligues || !d.ligues.length){ document.getElementById("vue").textContent = "Aucun classement disponible pour le moment."; return; }
+      boutons(); vue();
+    })
+    .catch(function(e){ var v = document.getElementById("vue"); v.textContent = ""; v.appendChild(el("div", "empty", "Impossible de charger les classements (" + e.message + ")")); });
+})();
+</script>
+</body>
+</html>

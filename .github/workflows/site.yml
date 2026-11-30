@@ -27,6 +27,9 @@ jobs:
       - name: Mise a jour des donnees
         run: python refresh.py
 
+      - name: Classements
+        run: python classement.py
+
       - name: Install dependencies
         run: |
           pip install -r requirements.txt
