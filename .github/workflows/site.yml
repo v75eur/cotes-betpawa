@@ -1,6 +1,8 @@
 name: Site betPawa
 
 on:
+  schedule:
+    - cron: '*/15 * * * *'
   repository_dispatch:
     types: [run-cotes]
   workflow_dispatch:
