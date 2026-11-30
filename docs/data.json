@@ -1,7 +1,7 @@
 {
  "source": "betPawa Bénin",
  "jour": "Lundi 30/11/2026",
- "maj": "2026-11-30T07:04+01:00",
+ "maj": "2026-11-30T08:03+01:00",
  "mise": [
   150,
   200
@@ -18,8 +18,8 @@
    "equipe1": "Persiku Kudus",
    "equipe2": "PSMS Medan",
    "cotes_1x2": {
-    "1": 38.82,
-    "X": 13.59,
+    "1": 43.95,
+    "X": 13.67,
     "2": 1.01
    },
    "double_chance": null,
@@ -27,23 +27,23 @@
     {
      "paire": "1X",
      "total": 150,
-     "gain_min": 1358.5,
+     "gain_min": 1408.4,
      "comptes": [
       {
        "compte": 1,
-       "mise": 39,
+       "mise": 36,
        "sur": "Persiku Kudus",
-       "cote": 38.82,
-       "recu": 1514.0,
-       "gain": 1364.0
+       "cote": 43.95,
+       "recu": 1582.2,
+       "gain": 1432.2
       },
       {
        "compte": 2,
-       "mise": 111,
+       "mise": 114,
        "sur": "Nul",
-       "cote": 13.59,
-       "recu": 1508.5,
-       "gain": 1358.5
+       "cote": 13.67,
+       "recu": 1558.4,
+       "gain": 1408.4
       }
      ],
      "perte_si": "PSMS Medan",
@@ -69,26 +69,26 @@
    "equipe1": "Wales Women U19",
    "equipe2": "Israel Women U19",
    "cotes_1x2": {
-    "1": 1.69,
-    "X": 3.95,
-    "2": 3.95
+    "1": 1.88,
+    "X": 3.6,
+    "2": 3.45
    },
    "double_chance": [
     {
      "pari": "1X",
-     "cote": "1.22",
+     "cote": "1.27",
      "feu": false,
      "modele": null
     },
     {
      "pari": "X2",
-     "cote": "1.94",
+     "cote": "1.76",
      "feu": false,
      "modele": null
     },
     {
      "pari": "12",
-     "cote": "1.22",
+     "cote": "1.26",
      "feu": false,
      "modele": null
     }
@@ -97,23 +97,23 @@
     {
      "paire": "1X",
      "total": 150,
-     "gain_min": 27.4,
+     "gain_min": 33.6,
      "comptes": [
       {
        "compte": 1,
-       "mise": 105,
+       "mise": 99,
        "sur": "Wales Women U19",
-       "cote": 1.69,
-       "recu": 177.4,
-       "gain": 27.4
+       "cote": 1.88,
+       "recu": 186.1,
+       "gain": 36.1
       },
       {
        "compte": 2,
-       "mise": 45,
+       "mise": 51,
        "sur": "Nul",
-       "cote": 3.95,
-       "recu": 177.8,
-       "gain": 27.8
+       "cote": 3.6,
+       "recu": 183.6,
+       "gain": 33.6
       }
      ],
      "perte_si": "Israel Women U19",
@@ -123,23 +123,23 @@
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 146.2,
+     "gain_min": 112.8,
      "comptes": [
       {
        "compte": 1,
-       "mise": 75,
+       "mise": 73,
        "sur": "Nul",
-       "cote": 3.95,
-       "recu": 296.2,
-       "gain": 146.2
+       "cote": 3.6,
+       "recu": 262.8,
+       "gain": 112.8
       },
       {
        "compte": 2,
-       "mise": 75,
+       "mise": 77,
        "sur": "Israel Women U19",
-       "cote": 3.95,
-       "recu": 296.2,
-       "gain": 146.2
+       "cote": 3.45,
+       "recu": 265.7,
+       "gain": 115.7
       }
      ],
      "perte_si": "Wales Women U19",
@@ -149,23 +149,23 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 27.4,
+     "gain_min": 32.4,
      "comptes": [
       {
        "compte": 1,
-       "mise": 105,
+       "mise": 97,
        "sur": "Wales Women U19",
-       "cote": 1.69,
-       "recu": 177.4,
-       "gain": 27.4
+       "cote": 1.88,
+       "recu": 182.4,
+       "gain": 32.4
       },
       {
        "compte": 2,
-       "mise": 45,
+       "mise": 53,
        "sur": "Israel Women U19",
-       "cote": 3.95,
-       "recu": 177.8,
-       "gain": 27.8
+       "cote": 3.45,
+       "recu": 182.9,
+       "gain": 32.9
       }
      ],
      "perte_si": "Nul",
@@ -313,20 +313,20 @@
    "equipe1": "Sreenidi Deccan FC",
    "equipe2": "Gokulam Kerala FC",
    "cotes_1x2": {
-    "1": 2.0,
+    "1": 2.05,
     "X": 3.4,
-    "2": 3.25
+    "2": 3.15
    },
    "double_chance": [
     {
      "pari": "1X",
-     "cote": "1.30",
+     "cote": "1.31",
      "feu": false,
      "modele": null
     },
     {
      "pari": "X2",
-     "cote": "1.67",
+     "cote": "1.64",
      "feu": false,
      "modele": null
     },
@@ -341,15 +341,15 @@
     {
      "paire": "1X",
      "total": 150,
-     "gain_min": 38.0,
+     "gain_min": 40.4,
      "comptes": [
       {
        "compte": 1,
        "mise": 94,
        "sur": "Sreenidi Deccan FC",
-       "cote": 2.0,
-       "recu": 188.0,
-       "gain": 38.0
+       "cote": 2.05,
+       "recu": 192.7,
+       "gain": 42.7
       },
       {
        "compte": 2,
@@ -367,23 +367,23 @@
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 98.2,
+     "gain_min": 94.8,
      "comptes": [
       {
        "compte": 1,
-       "mise": 73,
+       "mise": 72,
        "sur": "Nul",
        "cote": 3.4,
-       "recu": 248.2,
-       "gain": 98.2
+       "recu": 244.8,
+       "gain": 94.8
       },
       {
        "compte": 2,
-       "mise": 77,
+       "mise": 78,
        "sur": "Gokulam Kerala FC",
-       "cote": 3.25,
-       "recu": 250.2,
-       "gain": 100.2
+       "cote": 3.15,
+       "recu": 245.7,
+       "gain": 95.7
       }
      ],
      "perte_si": "Sreenidi Deccan FC",
@@ -393,23 +393,23 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 35.2,
+     "gain_min": 35.8,
      "comptes": [
       {
        "compte": 1,
-       "mise": 93,
+       "mise": 91,
        "sur": "Sreenidi Deccan FC",
-       "cote": 2.0,
-       "recu": 186.0,
-       "gain": 36.0
+       "cote": 2.05,
+       "recu": 186.5,
+       "gain": 36.5
       },
       {
        "compte": 2,
-       "mise": 57,
+       "mise": 59,
        "sur": "Gokulam Kerala FC",
-       "cote": 3.25,
-       "recu": 185.2,
-       "gain": 35.2
+       "cote": 3.15,
+       "recu": 185.8,
+       "gain": 35.8
       }
      ],
      "perte_si": "Nul",
@@ -704,32 +704,32 @@
    "equipe1": "Club Libertad Asunción Reserves",
    "equipe2": "Club 2 de Mayo Reserves",
    "cotes_1x2": {
-    "1": 1.11,
-    "X": 8.0,
-    "2": 16.49
+    "1": 1.07,
+    "X": 9.72,
+    "2": 19.43
    },
    "double_chance": null,
    "paires": [
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 658.0,
+     "gain_min": 821.5,
      "comptes": [
       {
        "compte": 1,
-       "mise": 101,
+       "mise": 100,
        "sur": "Nul",
-       "cote": 8.0,
-       "recu": 808.0,
-       "gain": 658.0
+       "cote": 9.72,
+       "recu": 972.0,
+       "gain": 822.0
       },
       {
        "compte": 2,
-       "mise": 49,
+       "mise": 50,
        "sur": "Club 2 de Mayo Reserves",
-       "cote": 16.49,
-       "recu": 808.0,
-       "gain": 658.0
+       "cote": 19.43,
+       "recu": 971.5,
+       "gain": 821.5
       }
      ],
      "perte_si": "Club Libertad Asunción Reserves",
@@ -1409,9 +1409,9 @@
    "equipe1": "FC Adhyaksa Bekasi",
    "equipe2": "Semen Padang FC",
    "cotes_1x2": {
-    "1": 2.57,
-    "X": 3.2,
-    "2": 2.57
+    "1": 2.47,
+    "X": 3.3,
+    "2": 2.62
    },
    "double_chance": [
     {
@@ -1437,23 +1437,23 @@
     {
      "paire": "1X",
      "total": 150,
-     "gain_min": 63.3,
+     "gain_min": 61.2,
      "comptes": [
       {
        "compte": 1,
-       "mise": 83,
+       "mise": 86,
        "sur": "FC Adhyaksa Bekasi",
-       "cote": 2.57,
-       "recu": 213.3,
-       "gain": 63.3
+       "cote": 2.47,
+       "recu": 212.4,
+       "gain": 62.4
       },
       {
        "compte": 2,
-       "mise": 67,
+       "mise": 64,
        "sur": "Nul",
-       "cote": 3.2,
-       "recu": 214.4,
-       "gain": 64.4
+       "cote": 3.3,
+       "recu": 211.2,
+       "gain": 61.2
       }
      ],
      "perte_si": "Semen Padang FC",
@@ -1463,23 +1463,23 @@
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 63.3,
+     "gain_min": 67.8,
      "comptes": [
       {
        "compte": 1,
-       "mise": 67,
+       "mise": 66,
        "sur": "Nul",
-       "cote": 3.2,
-       "recu": 214.4,
-       "gain": 64.4
+       "cote": 3.3,
+       "recu": 217.8,
+       "gain": 67.8
       },
       {
        "compte": 2,
-       "mise": 83,
+       "mise": 84,
        "sur": "Semen Padang FC",
-       "cote": 2.57,
-       "recu": 213.3,
-       "gain": 63.3
+       "cote": 2.62,
+       "recu": 220.1,
+       "gain": 70.1
       }
      ],
      "perte_si": "FC Adhyaksa Bekasi",
@@ -1489,23 +1489,23 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 42.8,
+     "gain_min": 40.2,
      "comptes": [
       {
        "compte": 1,
-       "mise": 75,
+       "mise": 77,
        "sur": "FC Adhyaksa Bekasi",
-       "cote": 2.57,
-       "recu": 192.8,
-       "gain": 42.8
+       "cote": 2.47,
+       "recu": 190.2,
+       "gain": 40.2
       },
       {
        "compte": 2,
-       "mise": 75,
+       "mise": 73,
        "sur": "Semen Padang FC",
-       "cote": 2.57,
-       "recu": 192.8,
-       "gain": 42.8
+       "cote": 2.62,
+       "recu": 191.3,
+       "gain": 41.3
       }
      ],
      "perte_si": "Nul",
@@ -1531,26 +1531,26 @@
    "equipe1": "Mara Sugar FC",
    "equipe2": "Kakamega Homeboyz",
    "cotes_1x2": {
-    "1": 2.55,
-    "X": 2.8,
-    "2": 2.7
+    "1": 2.71,
+    "X": 2.66,
+    "2": 2.66
    },
    "double_chance": [
     {
      "pari": "1X",
-     "cote": "1.34",
+     "cote": "1.37",
      "feu": false,
      "modele": null
     },
     {
      "pari": "X2",
-     "cote": "1.43",
+     "cote": "1.36",
      "feu": false,
      "modele": null
     },
     {
      "pari": "12",
-     "cote": "1.33",
+     "cote": "1.37",
      "feu": false,
      "modele": null
     }
@@ -1559,23 +1559,23 @@
     {
      "paire": "1X",
      "total": 150,
-     "gain_min": 48.8,
+     "gain_min": 50.5,
      "comptes": [
       {
        "compte": 1,
-       "mise": 79,
+       "mise": 74,
        "sur": "Mara Sugar FC",
-       "cote": 2.55,
-       "recu": 201.4,
-       "gain": 51.4
+       "cote": 2.71,
+       "recu": 200.5,
+       "gain": 50.5
       },
       {
        "compte": 2,
-       "mise": 71,
+       "mise": 76,
        "sur": "Nul",
-       "cote": 2.8,
-       "recu": 198.8,
-       "gain": 48.8
+       "cote": 2.66,
+       "recu": 202.2,
+       "gain": 52.2
       }
      ],
      "perte_si": "Kakamega Homeboyz",
@@ -1585,23 +1585,23 @@
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 55.2,
+     "gain_min": 49.5,
      "comptes": [
       {
        "compte": 1,
-       "mise": 74,
+       "mise": 75,
        "sur": "Nul",
-       "cote": 2.8,
-       "recu": 207.2,
-       "gain": 57.2
+       "cote": 2.66,
+       "recu": 199.5,
+       "gain": 49.5
       },
       {
        "compte": 2,
-       "mise": 76,
+       "mise": 75,
        "sur": "Kakamega Homeboyz",
-       "cote": 2.7,
-       "recu": 205.2,
-       "gain": 55.2
+       "cote": 2.66,
+       "recu": 199.5,
+       "gain": 49.5
       }
      ],
      "perte_si": "Mara Sugar FC",
@@ -1611,23 +1611,23 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 46.3,
+     "gain_min": 50.5,
      "comptes": [
       {
        "compte": 1,
-       "mise": 77,
+       "mise": 74,
        "sur": "Mara Sugar FC",
-       "cote": 2.55,
-       "recu": 196.3,
-       "gain": 46.3
+       "cote": 2.71,
+       "recu": 200.5,
+       "gain": 50.5
       },
       {
        "compte": 2,
-       "mise": 73,
+       "mise": 76,
        "sur": "Kakamega Homeboyz",
-       "cote": 2.7,
-       "recu": 197.1,
-       "gain": 47.1
+       "cote": 2.66,
+       "recu": 202.2,
+       "gain": 52.2
       }
      ],
      "perte_si": "Nul",
@@ -1653,26 +1653,26 @@
    "equipe1": "Mombasa United FC",
    "equipe2": "Aps Bomet FC",
    "cotes_1x2": {
-    "1": 2.9,
-    "X": 3.05,
-    "2": 2.24
+    "1": 2.95,
+    "X": 2.85,
+    "2": 2.33
    },
    "double_chance": [
     {
      "pari": "1X",
-     "cote": "1.49",
+     "cote": "1.46",
      "feu": false,
      "modele": null
     },
     {
      "pari": "X2",
-     "cote": "1.32",
+     "cote": "1.31",
      "feu": false,
      "modele": null
     },
     {
      "pari": "12",
-     "cote": "1.30",
+     "cote": "1.33",
      "feu": false,
      "modele": null
     }
@@ -1681,23 +1681,23 @@
     {
      "paire": "1X",
      "total": 150,
-     "gain_min": 72.6,
+     "gain_min": 66.6,
      "comptes": [
       {
        "compte": 1,
-       "mise": 77,
+       "mise": 74,
        "sur": "Mombasa United FC",
-       "cote": 2.9,
-       "recu": 223.3,
-       "gain": 73.3
+       "cote": 2.95,
+       "recu": 218.3,
+       "gain": 68.3
       },
       {
        "compte": 2,
-       "mise": 73,
+       "mise": 76,
        "sur": "Nul",
-       "cote": 3.05,
-       "recu": 222.6,
-       "gain": 72.6
+       "cote": 2.85,
+       "recu": 216.6,
+       "gain": 66.6
       }
      ],
      "perte_si": "Aps Bomet FC",
@@ -1707,23 +1707,23 @@
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 42.6,
+     "gain_min": 41.0,
      "comptes": [
       {
        "compte": 1,
-       "mise": 64,
+       "mise": 67,
        "sur": "Nul",
-       "cote": 3.05,
-       "recu": 195.2,
-       "gain": 45.2
+       "cote": 2.85,
+       "recu": 191.0,
+       "gain": 41.0
       },
       {
        "compte": 2,
-       "mise": 86,
+       "mise": 83,
        "sur": "Aps Bomet FC",
-       "cote": 2.24,
-       "recu": 192.6,
-       "gain": 42.6
+       "cote": 2.33,
+       "recu": 193.4,
+       "gain": 43.4
       }
      ],
      "perte_si": "Mombasa United FC",
@@ -1733,23 +1733,23 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 38.5,
+     "gain_min": 44.7,
      "comptes": [
       {
        "compte": 1,
-       "mise": 65,
+       "mise": 66,
        "sur": "Mombasa United FC",
-       "cote": 2.9,
-       "recu": 188.5,
-       "gain": 38.5
+       "cote": 2.95,
+       "recu": 194.7,
+       "gain": 44.7
       },
       {
        "compte": 2,
-       "mise": 85,
+       "mise": 84,
        "sur": "Aps Bomet FC",
-       "cote": 2.24,
-       "recu": 190.4,
-       "gain": 40.4
+       "cote": 2.33,
+       "recu": 195.7,
+       "gain": 45.7
       }
      ],
      "perte_si": "Nul",
@@ -1775,26 +1775,26 @@
    "equipe1": "KF Dukagjini",
    "equipe2": "FC Ballkani",
    "cotes_1x2": {
-    "1": 2.35,
-    "X": 3.15,
-    "2": 2.8
+    "1": 2.5,
+    "X": 3.05,
+    "2": 2.65
    },
    "double_chance": [
     {
      "pari": "1X",
-     "cote": "1.38",
+     "cote": "1.41",
      "feu": false,
      "modele": null
     },
     {
      "pari": "X2",
-     "cote": "1.50",
+     "cote": "1.45",
      "feu": false,
      "modele": null
     },
     {
      "pari": "12",
-     "cote": "1.32",
+     "cote": "1.34",
      "feu": false,
      "modele": null
     }
@@ -1803,23 +1803,23 @@
     {
      "paire": "1X",
      "total": 150,
-     "gain_min": 51.6,
+     "gain_min": 55.0,
      "comptes": [
       {
        "compte": 1,
-       "mise": 86,
+       "mise": 82,
        "sur": "KF Dukagjini",
-       "cote": 2.35,
-       "recu": 202.1,
-       "gain": 52.1
+       "cote": 2.5,
+       "recu": 205.0,
+       "gain": 55.0
       },
       {
        "compte": 2,
-       "mise": 64,
+       "mise": 68,
        "sur": "Nul",
-       "cote": 3.15,
-       "recu": 201.6,
-       "gain": 51.6
+       "cote": 3.05,
+       "recu": 207.4,
+       "gain": 57.4
       }
      ],
      "perte_si": "FC Ballkani",
@@ -1829,23 +1829,23 @@
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 71.2,
+     "gain_min": 62.0,
      "comptes": [
       {
        "compte": 1,
-       "mise": 71,
+       "mise": 70,
        "sur": "Nul",
-       "cote": 3.15,
-       "recu": 223.7,
-       "gain": 73.7
+       "cote": 3.05,
+       "recu": 213.5,
+       "gain": 63.5
       },
       {
        "compte": 2,
-       "mise": 79,
+       "mise": 80,
        "sur": "FC Ballkani",
-       "cote": 2.8,
-       "recu": 221.2,
-       "gain": 71.2
+       "cote": 2.65,
+       "recu": 212.0,
+       "gain": 62.0
       }
      ],
      "perte_si": "KF Dukagjini",
@@ -1855,23 +1855,23 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 40.4,
+     "gain_min": 42.5,
      "comptes": [
       {
        "compte": 1,
-       "mise": 82,
+       "mise": 77,
        "sur": "KF Dukagjini",
-       "cote": 2.35,
-       "recu": 192.7,
-       "gain": 42.7
+       "cote": 2.5,
+       "recu": 192.5,
+       "gain": 42.5
       },
       {
        "compte": 2,
-       "mise": 68,
+       "mise": 73,
        "sur": "FC Ballkani",
-       "cote": 2.8,
-       "recu": 190.4,
-       "gain": 40.4
+       "cote": 2.65,
+       "recu": 193.4,
+       "gain": 43.4
       }
      ],
      "perte_si": "Nul",
@@ -1897,51 +1897,77 @@
    "equipe1": "KF Drenica Skenderaj",
    "equipe2": "KF Vushtrria",
    "cotes_1x2": {
-    "1": 1.43,
-    "X": 4.2,
-    "2": 6.0
+    "1": 1.55,
+    "X": 3.8,
+    "2": 5.2
    },
    "double_chance": [
     {
      "pari": "1X",
-     "cote": "1.12",
+     "cote": "1.15",
      "feu": true,
      "modele": null
     },
     {
      "pari": "X2",
-     "cote": "2.40",
+     "cote": "2.14",
      "feu": false,
      "modele": null
     },
     {
      "pari": "12",
-     "cote": "1.19",
-     "feu": true,
+     "cote": "1.23",
+     "feu": false,
      "modele": null
     }
    ],
    "paires": [
     {
-     "paire": "X2",
-     "total": 150,
-     "gain_min": 219.6,
+     "paire": "1X",
+     "total": 200,
+     "gain_min": 20.1,
      "comptes": [
       {
        "compte": 1,
-       "mise": 88,
-       "sur": "Nul",
-       "cote": 4.2,
-       "recu": 369.6,
-       "gain": 219.6
+       "mise": 142,
+       "sur": "KF Drenica Skenderaj",
+       "cote": 1.55,
+       "recu": 220.1,
+       "gain": 20.1
       },
       {
        "compte": 2,
-       "mise": 62,
+       "mise": 58,
+       "sur": "Nul",
+       "cote": 3.8,
+       "recu": 220.4,
+       "gain": 20.4
+      }
+     ],
+     "perte_si": "KF Vushtrria",
+     "perte": 200,
+     "proba": null
+    },
+    {
+     "paire": "X2",
+     "total": 150,
+     "gain_min": 177.6,
+     "comptes": [
+      {
+       "compte": 1,
+       "mise": 87,
+       "sur": "Nul",
+       "cote": 3.8,
+       "recu": 330.6,
+       "gain": 180.6
+      },
+      {
+       "compte": 2,
+       "mise": 63,
        "sur": "KF Vushtrria",
-       "cote": 6.0,
-       "recu": 372.0,
-       "gain": 222.0
+       "cote": 5.2,
+       "recu": 327.6,
+       "gain": 177.6
       }
      ],
      "perte_si": "KF Drenica Skenderaj",
@@ -1951,23 +1977,23 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 23.0,
+     "gain_min": 26.8,
      "comptes": [
       {
        "compte": 1,
-       "mise": 121,
+       "mise": 116,
        "sur": "KF Drenica Skenderaj",
-       "cote": 1.43,
-       "recu": 173.0,
-       "gain": 23.0
+       "cote": 1.55,
+       "recu": 179.8,
+       "gain": 29.8
       },
       {
        "compte": 2,
-       "mise": 29,
+       "mise": 34,
        "sur": "KF Vushtrria",
-       "cote": 6.0,
-       "recu": 174.0,
-       "gain": 24.0
+       "cote": 5.2,
+       "recu": 176.8,
+       "gain": 26.8
       }
      ],
      "perte_si": "Nul",
@@ -2551,14 +2577,14 @@
    "equipe1": "Marek Dupnica",
    "equipe2": "FC Fratria Varna",
    "cotes_1x2": {
-    "1": 3.49,
-    "X": 3.2,
-    "2": 2.04
+    "1": 3.44,
+    "X": 3.15,
+    "2": 2.07
    },
    "double_chance": [
     {
      "pari": "1X",
-     "cote": "1.65",
+     "cote": "1.63",
      "feu": false,
      "modele": null
     },
@@ -2570,7 +2596,7 @@
     },
     {
      "pari": "12",
-     "cote": "1.31",
+     "cote": "1.32",
      "feu": false,
      "modele": null
     }
@@ -2579,23 +2605,23 @@
     {
      "paire": "1X",
      "total": 150,
-     "gain_min": 99.6,
+     "gain_min": 95.7,
      "comptes": [
       {
        "compte": 1,
        "mise": 72,
        "sur": "Marek Dupnica",
-       "cote": 3.49,
-       "recu": 251.3,
-       "gain": 101.3
+       "cote": 3.44,
+       "recu": 247.7,
+       "gain": 97.7
       },
       {
        "compte": 2,
        "mise": 78,
        "sur": "Nul",
-       "cote": 3.2,
-       "recu": 249.6,
-       "gain": 99.6
+       "cote": 3.15,
+       "recu": 245.7,
+       "gain": 95.7
       }
      ],
      "perte_si": "FC Fratria Varna",
@@ -2605,23 +2631,23 @@
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 35.6,
+     "gain_min": 35.8,
      "comptes": [
       {
        "compte": 1,
-       "mise": 58,
+       "mise": 59,
        "sur": "Nul",
-       "cote": 3.2,
-       "recu": 185.6,
-       "gain": 35.6
+       "cote": 3.15,
+       "recu": 185.8,
+       "gain": 35.8
       },
       {
        "compte": 2,
-       "mise": 92,
+       "mise": 91,
        "sur": "FC Fratria Varna",
-       "cote": 2.04,
-       "recu": 187.7,
-       "gain": 37.7
+       "cote": 2.07,
+       "recu": 188.4,
+       "gain": 38.4
       }
      ],
      "perte_si": "Marek Dupnica",
@@ -2631,23 +2657,23 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 42.0,
+     "gain_min": 42.6,
      "comptes": [
       {
        "compte": 1,
-       "mise": 55,
+       "mise": 56,
        "sur": "Marek Dupnica",
-       "cote": 3.49,
-       "recu": 192.0,
-       "gain": 42.0
+       "cote": 3.44,
+       "recu": 192.6,
+       "gain": 42.6
       },
       {
        "compte": 2,
-       "mise": 95,
+       "mise": 94,
        "sur": "FC Fratria Varna",
-       "cote": 2.04,
-       "recu": 193.8,
-       "gain": 43.8
+       "cote": 2.07,
+       "recu": 194.6,
+       "gain": 44.6
       }
      ],
      "perte_si": "Nul",
@@ -2673,9 +2699,9 @@
    "equipe1": "Spain Women U19",
    "equipe2": "Italy Women U19",
    "cotes_1x2": {
-    "1": 1.35,
-    "X": 4.8,
-    "2": 6.8
+    "1": 1.33,
+    "X": 4.9,
+    "2": 7.0
    },
    "double_chance": [
     {
@@ -2686,13 +2712,13 @@
     },
     {
      "pari": "X2",
-     "cote": "2.65",
+     "cote": "2.70",
      "feu": false,
      "modele": null
     },
     {
      "pari": "12",
-     "cote": "1.16",
+     "cote": "1.15",
      "feu": true,
      "modele": null
     }
@@ -2701,23 +2727,23 @@
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 271.6,
+     "gain_min": 281.2,
      "comptes": [
       {
        "compte": 1,
        "mise": 88,
        "sur": "Nul",
-       "cote": 4.8,
-       "recu": 422.4,
-       "gain": 272.4
+       "cote": 4.9,
+       "recu": 431.2,
+       "gain": 281.2
       },
       {
        "compte": 2,
        "mise": 62,
        "sur": "Italy Women U19",
-       "cote": 6.8,
-       "recu": 421.6,
-       "gain": 271.6
+       "cote": 7.0,
+       "recu": 434.0,
+       "gain": 284.0
       }
      ],
      "perte_si": "Spain Women U19",
@@ -2726,28 +2752,28 @@
     },
     {
      "paire": "12",
-     "total": 162,
+     "total": 174,
      "gain_min": 20.2,
      "comptes": [
       {
        "compte": 1,
-       "mise": 135,
+       "mise": 146,
        "sur": "Spain Women U19",
-       "cote": 1.35,
-       "recu": 182.2,
+       "cote": 1.33,
+       "recu": 194.2,
        "gain": 20.2
       },
       {
        "compte": 2,
-       "mise": 27,
+       "mise": 28,
        "sur": "Italy Women U19",
-       "cote": 6.8,
-       "recu": 183.6,
-       "gain": 21.6
+       "cote": 7.0,
+       "recu": 196.0,
+       "gain": 22.0
       }
      ],
      "perte_si": "Nul",
-     "perte": 162,
+     "perte": 174,
      "proba": null
     }
    ],
@@ -2769,32 +2795,32 @@
    "equipe1": "Mathare United FC",
    "equipe2": "Gor Mahia FC",
    "cotes_1x2": {
-    "1": 5.3,
-    "X": 3.49,
-    "2": 1.55
+    "1": 5.1,
+    "X": 3.19,
+    "2": 1.64
    },
    "double_chance": null,
    "paires": [
     {
      "paire": "1X",
      "total": 150,
-     "gain_min": 164.1,
+     "gain_min": 143.5,
      "comptes": [
       {
        "compte": 1,
-       "mise": 60,
+       "mise": 58,
        "sur": "Mathare United FC",
-       "cote": 5.3,
-       "recu": 318.0,
-       "gain": 168.0
+       "cote": 5.1,
+       "recu": 295.8,
+       "gain": 145.8
       },
       {
        "compte": 2,
-       "mise": 90,
+       "mise": 92,
        "sur": "Nul",
-       "cote": 3.49,
-       "recu": 314.1,
-       "gain": 164.1
+       "cote": 3.19,
+       "recu": 293.5,
+       "gain": 143.5
       }
      ],
      "perte_si": "Gor Mahia FC",
@@ -2804,23 +2830,23 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 29.8,
+     "gain_min": 33.6,
      "comptes": [
       {
        "compte": 1,
-       "mise": 34,
+       "mise": 36,
        "sur": "Mathare United FC",
-       "cote": 5.3,
-       "recu": 180.2,
-       "gain": 30.2
+       "cote": 5.1,
+       "recu": 183.6,
+       "gain": 33.6
       },
       {
        "compte": 2,
-       "mise": 116,
+       "mise": 114,
        "sur": "Gor Mahia FC",
-       "cote": 1.55,
-       "recu": 179.8,
-       "gain": 29.8
+       "cote": 1.64,
+       "recu": 187.0,
+       "gain": 37.0
       }
      ],
      "perte_si": "Nul",
@@ -2968,20 +2994,20 @@
    "equipe1": "Al-Okhdood Club",
    "equipe2": "Hajer FC",
    "cotes_1x2": {
-    "1": 2.22,
+    "1": 2.17,
     "X": 3.25,
-    "2": 2.95
+    "2": 3.0
    },
    "double_chance": [
     {
      "pari": "1X",
-     "cote": "1.35",
+     "cote": "1.33",
      "feu": false,
      "modele": null
     },
     {
      "pari": "X2",
-     "cote": "1.55",
+     "cote": "1.58",
      "feu": false,
      "modele": null
     },
@@ -2996,23 +3022,23 @@
     {
      "paire": "1X",
      "total": 150,
-     "gain_min": 47.6,
+     "gain_min": 45.0,
      "comptes": [
       {
        "compte": 1,
-       "mise": 89,
+       "mise": 90,
        "sur": "Al-Okhdood Club",
-       "cote": 2.22,
-       "recu": 197.6,
-       "gain": 47.6
+       "cote": 2.17,
+       "recu": 195.3,
+       "gain": 45.3
       },
       {
        "compte": 2,
-       "mise": 61,
+       "mise": 60,
        "sur": "Nul",
        "cote": 3.25,
-       "recu": 198.2,
-       "gain": 48.2
+       "recu": 195.0,
+       "gain": 45.0
       }
      ],
      "perte_si": "Hajer FC",
@@ -3022,23 +3048,23 @@
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 80.8,
+     "gain_min": 84.0,
      "comptes": [
       {
        "compte": 1,
-       "mise": 71,
+       "mise": 72,
        "sur": "Nul",
        "cote": 3.25,
-       "recu": 230.8,
-       "gain": 80.8
+       "recu": 234.0,
+       "gain": 84.0
       },
       {
        "compte": 2,
-       "mise": 79,
+       "mise": 78,
        "sur": "Hajer FC",
-       "cote": 2.95,
-       "recu": 233.1,
-       "gain": 83.1
+       "cote": 3.0,
+       "recu": 234.0,
+       "gain": 84.0
       }
      ],
      "perte_si": "Al-Okhdood Club",
@@ -3052,19 +3078,19 @@
      "comptes": [
       {
        "compte": 1,
-       "mise": 86,
+       "mise": 87,
        "sur": "Al-Okhdood Club",
-       "cote": 2.22,
-       "recu": 190.9,
-       "gain": 40.9
+       "cote": 2.17,
+       "recu": 188.8,
+       "gain": 38.8
       },
       {
        "compte": 2,
-       "mise": 64,
+       "mise": 63,
        "sur": "Hajer FC",
-       "cote": 2.95,
-       "recu": 188.8,
-       "gain": 38.8
+       "cote": 3.0,
+       "recu": 189.0,
+       "gain": 39.0
       }
      ],
      "perte_si": "Nul",
@@ -3193,32 +3219,32 @@
    "equipe1": "US Biskra",
    "equipe2": "MB Rouissat",
    "cotes_1x2": {
-    "1": 2.23,
-    "X": 2.62,
-    "2": 3.98
+    "1": 2.26,
+    "X": 2.67,
+    "2": 3.79
    },
    "double_chance": null,
    "paires": [
     {
      "paire": "1X",
      "total": 150,
-     "gain_min": 30.6,
+     "gain_min": 33.1,
      "comptes": [
       {
        "compte": 1,
        "mise": 81,
        "sur": "US Biskra",
-       "cote": 2.23,
-       "recu": 180.6,
-       "gain": 30.6
+       "cote": 2.26,
+       "recu": 183.1,
+       "gain": 33.1
       },
       {
        "compte": 2,
        "mise": 69,
        "sur": "Nul",
-       "cote": 2.62,
-       "recu": 180.8,
-       "gain": 30.8
+       "cote": 2.67,
+       "recu": 184.2,
+       "gain": 34.2
       }
      ],
      "perte_si": "MB Rouissat",
@@ -3228,23 +3254,23 @@
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 85.8,
+     "gain_min": 85.0,
      "comptes": [
       {
        "compte": 1,
-       "mise": 90,
+       "mise": 88,
        "sur": "Nul",
-       "cote": 2.62,
-       "recu": 235.8,
-       "gain": 85.8
+       "cote": 2.67,
+       "recu": 235.0,
+       "gain": 85.0
       },
       {
        "compte": 2,
-       "mise": 60,
+       "mise": 62,
        "sur": "MB Rouissat",
-       "cote": 3.98,
-       "recu": 238.8,
-       "gain": 88.8
+       "cote": 3.79,
+       "recu": 235.0,
+       "gain": 85.0
       }
      ],
      "perte_si": "US Biskra",
@@ -3254,23 +3280,23 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 64.1,
+     "gain_min": 62.2,
      "comptes": [
       {
        "compte": 1,
-       "mise": 96,
+       "mise": 94,
        "sur": "US Biskra",
-       "cote": 2.23,
-       "recu": 214.1,
-       "gain": 64.1
+       "cote": 2.26,
+       "recu": 212.4,
+       "gain": 62.4
       },
       {
        "compte": 2,
-       "mise": 54,
+       "mise": 56,
        "sur": "MB Rouissat",
-       "cote": 3.98,
-       "recu": 214.9,
-       "gain": 64.9
+       "cote": 3.79,
+       "recu": 212.2,
+       "gain": 62.2
       }
      ],
      "perte_si": "Nul",
@@ -3296,32 +3322,32 @@
    "equipe1": "Js El Biar",
    "equipe2": "ASO Chlef",
    "cotes_1x2": {
-    "1": 1.91,
+    "1": 1.94,
     "X": 3.01,
-    "2": 4.47
+    "2": 4.28
    },
    "double_chance": null,
    "paires": [
     {
      "paire": "1X",
      "total": 150,
-     "gain_min": 24.6,
+     "gain_min": 26.5,
      "comptes": [
       {
        "compte": 1,
-       "mise": 92,
+       "mise": 91,
        "sur": "Js El Biar",
-       "cote": 1.91,
-       "recu": 175.7,
-       "gain": 25.7
+       "cote": 1.94,
+       "recu": 176.5,
+       "gain": 26.5
       },
       {
        "compte": 2,
-       "mise": 58,
+       "mise": 59,
        "sur": "Nul",
        "cote": 3.01,
-       "recu": 174.6,
-       "gain": 24.6
+       "recu": 177.6,
+       "gain": 27.6
       }
      ],
      "perte_si": "ASO Chlef",
@@ -3331,23 +3357,23 @@
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 118.2,
+     "gain_min": 114.9,
      "comptes": [
       {
        "compte": 1,
-       "mise": 90,
+       "mise": 88,
        "sur": "Nul",
        "cote": 3.01,
-       "recu": 270.9,
-       "gain": 120.9
+       "recu": 264.9,
+       "gain": 114.9
       },
       {
        "compte": 2,
-       "mise": 60,
+       "mise": 62,
        "sur": "ASO Chlef",
-       "cote": 4.47,
-       "recu": 268.2,
-       "gain": 118.2
+       "cote": 4.28,
+       "recu": 265.4,
+       "gain": 115.4
       }
      ],
      "perte_si": "Js El Biar",
@@ -3357,23 +3383,23 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 50.5,
+     "gain_min": 49.8,
      "comptes": [
       {
        "compte": 1,
-       "mise": 105,
+       "mise": 103,
        "sur": "Js El Biar",
-       "cote": 1.91,
-       "recu": 200.5,
-       "gain": 50.5
+       "cote": 1.94,
+       "recu": 199.8,
+       "gain": 49.8
       },
       {
        "compte": 2,
-       "mise": 45,
+       "mise": 47,
        "sur": "ASO Chlef",
-       "cote": 4.47,
-       "recu": 201.1,
-       "gain": 51.1
+       "cote": 4.28,
+       "recu": 201.2,
+       "gain": 51.2
       }
      ],
      "perte_si": "Nul",
@@ -3521,32 +3547,51 @@
    "equipe1": "Albania Women U19",
    "equipe2": "Moldova Women U19",
    "cotes_1x2": {
-    "1": 1.1,
-    "X": 7.8,
-    "2": 15.0
+    "1": 1.08,
+    "X": 9.0,
+    "2": 16.0
    },
-   "double_chance": null,
+   "double_chance": [
+    {
+     "pari": "1X",
+     "cote": "1.02",
+     "feu": true,
+     "modele": null
+    },
+    {
+     "pari": "X2",
+     "cote": "4.80",
+     "feu": false,
+     "modele": null
+    },
+    {
+     "pari": "12",
+     "cote": "1.04",
+     "feu": true,
+     "modele": null
+    }
+   ],
    "paires": [
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 615.0,
+     "gain_min": 714.0,
      "comptes": [
       {
        "compte": 1,
-       "mise": 99,
+       "mise": 96,
        "sur": "Nul",
-       "cote": 7.8,
-       "recu": 772.2,
-       "gain": 622.2
+       "cote": 9.0,
+       "recu": 864.0,
+       "gain": 714.0
       },
       {
        "compte": 2,
-       "mise": 51,
+       "mise": 54,
        "sur": "Moldova Women U19",
-       "cote": 15.0,
-       "recu": 765.0,
-       "gain": 615.0
+       "cote": 16.0,
+       "recu": 864.0,
+       "gain": 714.0
       }
      ],
      "perte_si": "Albania Women U19",
@@ -3669,6 +3714,109 @@
        "cote": 1.95,
        "recu": 198.9,
        "gain": 48.9
+      }
+     ],
+     "perte_si": "Nul",
+     "perte": 150,
+     "proba": null
+    }
+   ],
+   "analyse": [
+    {
+     "titre": "Analyse",
+     "lignes": [
+      "Ligue non couverte par le modele."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "30/11",
+   "heure": "14:30",
+   "pays": "International",
+   "drapeau": "🌍",
+   "ligue": "U23 Friendly Games, Women",
+   "equipe1": "Italy Women U23",
+   "equipe2": "Portugal Women U23",
+   "cotes_1x2": {
+    "1": 1.76,
+    "X": 3.8,
+    "2": 3.7
+   },
+   "double_chance": null,
+   "paires": [
+    {
+     "paire": "1X",
+     "total": 150,
+     "gain_min": 28.6,
+     "comptes": [
+      {
+       "compte": 1,
+       "mise": 103,
+       "sur": "Italy Women U23",
+       "cote": 1.76,
+       "recu": 181.3,
+       "gain": 31.3
+      },
+      {
+       "compte": 2,
+       "mise": 47,
+       "sur": "Nul",
+       "cote": 3.8,
+       "recu": 178.6,
+       "gain": 28.6
+      }
+     ],
+     "perte_si": "Portugal Women U23",
+     "perte": 150,
+     "proba": null
+    },
+    {
+     "paire": "X2",
+     "total": 150,
+     "gain_min": 131.2,
+     "comptes": [
+      {
+       "compte": 1,
+       "mise": 74,
+       "sur": "Nul",
+       "cote": 3.8,
+       "recu": 281.2,
+       "gain": 131.2
+      },
+      {
+       "compte": 2,
+       "mise": 76,
+       "sur": "Portugal Women U23",
+       "cote": 3.7,
+       "recu": 281.2,
+       "gain": 131.2
+      }
+     ],
+     "perte_si": "Italy Women U23",
+     "perte": 150,
+     "proba": null
+    },
+    {
+     "paire": "12",
+     "total": 150,
+     "gain_min": 27.6,
+     "comptes": [
+      {
+       "compte": 1,
+       "mise": 102,
+       "sur": "Italy Women U23",
+       "cote": 1.76,
+       "recu": 179.5,
+       "gain": 29.5
+      },
+      {
+       "compte": 2,
+       "mise": 48,
+       "sur": "Portugal Women U23",
+       "cote": 3.7,
+       "recu": 177.6,
+       "gain": 27.6
       }
      ],
      "perte_si": "Nul",
@@ -3816,26 +3964,26 @@
    "equipe1": "Swansea City U21",
    "equipe2": "Millwall U21",
    "cotes_1x2": {
-    "1": 1.34,
-    "X": 5.47,
-    "2": 5.85
+    "1": 1.39,
+    "X": 5.1,
+    "2": 5.47
    },
    "double_chance": [
     {
      "pari": "1X",
-     "cote": "1.12",
+     "cote": "1.13",
      "feu": true,
      "modele": null
     },
     {
      "pari": "X2",
-     "cote": "2.57",
+     "cote": "2.42",
      "feu": false,
      "modele": null
     },
     {
      "pari": "12",
-     "cote": "1.13",
+     "cote": "1.14",
      "feu": true,
      "modele": null
     }
@@ -3844,27 +3992,53 @@
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 271.2,
+     "gain_min": 243.8,
      "comptes": [
       {
        "compte": 1,
        "mise": 78,
        "sur": "Nul",
-       "cote": 5.47,
-       "recu": 426.7,
-       "gain": 276.7
+       "cote": 5.1,
+       "recu": 397.8,
+       "gain": 247.8
       },
       {
        "compte": 2,
        "mise": 72,
        "sur": "Millwall U21",
-       "cote": 5.85,
-       "recu": 421.2,
-       "gain": 271.2
+       "cote": 5.47,
+       "recu": 393.8,
+       "gain": 243.8
       }
      ],
      "perte_si": "Swansea City U21",
      "perte": 150,
+     "proba": null
+    },
+    {
+     "paire": "12",
+     "total": 187,
+     "gain_min": 20.1,
+     "comptes": [
+      {
+       "compte": 1,
+       "mise": 149,
+       "sur": "Swansea City U21",
+       "cote": 1.39,
+       "recu": 207.1,
+       "gain": 20.1
+      },
+      {
+       "compte": 2,
+       "mise": 38,
+       "sur": "Millwall U21",
+       "cote": 5.47,
+       "recu": 207.9,
+       "gain": 20.9
+      }
+     ],
+     "perte_si": "Nul",
+     "perte": 187,
      "proba": null
     }
    ],
@@ -4194,11 +4368,11 @@
   {
    "date": "30/11",
    "heure": "15:20",
-   "pays": "Qadsia SC",
+   "pays": "Kuwait",
    "drapeau": "🌍",
-   "ligue": "Qadsia SC",
-   "equipe1": "No In-Play Cashout",
-   "equipe2": "Al-Sulaibikhat SC",
+   "ligue": "Premier League",
+   "equipe1": "Al-Sulaibikhat SC",
+   "equipe2": "Qadsia SC",
    "cotes_1x2": {
     "1": 8.99,
     "X": 5.55,
@@ -4233,7 +4407,7 @@
       {
        "compte": 1,
        "mise": 57,
-       "sur": "No In-Play Cashout",
+       "sur": "Al-Sulaibikhat SC",
        "cote": 8.99,
        "recu": 512.4,
        "gain": 362.4
@@ -4247,7 +4421,7 @@
        "gain": 366.1
       }
      ],
-     "perte_si": "Al-Sulaibikhat SC",
+     "perte_si": "Qadsia SC",
      "perte": 150,
      "proba": null
     }
@@ -4270,20 +4444,20 @@
    "equipe1": "Union Sportive D Abong Mbang",
    "equipe2": "Victoria United Limbe",
    "cotes_1x2": {
-    "1": 2.99,
+    "1": 3.19,
     "X": 3.43,
-    "2": 2.03
+    "2": 1.94
    },
    "double_chance": [
     {
      "pari": "1X",
-     "cote": "1.60",
+     "cote": "1.65",
      "feu": false,
      "modele": null
     },
     {
      "pari": "X2",
-     "cote": "1.30",
+     "cote": "1.27",
      "feu": false,
      "modele": null
     },
@@ -4298,23 +4472,23 @@
     {
      "paire": "1X",
      "total": 150,
-     "gain_min": 89.2,
+     "gain_min": 97.0,
      "comptes": [
       {
        "compte": 1,
-       "mise": 80,
+       "mise": 78,
        "sur": "Union Sportive D Abong Mbang",
-       "cote": 2.99,
-       "recu": 239.2,
-       "gain": 89.2
+       "cote": 3.19,
+       "recu": 248.8,
+       "gain": 98.8
       },
       {
        "compte": 2,
-       "mise": 70,
+       "mise": 72,
        "sur": "Nul",
        "cote": 3.43,
-       "recu": 240.1,
-       "gain": 90.1
+       "recu": 247.0,
+       "gain": 97.0
       }
      ],
      "perte_si": "Victoria United Limbe",
@@ -4324,23 +4498,23 @@
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 40.8,
+     "gain_min": 35.2,
      "comptes": [
       {
        "compte": 1,
-       "mise": 56,
+       "mise": 54,
        "sur": "Nul",
        "cote": 3.43,
-       "recu": 192.1,
-       "gain": 42.1
+       "recu": 185.2,
+       "gain": 35.2
       },
       {
        "compte": 2,
-       "mise": 94,
+       "mise": 96,
        "sur": "Victoria United Limbe",
-       "cote": 2.03,
-       "recu": 190.8,
-       "gain": 40.8
+       "cote": 1.94,
+       "recu": 186.2,
+       "gain": 36.2
       }
      ],
      "perte_si": "Union Sportive D Abong Mbang",
@@ -4350,23 +4524,23 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 30.7,
+     "gain_min": 30.4,
      "comptes": [
       {
        "compte": 1,
-       "mise": 61,
+       "mise": 57,
        "sur": "Union Sportive D Abong Mbang",
-       "cote": 2.99,
-       "recu": 182.4,
-       "gain": 32.4
+       "cote": 3.19,
+       "recu": 181.8,
+       "gain": 31.8
       },
       {
        "compte": 2,
-       "mise": 89,
+       "mise": 93,
        "sur": "Victoria United Limbe",
-       "cote": 2.03,
-       "recu": 180.7,
-       "gain": 30.7
+       "cote": 1.94,
+       "recu": 180.4,
+       "gain": 30.4
       }
      ],
      "perte_si": "Nul",
@@ -5900,20 +6074,20 @@
    "equipe1": "Goztepe Izmir",
    "equipe2": "Trabzonspor",
    "cotes_1x2": {
-    "1": 3.49,
-    "X": 3.85,
-    "2": 1.98
+    "1": 3.55,
+    "X": 3.84,
+    "2": 1.97
    },
    "double_chance": [
     {
      "pari": "1X",
-     "cote": "1.78",
+     "cote": "1.79",
      "feu": false,
      "modele": null
     },
     {
      "pari": "X2",
-     "cote": "1.32",
+     "cote": "1.31",
      "feu": false,
      "modele": null
     },
@@ -5928,23 +6102,23 @@
     {
      "paire": "1X",
      "total": 150,
-     "gain_min": 123.4,
+     "gain_min": 126.5,
      "comptes": [
       {
        "compte": 1,
-       "mise": 79,
+       "mise": 78,
        "sur": "Goztepe Izmir",
-       "cote": 3.49,
-       "recu": 275.7,
-       "gain": 125.7
+       "cote": 3.55,
+       "recu": 276.9,
+       "gain": 126.9
       },
       {
        "compte": 2,
-       "mise": 71,
+       "mise": 72,
        "sur": "Nul",
-       "cote": 3.85,
-       "recu": 273.4,
-       "gain": 123.4
+       "cote": 3.84,
+       "recu": 276.5,
+       "gain": 126.5
       }
      ],
      "perte_si": "Trabzonspor",
@@ -5954,23 +6128,23 @@
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 46.0,
+     "gain_min": 45.0,
      "comptes": [
       {
        "compte": 1,
        "mise": 51,
        "sur": "Nul",
-       "cote": 3.85,
-       "recu": 196.3,
-       "gain": 46.3
+       "cote": 3.84,
+       "recu": 195.8,
+       "gain": 45.8
       },
       {
        "compte": 2,
        "mise": 99,
        "sur": "Trabzonspor",
-       "cote": 1.98,
-       "recu": 196.0,
-       "gain": 46.0
+       "cote": 1.97,
+       "recu": 195.0,
+       "gain": 45.0
       }
      ],
      "perte_si": "Goztepe Izmir",
@@ -5980,23 +6154,23 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 38.5,
+     "gain_min": 39.1,
      "comptes": [
       {
        "compte": 1,
        "mise": 54,
        "sur": "Goztepe Izmir",
-       "cote": 3.49,
-       "recu": 188.5,
-       "gain": 38.5
+       "cote": 3.55,
+       "recu": 191.7,
+       "gain": 41.7
       },
       {
        "compte": 2,
        "mise": 96,
        "sur": "Trabzonspor",
-       "cote": 1.98,
-       "recu": 190.1,
-       "gain": 40.1
+       "cote": 1.97,
+       "recu": 189.1,
+       "gain": 39.1
       }
      ],
      "perte_si": "Nul",
@@ -7426,20 +7600,20 @@
    "equipe1": "US Lecce",
    "equipe2": "Atalanta BC",
    "cotes_1x2": {
-    "1": 4.02,
-    "X": 3.89,
-    "2": 1.84
+    "1": 3.94,
+    "X": 3.88,
+    "2": 1.86
    },
    "double_chance": [
     {
      "pari": "1X",
-     "cote": "1.91",
+     "cote": "1.89",
      "feu": false,
      "modele": 47
     },
     {
      "pari": "X2",
-     "cote": "1.26",
+     "cote": "1.27",
      "feu": false,
      "modele": 77
     },
@@ -7454,23 +7628,23 @@
     {
      "paire": "1X",
      "total": 150,
-     "gain_min": 145.6,
+     "gain_min": 141.6,
      "comptes": [
       {
        "compte": 1,
        "mise": 74,
        "sur": "US Lecce",
-       "cote": 4.02,
-       "recu": 297.5,
-       "gain": 147.5
+       "cote": 3.94,
+       "recu": 291.6,
+       "gain": 141.6
       },
       {
        "compte": 2,
        "mise": 76,
        "sur": "Nul",
-       "cote": 3.89,
-       "recu": 295.6,
-       "gain": 145.6
+       "cote": 3.88,
+       "recu": 294.9,
+       "gain": 144.9
       }
      ],
      "perte_si": "Atalanta BC",
@@ -7480,23 +7654,23 @@
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 36.7,
+     "gain_min": 37.9,
      "comptes": [
       {
        "compte": 1,
-       "mise": 48,
+       "mise": 49,
        "sur": "Nul",
-       "cote": 3.89,
-       "recu": 186.7,
-       "gain": 36.7
+       "cote": 3.88,
+       "recu": 190.1,
+       "gain": 40.1
       },
       {
        "compte": 2,
-       "mise": 102,
+       "mise": 101,
        "sur": "Atalanta BC",
-       "cote": 1.84,
-       "recu": 187.7,
-       "gain": 37.7
+       "cote": 1.86,
+       "recu": 187.9,
+       "gain": 37.9
       }
      ],
      "perte_si": "US Lecce",
@@ -7506,23 +7680,23 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 38.9,
+     "gain_min": 39.1,
      "comptes": [
       {
        "compte": 1,
-       "mise": 47,
+       "mise": 48,
        "sur": "US Lecce",
-       "cote": 4.02,
-       "recu": 188.9,
-       "gain": 38.9
+       "cote": 3.94,
+       "recu": 189.1,
+       "gain": 39.1
       },
       {
        "compte": 2,
-       "mise": 103,
+       "mise": 102,
        "sur": "Atalanta BC",
-       "cote": 1.84,
-       "recu": 189.5,
-       "gain": 39.5
+       "cote": 1.86,
+       "recu": 189.7,
+       "gain": 39.7
       }
      ],
      "perte_si": "Nul",
@@ -7895,9 +8069,9 @@
    "equipe1": "Netherlands Women U23",
    "equipe2": "Sweden Women U23",
    "cotes_1x2": {
-    "1": 1.59,
-    "X": 3.9,
-    "2": 4.7
+    "1": 1.57,
+    "X": 3.95,
+    "2": 4.8
    },
    "double_chance": [
     {
@@ -7922,50 +8096,50 @@
    "paires": [
     {
      "paire": "1X",
-     "total": 158,
-     "gain_min": 20.1,
+     "total": 165,
+     "gain_min": 20.3,
      "comptes": [
       {
        "compte": 1,
-       "mise": 112,
+       "mise": 118,
        "sur": "Netherlands Women U23",
-       "cote": 1.59,
-       "recu": 178.1,
-       "gain": 20.1
+       "cote": 1.57,
+       "recu": 185.3,
+       "gain": 20.3
       },
       {
        "compte": 2,
-       "mise": 46,
+       "mise": 47,
        "sur": "Nul",
-       "cote": 3.9,
-       "recu": 179.4,
-       "gain": 21.4
+       "cote": 3.95,
+       "recu": 185.7,
+       "gain": 20.7
       }
      ],
      "perte_si": "Sweden Women U23",
-     "perte": 158,
+     "perte": 165,
      "proba": null
     },
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 169.6,
+     "gain_min": 173.9,
      "comptes": [
       {
        "compte": 1,
        "mise": 82,
        "sur": "Nul",
-       "cote": 3.9,
-       "recu": 319.8,
-       "gain": 169.8
+       "cote": 3.95,
+       "recu": 323.9,
+       "gain": 173.9
       },
       {
        "compte": 2,
        "mise": 68,
        "sur": "Sweden Women U23",
-       "cote": 4.7,
-       "recu": 319.6,
-       "gain": 169.6
+       "cote": 4.8,
+       "recu": 326.4,
+       "gain": 176.4
       }
      ],
      "perte_si": "Netherlands Women U23",
@@ -7975,23 +8149,23 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 28.1,
+     "gain_min": 27.4,
      "comptes": [
       {
        "compte": 1,
-       "mise": 112,
+       "mise": 113,
        "sur": "Netherlands Women U23",
-       "cote": 1.59,
-       "recu": 178.1,
-       "gain": 28.1
+       "cote": 1.57,
+       "recu": 177.4,
+       "gain": 27.4
       },
       {
        "compte": 2,
-       "mise": 38,
+       "mise": 37,
        "sur": "Sweden Women U23",
-       "cote": 4.7,
-       "recu": 178.6,
-       "gain": 28.6
+       "cote": 4.8,
+       "recu": 177.6,
+       "gain": 27.6
       }
      ],
      "perte_si": "Nul",
@@ -8017,20 +8191,20 @@
    "equipe1": "Maccabi Netanya FC",
    "equipe2": "Hapoel Be`er Sheva FC",
    "cotes_1x2": {
-    "1": 2.88,
+    "1": 2.79,
     "X": 3.61,
-    "2": 2.19
+    "2": 2.25
    },
    "double_chance": [
     {
      "pari": "1X",
-     "cote": "1.58",
+     "cote": "1.55",
      "feu": false,
      "modele": null
     },
     {
      "pari": "X2",
-     "cote": "1.37",
+     "cote": "1.39",
      "feu": false,
      "modele": null
     },
@@ -8045,23 +8219,23 @@
     {
      "paire": "1X",
      "total": 150,
-     "gain_min": 89.0,
+     "gain_min": 84.7,
      "comptes": [
       {
        "compte": 1,
-       "mise": 83,
+       "mise": 85,
        "sur": "Maccabi Netanya FC",
-       "cote": 2.88,
-       "recu": 239.0,
-       "gain": 89.0
+       "cote": 2.79,
+       "recu": 237.2,
+       "gain": 87.2
       },
       {
        "compte": 2,
-       "mise": 67,
+       "mise": 65,
        "sur": "Nul",
        "cote": 3.61,
-       "recu": 241.9,
-       "gain": 91.9
+       "recu": 234.7,
+       "gain": 84.7
       }
      ],
      "perte_si": "Hapoel Be`er Sheva FC",
@@ -8071,23 +8245,23 @@
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 53.7,
+     "gain_min": 57.0,
      "comptes": [
       {
        "compte": 1,
-       "mise": 57,
+       "mise": 58,
        "sur": "Nul",
        "cote": 3.61,
-       "recu": 205.8,
-       "gain": 55.8
+       "recu": 209.4,
+       "gain": 59.4
       },
       {
        "compte": 2,
-       "mise": 93,
+       "mise": 92,
        "sur": "Hapoel Be`er Sheva FC",
-       "cote": 2.19,
-       "recu": 203.7,
-       "gain": 53.7
+       "cote": 2.25,
+       "recu": 207.0,
+       "gain": 57.0
       }
      ],
      "perte_si": "Maccabi Netanya FC",
@@ -8097,23 +8271,23 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 36.2,
+     "gain_min": 36.8,
      "comptes": [
       {
        "compte": 1,
-       "mise": 65,
+       "mise": 67,
        "sur": "Maccabi Netanya FC",
-       "cote": 2.88,
-       "recu": 187.2,
-       "gain": 37.2
+       "cote": 2.79,
+       "recu": 186.9,
+       "gain": 36.9
       },
       {
        "compte": 2,
-       "mise": 85,
+       "mise": 83,
        "sur": "Hapoel Be`er Sheva FC",
-       "cote": 2.19,
-       "recu": 186.2,
-       "gain": 36.2
+       "cote": 2.25,
+       "recu": 186.8,
+       "gain": 36.8
       }
      ],
      "perte_si": "Nul",
@@ -8505,26 +8679,26 @@
    "equipe1": "CS Universitatea Craiova",
    "equipe2": "FC Dinamo Bucuresti 1948",
    "cotes_1x2": {
-    "1": 1.72,
-    "X": 3.62,
-    "2": 4.53
+    "1": 1.79,
+    "X": 3.5,
+    "2": 4.22
    },
    "double_chance": [
     {
      "pari": "1X",
-     "cote": "1.19",
-     "feu": true,
+     "cote": "1.22",
+     "feu": false,
      "modele": null
     },
     {
      "pari": "X2",
-     "cote": "1.92",
+     "cote": "1.83",
      "feu": false,
      "modele": null
     },
     {
      "pari": "12",
-     "cote": "1.26",
+     "cote": "1.28",
      "feu": false,
      "modele": null
     }
@@ -8533,23 +8707,23 @@
     {
      "paire": "1X",
      "total": 150,
-     "gain_min": 23.8,
+     "gain_min": 27.2,
      "comptes": [
       {
        "compte": 1,
-       "mise": 102,
+       "mise": 99,
        "sur": "CS Universitatea Craiova",
-       "cote": 1.72,
-       "recu": 175.4,
-       "gain": 25.4
+       "cote": 1.79,
+       "recu": 177.2,
+       "gain": 27.2
       },
       {
        "compte": 2,
-       "mise": 48,
+       "mise": 51,
        "sur": "Nul",
-       "cote": 3.62,
-       "recu": 173.8,
-       "gain": 23.8
+       "cote": 3.5,
+       "recu": 178.5,
+       "gain": 28.5
       }
      ],
      "perte_si": "FC Dinamo Bucuresti 1948",
@@ -8559,23 +8733,23 @@
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 150.5,
+     "gain_min": 137.0,
      "comptes": [
       {
        "compte": 1,
-       "mise": 83,
+       "mise": 82,
        "sur": "Nul",
-       "cote": 3.62,
-       "recu": 300.5,
-       "gain": 150.5
+       "cote": 3.5,
+       "recu": 287.0,
+       "gain": 137.0
       },
       {
        "compte": 2,
-       "mise": 67,
+       "mise": 68,
        "sur": "FC Dinamo Bucuresti 1948",
-       "cote": 4.53,
-       "recu": 303.5,
-       "gain": 153.5
+       "cote": 4.22,
+       "recu": 287.0,
+       "gain": 137.0
       }
      ],
      "perte_si": "CS Universitatea Craiova",
@@ -8585,23 +8759,23 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 35.7,
+     "gain_min": 38.0,
      "comptes": [
       {
        "compte": 1,
-       "mise": 109,
+       "mise": 105,
        "sur": "CS Universitatea Craiova",
-       "cote": 1.72,
-       "recu": 187.5,
-       "gain": 37.5
+       "cote": 1.79,
+       "recu": 188.0,
+       "gain": 38.0
       },
       {
        "compte": 2,
-       "mise": 41,
+       "mise": 45,
        "sur": "FC Dinamo Bucuresti 1948",
-       "cote": 4.53,
-       "recu": 185.7,
-       "gain": 35.7
+       "cote": 4.22,
+       "recu": 189.9,
+       "gain": 39.9
       }
      ],
      "perte_si": "Nul",
@@ -8871,26 +9045,26 @@
    "equipe1": "Blackburn Rovers U21",
    "equipe2": "Arsenal FC U21",
    "cotes_1x2": {
-    "1": 3.03,
-    "X": 4.14,
-    "2": 1.96
+    "1": 3.28,
+    "X": 4.34,
+    "2": 1.83
    },
    "double_chance": [
     {
      "pari": "1X",
-     "cote": "1.70",
+     "cote": "1.80",
      "feu": false,
      "modele": null
     },
     {
      "pari": "X2",
-     "cote": "1.34",
+     "cote": "1.30",
      "feu": false,
      "modele": null
     },
     {
      "pari": "12",
-     "cote": "1.22",
+     "cote": "1.21",
      "feu": false,
      "modele": null
     }
@@ -8899,23 +9073,23 @@
     {
      "paire": "1X",
      "total": 150,
-     "gain_min": 110.8,
+     "gain_min": 128.8,
      "comptes": [
       {
        "compte": 1,
-       "mise": 87,
+       "mise": 85,
        "sur": "Blackburn Rovers U21",
-       "cote": 3.03,
-       "recu": 263.6,
-       "gain": 113.6
+       "cote": 3.28,
+       "recu": 278.8,
+       "gain": 128.8
       },
       {
        "compte": 2,
-       "mise": 63,
+       "mise": 65,
        "sur": "Nul",
-       "cote": 4.14,
-       "recu": 260.8,
-       "gain": 110.8
+       "cote": 4.34,
+       "recu": 282.1,
+       "gain": 132.1
       }
      ],
      "perte_si": "Arsenal FC U21",
@@ -8925,23 +9099,23 @@
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 48.7,
+     "gain_min": 41.0,
      "comptes": [
       {
        "compte": 1,
-       "mise": 48,
+       "mise": 44,
        "sur": "Nul",
-       "cote": 4.14,
-       "recu": 198.7,
-       "gain": 48.7
+       "cote": 4.34,
+       "recu": 191.0,
+       "gain": 41.0
       },
       {
        "compte": 2,
-       "mise": 102,
+       "mise": 106,
        "sur": "Arsenal FC U21",
-       "cote": 1.96,
-       "recu": 199.9,
-       "gain": 49.9
+       "cote": 1.83,
+       "recu": 194.0,
+       "gain": 44.0
       }
      ],
      "perte_si": "Blackburn Rovers U21",
@@ -8951,23 +9125,23 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 28.4,
+     "gain_min": 25.7,
      "comptes": [
       {
        "compte": 1,
-       "mise": 59,
+       "mise": 54,
        "sur": "Blackburn Rovers U21",
-       "cote": 3.03,
-       "recu": 178.8,
-       "gain": 28.8
+       "cote": 3.28,
+       "recu": 177.1,
+       "gain": 27.1
       },
       {
        "compte": 2,
-       "mise": 91,
+       "mise": 96,
        "sur": "Arsenal FC U21",
-       "cote": 1.96,
-       "recu": 178.4,
-       "gain": 28.4
+       "cote": 1.83,
+       "recu": 175.7,
+       "gain": 25.7
       }
      ],
      "perte_si": "Nul",
@@ -9218,26 +9392,26 @@
    "equipe1": "Wolverhampton Wanderers FC U21",
    "equipe2": "Middlesbrough FC U21",
    "cotes_1x2": {
-    "1": 2.23,
-    "X": 3.94,
-    "2": 2.64
+    "1": 2.03,
+    "X": 4.14,
+    "2": 2.89
    },
    "double_chance": [
     {
      "pari": "1X",
-     "cote": "1.42",
+     "cote": "1.36",
      "feu": false,
      "modele": null
     },
     {
      "pari": "X2",
-     "cote": "1.56",
+     "cote": "1.66",
      "feu": false,
      "modele": null
     },
     {
      "pari": "12",
-     "cote": "1.24",
+     "cote": "1.23",
      "feu": false,
      "modele": null
     }
@@ -9246,23 +9420,23 @@
     {
      "paire": "1X",
      "total": 150,
-     "gain_min": 62.8,
+     "gain_min": 52.9,
      "comptes": [
       {
        "compte": 1,
-       "mise": 96,
+       "mise": 101,
        "sur": "Wolverhampton Wanderers FC U21",
-       "cote": 2.23,
-       "recu": 214.1,
-       "gain": 64.1
+       "cote": 2.03,
+       "recu": 205.0,
+       "gain": 55.0
       },
       {
        "compte": 2,
-       "mise": 54,
+       "mise": 49,
        "sur": "Nul",
-       "cote": 3.94,
-       "recu": 212.8,
-       "gain": 62.8
+       "cote": 4.14,
+       "recu": 202.9,
+       "gain": 52.9
       }
      ],
      "perte_si": "Middlesbrough FC U21",
@@ -9272,23 +9446,23 @@
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 86.4,
+     "gain_min": 104.3,
      "comptes": [
       {
        "compte": 1,
-       "mise": 60,
+       "mise": 62,
        "sur": "Nul",
-       "cote": 3.94,
-       "recu": 236.4,
-       "gain": 86.4
+       "cote": 4.14,
+       "recu": 256.7,
+       "gain": 106.7
       },
       {
        "compte": 2,
-       "mise": 90,
+       "mise": 88,
        "sur": "Middlesbrough FC U21",
-       "cote": 2.64,
-       "recu": 237.6,
-       "gain": 87.6
+       "cote": 2.89,
+       "recu": 254.3,
+       "gain": 104.3
       }
      ],
      "perte_si": "Wolverhampton Wanderers FC U21",
@@ -9298,23 +9472,23 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 30.6,
+     "gain_min": 28.6,
      "comptes": [
       {
        "compte": 1,
-       "mise": 81,
+       "mise": 88,
        "sur": "Wolverhampton Wanderers FC U21",
-       "cote": 2.23,
-       "recu": 180.6,
-       "gain": 30.6
+       "cote": 2.03,
+       "recu": 178.6,
+       "gain": 28.6
       },
       {
        "compte": 2,
-       "mise": 69,
+       "mise": 62,
        "sur": "Middlesbrough FC U21",
-       "cote": 2.64,
-       "recu": 182.2,
-       "gain": 32.2
+       "cote": 2.89,
+       "recu": 179.2,
+       "gain": 29.2
       }
      ],
      "perte_si": "Nul",
@@ -10816,20 +10990,20 @@
    "equipe1": "Cagliari Calcio",
    "equipe2": "AC Milan",
    "cotes_1x2": {
-    "1": 4.69,
-    "X": 3.76,
-    "2": 1.75
+    "1": 4.66,
+    "X": 3.73,
+    "2": 1.76
    },
    "double_chance": [
     {
      "pari": "1X",
-     "cote": "2.00",
+     "cote": "1.99",
      "feu": false,
      "modele": 45
     },
     {
      "pari": "X2",
-     "cote": "1.21",
+     "cote": "1.22",
      "feu": false,
      "modele": 80
     },
@@ -10844,23 +11018,23 @@
     {
      "paire": "1X",
      "total": 150,
-     "gain_min": 162.1,
+     "gain_min": 159.6,
      "comptes": [
       {
        "compte": 1,
        "mise": 67,
        "sur": "Cagliari Calcio",
-       "cote": 4.69,
-       "recu": 314.2,
-       "gain": 164.2
+       "cote": 4.66,
+       "recu": 312.2,
+       "gain": 162.2
       },
       {
        "compte": 2,
        "mise": 83,
        "sur": "Nul",
-       "cote": 3.76,
-       "recu": 312.1,
-       "gain": 162.1
+       "cote": 3.73,
+       "recu": 309.6,
+       "gain": 159.6
       }
      ],
      "perte_si": "AC Milan",
@@ -10870,23 +11044,23 @@
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 28.5,
+     "gain_min": 29.0,
      "comptes": [
       {
        "compte": 1,
        "mise": 48,
        "sur": "Nul",
-       "cote": 3.76,
-       "recu": 180.5,
-       "gain": 30.5
+       "cote": 3.73,
+       "recu": 179.0,
+       "gain": 29.0
       },
       {
        "compte": 2,
        "mise": 102,
        "sur": "AC Milan",
-       "cote": 1.75,
-       "recu": 178.5,
-       "gain": 28.5
+       "cote": 1.76,
+       "recu": 179.5,
+       "gain": 29.5
       }
      ],
      "perte_si": "Cagliari Calcio",
@@ -10896,23 +11070,23 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 40.8,
+     "gain_min": 41.1,
      "comptes": [
       {
        "compte": 1,
        "mise": 41,
        "sur": "Cagliari Calcio",
-       "cote": 4.69,
-       "recu": 192.3,
-       "gain": 42.3
+       "cote": 4.66,
+       "recu": 191.1,
+       "gain": 41.1
       },
       {
        "compte": 2,
        "mise": 109,
        "sur": "AC Milan",
-       "cote": 1.75,
-       "recu": 190.8,
-       "gain": 40.8
+       "cote": 1.76,
+       "recu": 191.8,
+       "gain": 41.8
       }
      ],
      "perte_si": "Nul",
@@ -11165,20 +11339,20 @@
    "equipe1": "Ittihad Tanger",
    "equipe2": "Hassania Union Sport Agadir",
    "cotes_1x2": {
-    "1": 2.18,
-    "X": 3.03,
-    "2": 3.32
+    "1": 2.2,
+    "X": 3.08,
+    "2": 3.22
    },
    "double_chance": [
     {
      "pari": "1X",
-     "cote": "1.30",
+     "cote": "1.31",
      "feu": false,
      "modele": null
     },
     {
      "pari": "X2",
-     "cote": "1.58",
+     "cote": "1.57",
      "feu": false,
      "modele": null
     },
@@ -11192,50 +11366,50 @@
    "paires": [
     {
      "paire": "1X",
-     "total": 150,
-     "gain_min": 39.7,
+     "total": 151,
+     "gain_min": 42.6,
      "comptes": [
       {
        "compte": 1,
-       "mise": 87,
+       "mise": 88,
        "sur": "Ittihad Tanger",
-       "cote": 2.18,
-       "recu": 189.7,
-       "gain": 39.7
+       "cote": 2.2,
+       "recu": 193.6,
+       "gain": 42.6
       },
       {
        "compte": 2,
        "mise": 63,
        "sur": "Nul",
-       "cote": 3.03,
-       "recu": 190.9,
-       "gain": 40.9
+       "cote": 3.08,
+       "recu": 194.0,
+       "gain": 43.0
       }
      ],
      "perte_si": "Hassania Union Sport Agadir",
-     "perte": 150,
+     "perte": 151,
      "proba": null
     },
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 86.3,
+     "gain_min": 85.1,
      "comptes": [
       {
        "compte": 1,
-       "mise": 78,
+       "mise": 77,
        "sur": "Nul",
-       "cote": 3.03,
-       "recu": 236.3,
-       "gain": 86.3
+       "cote": 3.08,
+       "recu": 237.2,
+       "gain": 87.2
       },
       {
        "compte": 2,
-       "mise": 72,
+       "mise": 73,
        "sur": "Hassania Union Sport Agadir",
-       "cote": 3.32,
-       "recu": 239.0,
-       "gain": 89.0
+       "cote": 3.22,
+       "recu": 235.1,
+       "gain": 85.1
       }
      ],
      "perte_si": "Ittihad Tanger",
@@ -11245,23 +11419,23 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 45.9,
+     "gain_min": 45.8,
      "comptes": [
       {
        "compte": 1,
-       "mise": 91,
+       "mise": 89,
        "sur": "Ittihad Tanger",
-       "cote": 2.18,
-       "recu": 198.4,
-       "gain": 48.4
+       "cote": 2.2,
+       "recu": 195.8,
+       "gain": 45.8
       },
       {
        "compte": 2,
-       "mise": 59,
+       "mise": 61,
        "sur": "Hassania Union Sport Agadir",
-       "cote": 3.32,
-       "recu": 195.9,
-       "gain": 45.9
+       "cote": 3.22,
+       "recu": 196.4,
+       "gain": 46.4
       }
      ],
      "perte_si": "Nul",
@@ -11294,7 +11468,7 @@
    "double_chance": [
     {
      "pari": "1X",
-     "cote": "4.38",
+     "cote": "4.29",
      "feu": false,
      "modele": null
     },
@@ -11358,7 +11532,7 @@
    "equipe2": "Getafe CF",
    "cotes_1x2": {
     "1": 1.94,
-    "X": 3.28,
+    "X": 3.27,
     "2": 4.35
    },
    "double_chance": [
@@ -11370,7 +11544,7 @@
     },
     {
      "pari": "X2",
-     "cote": "1.82",
+     "cote": "1.81",
      "feu": false,
      "modele": 13
     },
@@ -11399,9 +11573,9 @@
        "compte": 2,
        "mise": 56,
        "sur": "Nul",
-       "cote": 3.28,
-       "recu": 183.7,
-       "gain": 33.7
+       "cote": 3.27,
+       "recu": 183.1,
+       "gain": 33.1
       }
      ],
      "perte_si": "Getafe CF",
@@ -11417,9 +11591,9 @@
        "compte": 1,
        "mise": 86,
        "sur": "Nul",
-       "cote": 3.28,
-       "recu": 282.1,
-       "gain": 132.1
+       "cote": 3.27,
+       "recu": 281.2,
+       "gain": 131.2
       },
       {
        "compte": 2,
@@ -11654,26 +11828,26 @@
    "equipe1": "Casa Pia Lisbon",
    "equipe2": "SC Braga",
    "cotes_1x2": {
-    "1": 6.93,
-    "X": 4.42,
-    "2": 1.47
+    "1": 7.45,
+    "X": 4.57,
+    "2": 1.44
    },
    "double_chance": [
     {
      "pari": "1X",
-     "cote": "2.50",
+     "cote": "2.60",
      "feu": false,
      "modele": null
     },
     {
      "pari": "X2",
-     "cote": "1.13",
+     "cote": "1.12",
      "feu": true,
      "modele": null
     },
     {
      "pari": "12",
-     "cote": "1.23",
+     "cote": "1.22",
      "feu": false,
      "modele": null
     }
@@ -11682,23 +11856,23 @@
     {
      "paire": "1X",
      "total": 150,
-     "gain_min": 251.9,
+     "gain_min": 274.7,
      "comptes": [
       {
        "compte": 1,
-       "mise": 58,
+       "mise": 57,
        "sur": "Casa Pia Lisbon",
-       "cote": 6.93,
-       "recu": 401.9,
-       "gain": 251.9
+       "cote": 7.45,
+       "recu": 424.7,
+       "gain": 274.7
       },
       {
        "compte": 2,
-       "mise": 92,
+       "mise": 93,
        "sur": "Nul",
-       "cote": 4.42,
-       "recu": 406.6,
-       "gain": 256.6
+       "cote": 4.57,
+       "recu": 425.0,
+       "gain": 275.0
       }
      ],
      "perte_si": "SC Braga",
@@ -11706,51 +11880,25 @@
      "proba": null
     },
     {
-     "paire": "X2",
-     "total": 196,
-     "gain_min": 20.1,
-     "comptes": [
-      {
-       "compte": 1,
-       "mise": 49,
-       "sur": "Nul",
-       "cote": 4.42,
-       "recu": 216.6,
-       "gain": 20.6
-      },
-      {
-       "compte": 2,
-       "mise": 147,
-       "sur": "SC Braga",
-       "cote": 1.47,
-       "recu": 216.1,
-       "gain": 20.1
-      }
-     ],
-     "perte_si": "Casa Pia Lisbon",
-     "perte": 196,
-     "proba": null
-    },
-    {
      "paire": "12",
      "total": 150,
-     "gain_min": 30.2,
+     "gain_min": 28.8,
      "comptes": [
       {
        "compte": 1,
-       "mise": 26,
+       "mise": 24,
        "sur": "Casa Pia Lisbon",
-       "cote": 6.93,
-       "recu": 180.2,
-       "gain": 30.2
+       "cote": 7.45,
+       "recu": 178.8,
+       "gain": 28.8
       },
       {
        "compte": 2,
-       "mise": 124,
+       "mise": 126,
        "sur": "SC Braga",
-       "cote": 1.47,
-       "recu": 182.3,
-       "gain": 32.3
+       "cote": 1.44,
+       "recu": 181.4,
+       "gain": 31.4
       }
      ],
      "perte_si": "Nul",
@@ -20657,9 +20805,9 @@
    "equipe1": "Greenock Morton FC",
    "equipe2": "Ayr United FC",
    "cotes_1x2": {
-    "1": 3.11,
-    "X": 3.36,
-    "2": 2.27
+    "1": 3.05,
+    "X": 3.44,
+    "2": 2.26
    },
    "double_chance": [
     {
@@ -20685,23 +20833,23 @@
     {
      "paire": "1X",
      "total": 150,
-     "gain_min": 91.9,
+     "gain_min": 90.8,
      "comptes": [
       {
        "compte": 1,
-       "mise": 78,
+       "mise": 80,
        "sur": "Greenock Morton FC",
-       "cote": 3.11,
-       "recu": 242.6,
-       "gain": 92.6
+       "cote": 3.05,
+       "recu": 244.0,
+       "gain": 94.0
       },
       {
        "compte": 2,
-       "mise": 72,
+       "mise": 70,
        "sur": "Nul",
-       "cote": 3.36,
-       "recu": 241.9,
-       "gain": 91.9
+       "cote": 3.44,
+       "recu": 240.8,
+       "gain": 90.8
       }
      ],
      "perte_si": "Ayr United FC",
@@ -20711,23 +20859,23 @@
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 51.6,
+     "gain_min": 53.0,
      "comptes": [
       {
        "compte": 1,
-       "mise": 60,
+       "mise": 59,
        "sur": "Nul",
-       "cote": 3.36,
-       "recu": 201.6,
-       "gain": 51.6
+       "cote": 3.44,
+       "recu": 203.0,
+       "gain": 53.0
       },
       {
        "compte": 2,
-       "mise": 90,
+       "mise": 91,
        "sur": "Ayr United FC",
-       "cote": 2.27,
-       "recu": 204.3,
-       "gain": 54.3
+       "cote": 2.26,
+       "recu": 205.7,
+       "gain": 55.7
       }
      ],
      "perte_si": "Greenock Morton FC",
@@ -20737,23 +20885,23 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 45.9,
+     "gain_min": 44.4,
      "comptes": [
       {
        "compte": 1,
-       "mise": 63,
+       "mise": 64,
        "sur": "Greenock Morton FC",
-       "cote": 3.11,
-       "recu": 195.9,
-       "gain": 45.9
+       "cote": 3.05,
+       "recu": 195.2,
+       "gain": 45.2
       },
       {
        "compte": 2,
-       "mise": 87,
+       "mise": 86,
        "sur": "Ayr United FC",
-       "cote": 2.27,
-       "recu": 197.5,
-       "gain": 47.5
+       "cote": 2.26,
+       "recu": 194.4,
+       "gain": 44.4
       }
      ],
      "perte_si": "Nul",
@@ -21667,14 +21815,14 @@
    "equipe1": "CD Numancia",
    "equipe2": "Athletic Bilbao",
    "cotes_1x2": {
-    "1": 9.66,
-    "X": 5.6,
-    "2": 1.29
+    "1": 9.73,
+    "X": 5.63,
+    "2": 1.28
    },
    "double_chance": [
     {
      "pari": "1X",
-     "cote": "3.17",
+     "cote": "3.19",
      "feu": false,
      "modele": 67
     },
@@ -21695,23 +21843,23 @@
     {
      "paire": "1X",
      "total": 150,
-     "gain_min": 381.3,
+     "gain_min": 384.9,
      "comptes": [
       {
        "compte": 1,
        "mise": 55,
        "sur": "CD Numancia",
-       "cote": 9.66,
-       "recu": 531.3,
-       "gain": 381.3
+       "cote": 9.73,
+       "recu": 535.1,
+       "gain": 385.1
       },
       {
        "compte": 2,
        "mise": 95,
        "sur": "Nul",
-       "cote": 5.6,
-       "recu": 532.0,
-       "gain": 382.0
+       "cote": 5.63,
+       "recu": 534.9,
+       "gain": 384.9
       }
      ],
      "perte_si": "Athletic Bilbao",
@@ -21720,28 +21868,28 @@
     },
     {
      "paire": "12",
-     "total": 150,
-     "gain_min": 20.3,
+     "total": 154,
+     "gain_min": 20.1,
      "comptes": [
       {
        "compte": 1,
        "mise": 18,
        "sur": "CD Numancia",
-       "cote": 9.66,
-       "recu": 173.9,
-       "gain": 23.9
+       "cote": 9.73,
+       "recu": 175.1,
+       "gain": 21.1
       },
       {
        "compte": 2,
-       "mise": 132,
+       "mise": 136,
        "sur": "Athletic Bilbao",
-       "cote": 1.29,
-       "recu": 170.3,
-       "gain": 20.3
+       "cote": 1.28,
+       "recu": 174.1,
+       "gain": 20.1
       }
      ],
      "perte_si": "Nul",
-     "perte": 150,
+     "perte": 154,
      "proba": 73
     }
    ],
@@ -24760,26 +24908,26 @@
    "equipe1": "SL Benfica B",
    "equipe2": "AVS Futebol SAD",
    "cotes_1x2": {
-    "1": 1.72,
+    "1": 1.69,
     "X": 3.95,
-    "2": 4.05
+    "2": 4.23
    },
    "double_chance": [
     {
      "pari": "1X",
-     "cote": "1.23",
+     "cote": "1.21",
      "feu": false,
      "modele": null
     },
     {
      "pari": "X2",
-     "cote": "1.91",
+     "cote": "1.94",
      "feu": false,
      "modele": null
     },
     {
      "pari": "12",
-     "cote": "1.23",
+     "cote": "1.24",
      "feu": false,
      "modele": null
     }
@@ -24788,23 +24936,23 @@
     {
      "paire": "1X",
      "total": 150,
-     "gain_min": 28.9,
+     "gain_min": 27.4,
      "comptes": [
       {
        "compte": 1,
-       "mise": 104,
+       "mise": 105,
        "sur": "SL Benfica B",
-       "cote": 1.72,
-       "recu": 178.9,
-       "gain": 28.9
+       "cote": 1.69,
+       "recu": 177.4,
+       "gain": 27.4
       },
       {
        "compte": 2,
-       "mise": 46,
+       "mise": 45,
        "sur": "Nul",
        "cote": 3.95,
-       "recu": 181.7,
-       "gain": 31.7
+       "recu": 177.8,
+       "gain": 27.8
       }
      ],
      "perte_si": "AVS Futebol SAD",
@@ -24814,23 +24962,23 @@
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 149.7,
+     "gain_min": 154.6,
      "comptes": [
       {
        "compte": 1,
-       "mise": 76,
+       "mise": 78,
        "sur": "Nul",
        "cote": 3.95,
-       "recu": 300.2,
-       "gain": 150.2
+       "recu": 308.1,
+       "gain": 158.1
       },
       {
        "compte": 2,
-       "mise": 74,
+       "mise": 72,
        "sur": "AVS Futebol SAD",
-       "cote": 4.05,
-       "recu": 299.7,
-       "gain": 149.7
+       "cote": 4.23,
+       "recu": 304.6,
+       "gain": 154.6
       }
      ],
      "perte_si": "SL Benfica B",
@@ -24840,23 +24988,23 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 30.6,
+     "gain_min": 30.8,
      "comptes": [
       {
        "compte": 1,
-       "mise": 105,
+       "mise": 107,
        "sur": "SL Benfica B",
-       "cote": 1.72,
-       "recu": 180.6,
-       "gain": 30.6
+       "cote": 1.69,
+       "recu": 180.8,
+       "gain": 30.8
       },
       {
        "compte": 2,
-       "mise": 45,
+       "mise": 43,
        "sur": "AVS Futebol SAD",
-       "cote": 4.05,
-       "recu": 182.2,
-       "gain": 32.2
+       "cote": 4.23,
+       "recu": 181.9,
+       "gain": 31.9
       }
      ],
      "perte_si": "Nul",
@@ -25671,9 +25819,9 @@
    "equipe1": "UD Almeria",
    "equipe2": "Granada CF",
    "cotes_1x2": {
-    "1": 1.95,
-    "X": 3.57,
-    "2": 3.76
+    "1": 1.94,
+    "X": 3.58,
+    "2": 3.77
    },
    "double_chance": [
     {
@@ -25699,23 +25847,23 @@
     {
      "paire": "1X",
      "total": 150,
-     "gain_min": 39.2,
+     "gain_min": 38.2,
      "comptes": [
       {
        "compte": 1,
        "mise": 97,
        "sur": "UD Almeria",
-       "cote": 1.95,
-       "recu": 189.2,
-       "gain": 39.2
+       "cote": 1.94,
+       "recu": 188.2,
+       "gain": 38.2
       },
       {
        "compte": 2,
        "mise": 53,
        "sur": "Nul",
-       "cote": 3.57,
-       "recu": 189.2,
-       "gain": 39.2
+       "cote": 3.58,
+       "recu": 189.7,
+       "gain": 39.7
       }
      ],
      "perte_si": "Granada CF",
@@ -25725,23 +25873,23 @@
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 124.5,
+     "gain_min": 125.2,
      "comptes": [
       {
        "compte": 1,
        "mise": 77,
        "sur": "Nul",
-       "cote": 3.57,
-       "recu": 274.9,
-       "gain": 124.9
+       "cote": 3.58,
+       "recu": 275.7,
+       "gain": 125.7
       },
       {
        "compte": 2,
        "mise": 73,
        "sur": "Granada CF",
-       "cote": 3.76,
-       "recu": 274.5,
-       "gain": 124.5
+       "cote": 3.77,
+       "recu": 275.2,
+       "gain": 125.2
       }
      ],
      "perte_si": "UD Almeria",
@@ -25751,23 +25899,23 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 41.8,
+     "gain_min": 42.1,
      "comptes": [
       {
        "compte": 1,
        "mise": 99,
        "sur": "UD Almeria",
-       "cote": 1.95,
-       "recu": 193.0,
-       "gain": 43.0
+       "cote": 1.94,
+       "recu": 192.1,
+       "gain": 42.1
       },
       {
        "compte": 2,
        "mise": 51,
        "sur": "Granada CF",
-       "cote": 3.76,
-       "recu": 191.8,
-       "gain": 41.8
+       "cote": 3.77,
+       "recu": 192.3,
+       "gain": 42.3
       }
      ],
      "perte_si": "Nul",
@@ -25897,26 +26045,26 @@
    "equipe1": "Club Deportivo Eldense",
    "equipe2": "Tenerife CD",
    "cotes_1x2": {
-    "1": 2.14,
-    "X": 3.17,
-    "2": 3.61
+    "1": 2.19,
+    "X": 3.1,
+    "2": 3.56
    },
    "double_chance": [
     {
      "pari": "1X",
-     "cote": "1.30",
+     "cote": "1.31",
      "feu": false,
      "modele": null
     },
     {
      "pari": "X2",
-     "cote": "1.68",
+     "cote": "1.65",
      "feu": false,
      "modele": null
     },
     {
      "pari": "12",
-     "cote": "1.36",
+     "cote": "1.38",
      "feu": false,
      "modele": null
     }
@@ -25925,23 +26073,23 @@
     {
      "paire": "1X",
      "total": 150,
-     "gain_min": 40.2,
+     "gain_min": 42.2,
      "comptes": [
       {
        "compte": 1,
-       "mise": 90,
+       "mise": 88,
        "sur": "Club Deportivo Eldense",
-       "cote": 2.14,
-       "recu": 192.6,
-       "gain": 42.6
+       "cote": 2.19,
+       "recu": 192.7,
+       "gain": 42.7
       },
       {
        "compte": 2,
-       "mise": 60,
+       "mise": 62,
        "sur": "Nul",
-       "cote": 3.17,
-       "recu": 190.2,
-       "gain": 40.2
+       "cote": 3.1,
+       "recu": 192.2,
+       "gain": 42.2
       }
      ],
      "perte_si": "Tenerife CD",
@@ -25951,23 +26099,23 @@
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 102.7,
+     "gain_min": 98.0,
      "comptes": [
       {
        "compte": 1,
        "mise": 80,
        "sur": "Nul",
-       "cote": 3.17,
-       "recu": 253.6,
-       "gain": 103.6
+       "cote": 3.1,
+       "recu": 248.0,
+       "gain": 98.0
       },
       {
        "compte": 2,
        "mise": 70,
        "sur": "Tenerife CD",
-       "cote": 3.61,
-       "recu": 252.7,
-       "gain": 102.7
+       "cote": 3.56,
+       "recu": 249.2,
+       "gain": 99.2
       }
      ],
      "perte_si": "Club Deportivo Eldense",
@@ -25977,23 +26125,23 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 51.2,
+     "gain_min": 52.9,
      "comptes": [
       {
        "compte": 1,
-       "mise": 94,
+       "mise": 93,
        "sur": "Club Deportivo Eldense",
-       "cote": 2.14,
-       "recu": 201.2,
-       "gain": 51.2
+       "cote": 2.19,
+       "recu": 203.7,
+       "gain": 53.7
       },
       {
        "compte": 2,
-       "mise": 56,
+       "mise": 57,
        "sur": "Tenerife CD",
-       "cote": 3.61,
-       "recu": 202.2,
-       "gain": 52.2
+       "cote": 3.56,
+       "recu": 202.9,
+       "gain": 52.9
       }
      ],
      "perte_si": "Nul",
@@ -26020,7 +26168,7 @@
    "equipe2": "Sporting Gijon",
    "cotes_1x2": {
     "1": 2.18,
-    "X": 3.25,
+    "X": 3.26,
     "2": 3.4
    },
    "double_chance": [
@@ -26047,7 +26195,7 @@
     {
      "paire": "1X",
      "total": 150,
-     "gain_min": 45.0,
+     "gain_min": 45.6,
      "comptes": [
       {
        "compte": 1,
@@ -26061,9 +26209,9 @@
        "compte": 2,
        "mise": 60,
        "sur": "Nul",
-       "cote": 3.25,
-       "recu": 195.0,
-       "gain": 45.0
+       "cote": 3.26,
+       "recu": 195.6,
+       "gain": 45.6
       }
      ],
      "perte_si": "Sporting Gijon",
@@ -26079,9 +26227,9 @@
        "compte": 1,
        "mise": 77,
        "sur": "Nul",
-       "cote": 3.25,
-       "recu": 250.2,
-       "gain": 100.2
+       "cote": 3.26,
+       "recu": 251.0,
+       "gain": 101.0
       },
       {
        "compte": 2,
@@ -26141,7 +26289,7 @@
    "equipe1": "CD Mirandes",
    "equipe2": "CD Leganes",
    "cotes_1x2": {
-    "1": 2.88,
+    "1": 2.87,
     "X": 3.34,
     "2": 2.42
    },
@@ -26175,9 +26323,9 @@
        "compte": 1,
        "mise": 81,
        "sur": "CD Mirandes",
-       "cote": 2.88,
-       "recu": 233.3,
-       "gain": 83.3
+       "cote": 2.87,
+       "recu": 232.5,
+       "gain": 82.5
       },
       {
        "compte": 2,
@@ -26221,23 +26369,23 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 45.8,
+     "gain_min": 46.0,
      "comptes": [
       {
        "compte": 1,
-       "mise": 68,
+       "mise": 69,
        "sur": "CD Mirandes",
-       "cote": 2.88,
-       "recu": 195.8,
-       "gain": 45.8
+       "cote": 2.87,
+       "recu": 198.0,
+       "gain": 48.0
       },
       {
        "compte": 2,
-       "mise": 82,
+       "mise": 81,
        "sur": "CD Leganes",
        "cote": 2.42,
-       "recu": 198.4,
-       "gain": 48.4
+       "recu": 196.0,
+       "gain": 46.0
       }
      ],
      "perte_si": "Nul",
@@ -26263,9 +26411,9 @@
    "equipe1": "Cultural Leonesa",
    "equipe2": "CD Castellon",
    "cotes_1x2": {
-    "1": 4.28,
-    "X": 3.78,
-    "2": 1.78
+    "1": 4.3,
+    "X": 3.8,
+    "2": 1.77
    },
    "double_chance": [
     {
@@ -26291,23 +26439,23 @@
     {
      "paire": "1X",
      "total": 150,
-     "gain_min": 149.6,
+     "gain_min": 151.0,
      "comptes": [
       {
        "compte": 1,
        "mise": 70,
        "sur": "Cultural Leonesa",
-       "cote": 4.28,
-       "recu": 299.6,
-       "gain": 149.6
+       "cote": 4.3,
+       "recu": 301.0,
+       "gain": 151.0
       },
       {
        "compte": 2,
        "mise": 80,
        "sur": "Nul",
-       "cote": 3.78,
-       "recu": 302.4,
-       "gain": 152.4
+       "cote": 3.8,
+       "recu": 304.0,
+       "gain": 154.0
       }
      ],
      "perte_si": "CD Castellon",
@@ -26317,23 +26465,23 @@
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 31.4,
+     "gain_min": 30.5,
      "comptes": [
       {
        "compte": 1,
        "mise": 48,
        "sur": "Nul",
-       "cote": 3.78,
-       "recu": 181.4,
-       "gain": 31.4
+       "cote": 3.8,
+       "recu": 182.4,
+       "gain": 32.4
       },
       {
        "compte": 2,
        "mise": 102,
        "sur": "CD Castellon",
-       "cote": 1.78,
-       "recu": 181.6,
-       "gain": 31.6
+       "cote": 1.77,
+       "recu": 180.5,
+       "gain": 30.5
       }
      ],
      "perte_si": "Cultural Leonesa",
@@ -26343,23 +26491,23 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 38.3,
+     "gain_min": 37.6,
      "comptes": [
       {
        "compte": 1,
        "mise": 44,
        "sur": "Cultural Leonesa",
-       "cote": 4.28,
-       "recu": 188.3,
-       "gain": 38.3
+       "cote": 4.3,
+       "recu": 189.2,
+       "gain": 39.2
       },
       {
        "compte": 2,
        "mise": 106,
        "sur": "CD Castellon",
-       "cote": 1.78,
-       "recu": 188.7,
-       "gain": 38.7
+       "cote": 1.77,
+       "recu": 187.6,
+       "gain": 37.6
       }
      ],
      "perte_si": "Nul",
@@ -26386,7 +26534,7 @@
    "equipe2": "Real Valladolid",
    "cotes_1x2": {
     "1": 3.53,
-    "X": 3.51,
+    "X": 3.52,
     "2": 2.03
    },
    "double_chance": [
@@ -26413,7 +26561,7 @@
     {
      "paire": "1X",
      "total": 150,
-     "gain_min": 113.2,
+     "gain_min": 114.0,
      "comptes": [
       {
        "compte": 1,
@@ -26427,9 +26575,9 @@
        "compte": 2,
        "mise": 75,
        "sur": "Nul",
-       "cote": 3.51,
-       "recu": 263.2,
-       "gain": 113.2
+       "cote": 3.52,
+       "recu": 264.0,
+       "gain": 114.0
       }
      ],
      "perte_si": "Real Valladolid",
@@ -26445,9 +26593,9 @@
        "compte": 1,
        "mise": 55,
        "sur": "Nul",
-       "cote": 3.51,
-       "recu": 193.0,
-       "gain": 43.0
+       "cote": 3.52,
+       "recu": 193.6,
+       "gain": 43.6
       },
       {
        "compte": 2,
@@ -27384,7 +27532,7 @@
    "cotes_1x2": {
     "1": 1.68,
     "X": 4.21,
-    "2": 4.61
+    "2": 4.64
    },
    "double_chance": [
     {
@@ -27395,13 +27543,13 @@
     },
     {
      "pari": "X2",
-     "cote": "2.11",
+     "cote": "2.12",
      "feu": false,
      "modele": 44
     },
     {
      "pari": "12",
-     "cote": "1.24",
+     "cote": "1.25",
      "feu": false,
      "modele": 76
     }
@@ -27436,23 +27584,23 @@
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 178.4,
+     "gain_min": 179.4,
      "comptes": [
       {
        "compte": 1,
-       "mise": 78,
+       "mise": 79,
        "sur": "Nul",
        "cote": 4.21,
-       "recu": 328.4,
-       "gain": 178.4
+       "recu": 332.6,
+       "gain": 182.6
       },
       {
        "compte": 2,
-       "mise": 72,
+       "mise": 71,
        "sur": "Leeds United",
-       "cote": 4.61,
-       "recu": 331.9,
-       "gain": 181.9
+       "cote": 4.64,
+       "recu": 329.4,
+       "gain": 179.4
       }
      ],
      "perte_si": "Manchester City",
@@ -27462,7 +27610,7 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 34.4,
+     "gain_min": 34.8,
      "comptes": [
       {
        "compte": 1,
@@ -27476,9 +27624,9 @@
        "compte": 2,
        "mise": 40,
        "sur": "Leeds United",
-       "cote": 4.61,
-       "recu": 184.4,
-       "gain": 34.4
+       "cote": 4.64,
+       "recu": 185.6,
+       "gain": 35.6
       }
      ],
      "perte_si": "Nul",
@@ -28779,9 +28927,9 @@
    "equipe1": "Aston Villa",
    "equipe2": "Everton FC",
    "cotes_1x2": {
-    "1": 1.96,
-    "X": 3.72,
-    "2": 3.69
+    "1": 1.95,
+    "X": 3.73,
+    "2": 3.71
    },
    "double_chance": [
     {
@@ -28807,23 +28955,23 @@
     {
      "paire": "1X",
      "total": 150,
-     "gain_min": 42.1,
+     "gain_min": 40.2,
      "comptes": [
       {
        "compte": 1,
-       "mise": 98,
+       "mise": 99,
        "sur": "Aston Villa",
-       "cote": 1.96,
-       "recu": 192.1,
-       "gain": 42.1
+       "cote": 1.95,
+       "recu": 193.0,
+       "gain": 43.0
       },
       {
        "compte": 2,
-       "mise": 52,
+       "mise": 51,
        "sur": "Nul",
-       "cote": 3.72,
-       "recu": 193.4,
-       "gain": 43.4
+       "cote": 3.73,
+       "recu": 190.2,
+       "gain": 40.2
       }
      ],
      "perte_si": "Everton FC",
@@ -28833,23 +28981,23 @@
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 126.8,
+     "gain_min": 128.2,
      "comptes": [
       {
        "compte": 1,
        "mise": 75,
        "sur": "Nul",
-       "cote": 3.72,
-       "recu": 279.0,
-       "gain": 129.0
+       "cote": 3.73,
+       "recu": 279.8,
+       "gain": 129.8
       },
       {
        "compte": 2,
        "mise": 75,
        "sur": "Everton FC",
-       "cote": 3.69,
-       "recu": 276.8,
-       "gain": 126.8
+       "cote": 3.71,
+       "recu": 278.2,
+       "gain": 128.2
       }
      ],
      "perte_si": "Aston Villa",
@@ -28859,23 +29007,23 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 41.9,
+     "gain_min": 41.1,
      "comptes": [
       {
        "compte": 1,
        "mise": 98,
        "sur": "Aston Villa",
-       "cote": 1.96,
-       "recu": 192.1,
-       "gain": 42.1
+       "cote": 1.95,
+       "recu": 191.1,
+       "gain": 41.1
       },
       {
        "compte": 2,
        "mise": 52,
        "sur": "Everton FC",
-       "cote": 3.69,
-       "recu": 191.9,
-       "gain": 41.9
+       "cote": 3.71,
+       "recu": 192.9,
+       "gain": 42.9
       }
      ],
      "perte_si": "Nul",
@@ -30591,26 +30739,26 @@
    "equipe1": "Gremio FB Porto Alegrense RS",
    "equipe2": "Mirassol FC SP",
    "cotes_1x2": {
-    "1": 1.85,
-    "X": 3.78,
-    "2": 3.93
+    "1": 1.9,
+    "X": 3.69,
+    "2": 3.8
    },
    "double_chance": [
     {
      "pari": "1X",
-     "cote": "1.26",
+     "cote": "1.28",
      "feu": false,
      "modele": null
     },
     {
      "pari": "X2",
-     "cote": "1.89",
+     "cote": "1.84",
      "feu": false,
      "modele": null
     },
     {
      "pari": "12",
-     "cote": "1.28",
+     "cote": "1.29",
      "feu": false,
      "modele": null
     }
@@ -30619,23 +30767,23 @@
     {
      "paire": "1X",
      "total": 150,
-     "gain_min": 35.2,
+     "gain_min": 38.1,
      "comptes": [
       {
        "compte": 1,
-       "mise": 101,
+       "mise": 99,
        "sur": "Gremio FB Porto Alegrense RS",
-       "cote": 1.85,
-       "recu": 186.9,
-       "gain": 36.9
+       "cote": 1.9,
+       "recu": 188.1,
+       "gain": 38.1
       },
       {
        "compte": 2,
-       "mise": 49,
+       "mise": 51,
        "sur": "Nul",
-       "cote": 3.78,
-       "recu": 185.2,
-       "gain": 35.2
+       "cote": 3.69,
+       "recu": 188.2,
+       "gain": 38.2
       }
      ],
      "perte_si": "Mirassol FC SP",
@@ -30645,23 +30793,23 @@
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 137.3,
+     "gain_min": 130.4,
      "comptes": [
       {
        "compte": 1,
        "mise": 76,
        "sur": "Nul",
-       "cote": 3.78,
-       "recu": 287.3,
-       "gain": 137.3
+       "cote": 3.69,
+       "recu": 280.4,
+       "gain": 130.4
       },
       {
        "compte": 2,
        "mise": 74,
        "sur": "Mirassol FC SP",
-       "cote": 3.93,
-       "recu": 290.8,
-       "gain": 140.8
+       "cote": 3.8,
+       "recu": 281.2,
+       "gain": 131.2
       }
      ],
      "perte_si": "Gremio FB Porto Alegrense RS",
@@ -30671,23 +30819,23 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 38.6,
+     "gain_min": 40.0,
      "comptes": [
       {
        "compte": 1,
-       "mise": 102,
+       "mise": 100,
        "sur": "Gremio FB Porto Alegrense RS",
-       "cote": 1.85,
-       "recu": 188.7,
-       "gain": 38.7
+       "cote": 1.9,
+       "recu": 190.0,
+       "gain": 40.0
       },
       {
        "compte": 2,
-       "mise": 48,
+       "mise": 50,
        "sur": "Mirassol FC SP",
-       "cote": 3.93,
-       "recu": 188.6,
-       "gain": 38.6
+       "cote": 3.8,
+       "recu": 190.0,
+       "gain": 40.0
       }
      ],
      "perte_si": "Nul",
@@ -30835,26 +30983,26 @@
    "equipe1": "Red Bull Bragantino SP",
    "equipe2": "Fluminense FC RJ",
    "cotes_1x2": {
-    "1": 2.08,
-    "X": 3.6,
-    "2": 3.32
+    "1": 2.18,
+    "X": 3.53,
+    "2": 3.15
    },
    "double_chance": [
     {
      "pari": "1X",
-     "cote": "1.34",
+     "cote": "1.36",
      "feu": false,
      "modele": null
     },
     {
      "pari": "X2",
-     "cote": "1.71",
+     "cote": "1.65",
      "feu": false,
      "modele": null
     },
     {
      "pari": "12",
-     "cote": "1.30",
+     "cote": "1.31",
      "feu": false,
      "modele": null
     }
@@ -30863,23 +31011,23 @@
     {
      "paire": "1X",
      "total": 150,
-     "gain_min": 47.6,
+     "gain_min": 51.2,
      "comptes": [
       {
        "compte": 1,
-       "mise": 95,
+       "mise": 93,
        "sur": "Red Bull Bragantino SP",
-       "cote": 2.08,
-       "recu": 197.6,
-       "gain": 47.6
+       "cote": 2.18,
+       "recu": 202.7,
+       "gain": 52.7
       },
       {
        "compte": 2,
-       "mise": 55,
+       "mise": 57,
        "sur": "Nul",
-       "cote": 3.6,
-       "recu": 198.0,
-       "gain": 48.0
+       "cote": 3.53,
+       "recu": 201.2,
+       "gain": 51.2
       }
      ],
      "perte_si": "Fluminense FC RJ",
@@ -30889,23 +31037,23 @@
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 109.0,
+     "gain_min": 98.8,
      "comptes": [
       {
        "compte": 1,
-       "mise": 72,
+       "mise": 71,
        "sur": "Nul",
-       "cote": 3.6,
-       "recu": 259.2,
-       "gain": 109.2
+       "cote": 3.53,
+       "recu": 250.6,
+       "gain": 100.6
       },
       {
        "compte": 2,
-       "mise": 78,
+       "mise": 79,
        "sur": "Fluminense FC RJ",
-       "cote": 3.32,
-       "recu": 259.0,
-       "gain": 109.0
+       "cote": 3.15,
+       "recu": 248.8,
+       "gain": 98.8
       }
      ],
      "perte_si": "Red Bull Bragantino SP",
@@ -30915,23 +31063,23 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 41.4,
+     "gain_min": 42.2,
      "comptes": [
       {
        "compte": 1,
-       "mise": 92,
+       "mise": 89,
        "sur": "Red Bull Bragantino SP",
-       "cote": 2.08,
-       "recu": 191.4,
-       "gain": 41.4
+       "cote": 2.18,
+       "recu": 194.0,
+       "gain": 44.0
       },
       {
        "compte": 2,
-       "mise": 58,
+       "mise": 61,
        "sur": "Fluminense FC RJ",
-       "cote": 3.32,
-       "recu": 192.6,
-       "gain": 42.6
+       "cote": 3.15,
+       "recu": 192.2,
+       "gain": 42.2
       }
      ],
      "perte_si": "Nul",
@@ -30957,20 +31105,20 @@
    "equipe1": "SE Palmeiras SP",
    "equipe2": "Coritiba FC PR",
    "cotes_1x2": {
-    "1": 2.22,
-    "X": 3.47,
-    "2": 3.11
+    "1": 2.19,
+    "X": 3.45,
+    "2": 3.2
    },
    "double_chance": [
     {
      "pari": "1X",
-     "cote": "1.37",
+     "cote": "1.36",
      "feu": false,
      "modele": null
     },
     {
      "pari": "X2",
-     "cote": "1.63",
+     "cote": "1.65",
      "feu": false,
      "modele": null
     },
@@ -30985,23 +31133,23 @@
     {
      "paire": "1X",
      "total": 150,
-     "gain_min": 52.0,
+     "gain_min": 50.1,
      "comptes": [
       {
        "compte": 1,
-       "mise": 91,
+       "mise": 92,
        "sur": "SE Palmeiras SP",
-       "cote": 2.22,
-       "recu": 202.0,
-       "gain": 52.0
+       "cote": 2.19,
+       "recu": 201.5,
+       "gain": 51.5
       },
       {
        "compte": 2,
-       "mise": 59,
+       "mise": 58,
        "sur": "Nul",
-       "cote": 3.47,
-       "recu": 204.7,
-       "gain": 54.7
+       "cote": 3.45,
+       "recu": 200.1,
+       "gain": 50.1
       }
      ],
      "perte_si": "Coritiba FC PR",
@@ -31011,23 +31159,23 @@
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 95.7,
+     "gain_min": 98.4,
      "comptes": [
       {
        "compte": 1,
-       "mise": 71,
+       "mise": 72,
        "sur": "Nul",
-       "cote": 3.47,
-       "recu": 246.4,
-       "gain": 96.4
+       "cote": 3.45,
+       "recu": 248.4,
+       "gain": 98.4
       },
       {
        "compte": 2,
-       "mise": 79,
+       "mise": 78,
        "sur": "Coritiba FC PR",
-       "cote": 3.11,
-       "recu": 245.7,
-       "gain": 95.7
+       "cote": 3.2,
+       "recu": 249.6,
+       "gain": 99.6
       }
      ],
      "perte_si": "SE Palmeiras SP",
@@ -31037,23 +31185,23 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 42.8,
+     "gain_min": 44.9,
      "comptes": [
       {
        "compte": 1,
-       "mise": 88,
+       "mise": 89,
        "sur": "SE Palmeiras SP",
-       "cote": 2.22,
-       "recu": 195.4,
-       "gain": 45.4
+       "cote": 2.19,
+       "recu": 194.9,
+       "gain": 44.9
       },
       {
        "compte": 2,
-       "mise": 62,
+       "mise": 61,
        "sur": "Coritiba FC PR",
-       "cote": 3.11,
-       "recu": 192.8,
-       "gain": 42.8
+       "cote": 3.2,
+       "recu": 195.2,
+       "gain": 45.2
       }
      ],
      "perte_si": "Nul",
@@ -31323,9 +31471,9 @@
    "equipe1": "CR Flamengo RJ",
    "equipe2": "Chapecoense SC",
    "cotes_1x2": {
-    "1": 1.06,
-    "X": 13.28,
-    "2": 23.36
+    "1": 1.07,
+    "X": 12.32,
+    "2": 23.48
    },
    "double_chance": [
     {
@@ -31336,13 +31484,13 @@
     },
     {
      "pari": "X2",
-     "cote": "6.21",
+     "cote": "6.04",
      "feu": false,
      "modele": null
     },
     {
      "pari": "12",
-     "cote": "1.04",
+     "cote": "1.05",
      "feu": true,
      "modele": null
     }
@@ -31351,23 +31499,23 @@
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 1111.4,
+     "gain_min": 1057.4,
      "comptes": [
       {
        "compte": 1,
-       "mise": 96,
+       "mise": 98,
        "sur": "Nul",
-       "cote": 13.28,
-       "recu": 1274.9,
-       "gain": 1124.9
+       "cote": 12.32,
+       "recu": 1207.4,
+       "gain": 1057.4
       },
       {
        "compte": 2,
-       "mise": 54,
+       "mise": 52,
        "sur": "Chapecoense SC",
-       "cote": 23.36,
-       "recu": 1261.4,
-       "gain": 1111.4
+       "cote": 23.48,
+       "recu": 1221.0,
+       "gain": 1071.0
       }
      ],
      "perte_si": "CR Flamengo RJ",
@@ -41838,9 +41986,9 @@
    "equipe1": "Bayern Munich",
    "equipe2": "SC Paderborn 07",
    "cotes_1x2": {
-    "1": 1.2,
-    "X": 7.94,
-    "2": 11.3
+    "1": 1.19,
+    "X": 8.11,
+    "2": 11.54
    },
    "double_chance": [
     {
@@ -41851,7 +41999,7 @@
     },
     {
      "pari": "X2",
-     "cote": "4.08",
+     "cote": "4.15",
      "feu": false,
      "modele": 10
     },
@@ -41866,23 +42014,23 @@
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 548.7,
+     "gain_min": 563.7,
      "comptes": [
       {
        "compte": 1,
        "mise": 88,
        "sur": "Nul",
-       "cote": 7.94,
-       "recu": 698.7,
-       "gain": 548.7
+       "cote": 8.11,
+       "recu": 713.7,
+       "gain": 563.7
       },
       {
        "compte": 2,
        "mise": 62,
        "sur": "SC Paderborn 07",
-       "cote": 11.3,
-       "recu": 700.6,
-       "gain": 550.6
+       "cote": 11.54,
+       "recu": 715.5,
+       "gain": 565.5
       }
      ],
      "perte_si": "Bayern Munich",
@@ -42009,20 +42157,20 @@
    "equipe1": "Pisa SC",
    "equipe2": "Sampdoria Genoa",
    "cotes_1x2": {
-    "1": 1.81,
-    "X": 3.72,
-    "2": 4.22
+    "1": 1.84,
+    "X": 3.66,
+    "2": 4.12
    },
    "double_chance": [
     {
      "pari": "1X",
-     "cote": "1.24",
+     "cote": "1.25",
      "feu": false,
      "modele": 46
     },
     {
      "pari": "X2",
-     "cote": "1.94",
+     "cote": "1.90",
      "feu": false,
      "modele": 80
     },
@@ -42037,23 +42185,23 @@
     {
      "paire": "1X",
      "total": 150,
-     "gain_min": 32.3,
+     "gain_min": 33.0,
      "comptes": [
       {
        "compte": 1,
-       "mise": 101,
+       "mise": 100,
        "sur": "Pisa SC",
-       "cote": 1.81,
-       "recu": 182.8,
-       "gain": 32.8
+       "cote": 1.84,
+       "recu": 184.0,
+       "gain": 34.0
       },
       {
        "compte": 2,
-       "mise": 49,
+       "mise": 50,
        "sur": "Nul",
-       "cote": 3.72,
-       "recu": 182.3,
-       "gain": 32.3
+       "cote": 3.66,
+       "recu": 183.0,
+       "gain": 33.0
       }
      ],
      "perte_si": "Sampdoria Genoa",
@@ -42063,23 +42211,23 @@
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 145.4,
+     "gain_min": 139.1,
      "comptes": [
       {
        "compte": 1,
-       "mise": 80,
+       "mise": 79,
        "sur": "Nul",
-       "cote": 3.72,
-       "recu": 297.6,
-       "gain": 147.6
+       "cote": 3.66,
+       "recu": 289.1,
+       "gain": 139.1
       },
       {
        "compte": 2,
-       "mise": 70,
+       "mise": 71,
        "sur": "Sampdoria Genoa",
-       "cote": 4.22,
-       "recu": 295.4,
-       "gain": 145.4
+       "cote": 4.12,
+       "recu": 292.5,
+       "gain": 142.5
       }
      ],
      "perte_si": "Pisa SC",
@@ -42089,23 +42237,23 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 39.9,
+     "gain_min": 39.5,
      "comptes": [
       {
        "compte": 1,
-       "mise": 105,
+       "mise": 104,
        "sur": "Pisa SC",
-       "cote": 1.81,
-       "recu": 190.1,
-       "gain": 40.1
+       "cote": 1.84,
+       "recu": 191.4,
+       "gain": 41.4
       },
       {
        "compte": 2,
-       "mise": 45,
+       "mise": 46,
        "sur": "Sampdoria Genoa",
-       "cote": 4.22,
-       "recu": 189.9,
-       "gain": 39.9
+       "cote": 4.12,
+       "recu": 189.5,
+       "gain": 39.5
       }
      ],
      "perte_si": "Nul",
@@ -42478,20 +42626,20 @@
    "equipe1": "Livingston FC",
    "equipe2": "Raith Rovers FC",
    "cotes_1x2": {
-    "1": 1.79,
+    "1": 1.82,
     "X": 3.55,
-    "2": 4.53
+    "2": 4.34
    },
    "double_chance": [
     {
      "pari": "1X",
-     "cote": "1.23",
+     "cote": "1.25",
      "feu": false,
      "modele": null
     },
     {
      "pari": "X2",
-     "cote": "2.10",
+     "cote": "2.05",
      "feu": false,
      "modele": null
     },
@@ -42506,23 +42654,23 @@
     {
      "paire": "1X",
      "total": 150,
-     "gain_min": 27.5,
+     "gain_min": 30.2,
      "comptes": [
       {
        "compte": 1,
-       "mise": 100,
+       "mise": 99,
        "sur": "Livingston FC",
-       "cote": 1.79,
-       "recu": 179.0,
-       "gain": 29.0
+       "cote": 1.82,
+       "recu": 180.2,
+       "gain": 30.2
       },
       {
        "compte": 2,
-       "mise": 50,
+       "mise": 51,
        "sur": "Nul",
        "cote": 3.55,
-       "recu": 177.5,
-       "gain": 27.5
+       "recu": 181.0,
+       "gain": 31.0
       }
      ],
      "perte_si": "Raith Rovers FC",
@@ -42532,23 +42680,23 @@
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 148.2,
+     "gain_min": 140.8,
      "comptes": [
       {
        "compte": 1,
-       "mise": 84,
+       "mise": 83,
        "sur": "Nul",
        "cote": 3.55,
-       "recu": 298.2,
-       "gain": 148.2
+       "recu": 294.6,
+       "gain": 144.6
       },
       {
        "compte": 2,
-       "mise": 66,
+       "mise": 67,
        "sur": "Raith Rovers FC",
-       "cote": 4.53,
-       "recu": 299.0,
-       "gain": 149.0
+       "cote": 4.34,
+       "recu": 290.8,
+       "gain": 140.8
       }
      ],
      "perte_si": "Livingston FC",
@@ -42558,23 +42706,23 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 40.3,
+     "gain_min": 41.0,
      "comptes": [
       {
        "compte": 1,
-       "mise": 108,
+       "mise": 106,
        "sur": "Livingston FC",
-       "cote": 1.79,
-       "recu": 193.3,
-       "gain": 43.3
+       "cote": 1.82,
+       "recu": 192.9,
+       "gain": 42.9
       },
       {
        "compte": 2,
-       "mise": 42,
+       "mise": 44,
        "sur": "Raith Rovers FC",
-       "cote": 4.53,
-       "recu": 190.3,
-       "gain": 40.3
+       "cote": 4.34,
+       "recu": 191.0,
+       "gain": 41.0
       }
      ],
      "perte_si": "Nul",
@@ -42722,9 +42870,9 @@
    "equipe1": "Wealdstone FC",
    "equipe2": "Woking FC",
    "cotes_1x2": {
-    "1": 2.41,
-    "X": 3.47,
-    "2": 2.65
+    "1": 2.43,
+    "X": 3.49,
+    "2": 2.62
    },
    "double_chance": [
     {
@@ -42750,23 +42898,23 @@
     {
      "paire": "1X",
      "total": 150,
-     "gain_min": 61.7,
+     "gain_min": 63.8,
      "comptes": [
       {
        "compte": 1,
-       "mise": 89,
+       "mise": 88,
        "sur": "Wealdstone FC",
-       "cote": 2.41,
-       "recu": 214.5,
-       "gain": 64.5
+       "cote": 2.43,
+       "recu": 213.8,
+       "gain": 63.8
       },
       {
        "compte": 2,
-       "mise": 61,
+       "mise": 62,
        "sur": "Nul",
-       "cote": 3.47,
-       "recu": 211.7,
-       "gain": 61.7
+       "cote": 3.49,
+       "recu": 216.4,
+       "gain": 66.4
       }
      ],
      "perte_si": "Woking FC",
@@ -42776,23 +42924,23 @@
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 75.2,
+     "gain_min": 73.4,
      "comptes": [
       {
        "compte": 1,
-       "mise": 65,
+       "mise": 64,
        "sur": "Nul",
-       "cote": 3.47,
-       "recu": 225.6,
-       "gain": 75.6
+       "cote": 3.49,
+       "recu": 223.4,
+       "gain": 73.4
       },
       {
        "compte": 2,
-       "mise": 85,
+       "mise": 86,
        "sur": "Woking FC",
-       "cote": 2.65,
-       "recu": 225.2,
-       "gain": 75.2
+       "cote": 2.62,
+       "recu": 225.3,
+       "gain": 75.3
       }
      ],
      "perte_si": "Wealdstone FC",
@@ -42802,23 +42950,23 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 38.2,
+     "gain_min": 38.6,
      "comptes": [
       {
        "compte": 1,
-       "mise": 79,
+       "mise": 78,
        "sur": "Wealdstone FC",
-       "cote": 2.41,
-       "recu": 190.4,
-       "gain": 40.4
+       "cote": 2.43,
+       "recu": 189.5,
+       "gain": 39.5
       },
       {
        "compte": 2,
-       "mise": 71,
+       "mise": 72,
        "sur": "Woking FC",
-       "cote": 2.65,
-       "recu": 188.2,
-       "gain": 38.2
+       "cote": 2.62,
+       "recu": 188.6,
+       "gain": 38.6
       }
      ],
      "perte_si": "Nul",
@@ -44642,26 +44790,26 @@
    "equipe1": "Hokkaido Consadole Sapporo",
    "equipe2": "Albirex Niigata",
    "cotes_1x2": {
-    "1": 2.23,
-    "X": 3.21,
-    "2": 3.12
+    "1": 2.21,
+    "X": 3.3,
+    "2": 3.07
    },
    "double_chance": [
     {
      "pari": "1X",
-     "cote": "1.36",
+     "cote": "1.37",
      "feu": false,
      "modele": null
     },
     {
      "pari": "X2",
-     "cote": "1.61",
+     "cote": "1.62",
      "feu": false,
      "modele": null
     },
     {
      "pari": "12",
-     "cote": "1.35",
+     "cote": "1.33",
      "feu": false,
      "modele": null
     }
@@ -44670,23 +44818,23 @@
     {
      "paire": "1X",
      "total": 150,
-     "gain_min": 45.8,
+     "gain_min": 48.0,
      "comptes": [
       {
        "compte": 1,
-       "mise": 89,
+       "mise": 90,
        "sur": "Hokkaido Consadole Sapporo",
-       "cote": 2.23,
-       "recu": 198.5,
-       "gain": 48.5
+       "cote": 2.21,
+       "recu": 198.9,
+       "gain": 48.9
       },
       {
        "compte": 2,
-       "mise": 61,
+       "mise": 60,
        "sur": "Nul",
-       "cote": 3.21,
-       "recu": 195.8,
-       "gain": 45.8
+       "cote": 3.3,
+       "recu": 198.0,
+       "gain": 48.0
       }
      ],
      "perte_si": "Albirex Niigata",
@@ -44696,23 +44844,23 @@
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 87.1,
+     "gain_min": 87.6,
      "comptes": [
       {
        "compte": 1,
-       "mise": 74,
+       "mise": 72,
        "sur": "Nul",
-       "cote": 3.21,
-       "recu": 237.5,
-       "gain": 87.5
+       "cote": 3.3,
+       "recu": 237.6,
+       "gain": 87.6
       },
       {
        "compte": 2,
-       "mise": 76,
+       "mise": 78,
        "sur": "Albirex Niigata",
-       "cote": 3.12,
-       "recu": 237.1,
-       "gain": 87.1
+       "cote": 3.07,
+       "recu": 239.5,
+       "gain": 89.5
       }
      ],
      "perte_si": "Hokkaido Consadole Sapporo",
@@ -44722,23 +44870,23 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 44.0,
+     "gain_min": 42.3,
      "comptes": [
       {
        "compte": 1,
        "mise": 87,
        "sur": "Hokkaido Consadole Sapporo",
-       "cote": 2.23,
-       "recu": 194.0,
-       "gain": 44.0
+       "cote": 2.21,
+       "recu": 192.3,
+       "gain": 42.3
       },
       {
        "compte": 2,
        "mise": 63,
        "sur": "Albirex Niigata",
-       "cote": 3.12,
-       "recu": 196.6,
-       "gain": 46.6
+       "cote": 3.07,
+       "recu": 193.4,
+       "gain": 43.4
       }
      ],
      "perte_si": "Nul",
@@ -49558,26 +49706,26 @@
    "equipe1": "Chelsea FC",
    "equipe2": "Liverpool FC",
    "cotes_1x2": {
-    "1": 3.15,
-    "X": 3.8,
-    "2": 2.13
+    "1": 3.06,
+    "X": 3.84,
+    "2": 2.16
    },
    "double_chance": [
     {
      "pari": "1X",
-     "cote": "1.69",
+     "cote": "1.68",
      "feu": false,
      "modele": 59
     },
     {
      "pari": "X2",
-     "cote": "1.37",
+     "cote": "1.38",
      "feu": false,
      "modele": 64
     },
     {
      "pari": "12",
-     "cote": "1.29",
+     "cote": "1.28",
      "feu": false,
      "modele": 77
     }
@@ -49586,23 +49734,23 @@
     {
      "paire": "1X",
      "total": 150,
-     "gain_min": 108.3,
+     "gain_min": 104.0,
      "comptes": [
       {
        "compte": 1,
-       "mise": 82,
+       "mise": 83,
        "sur": "Chelsea FC",
-       "cote": 3.15,
-       "recu": 258.3,
-       "gain": 108.3
+       "cote": 3.06,
+       "recu": 254.0,
+       "gain": 104.0
       },
       {
        "compte": 2,
-       "mise": 68,
+       "mise": 67,
        "sur": "Nul",
-       "cote": 3.8,
-       "recu": 258.4,
-       "gain": 108.4
+       "cote": 3.84,
+       "recu": 257.3,
+       "gain": 107.3
       }
      ],
      "perte_si": "Liverpool FC",
@@ -49612,23 +49760,23 @@
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 54.5,
+     "gain_min": 57.4,
      "comptes": [
       {
        "compte": 1,
        "mise": 54,
        "sur": "Nul",
-       "cote": 3.8,
-       "recu": 205.2,
-       "gain": 55.2
+       "cote": 3.84,
+       "recu": 207.4,
+       "gain": 57.4
       },
       {
        "compte": 2,
        "mise": 96,
        "sur": "Liverpool FC",
-       "cote": 2.13,
-       "recu": 204.5,
-       "gain": 54.5
+       "cote": 2.16,
+       "recu": 207.4,
+       "gain": 57.4
       }
      ],
      "perte_si": "Chelsea FC",
@@ -49638,23 +49786,23 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 39.6,
+     "gain_min": 39.7,
      "comptes": [
       {
        "compte": 1,
-       "mise": 61,
+       "mise": 62,
        "sur": "Chelsea FC",
-       "cote": 3.15,
-       "recu": 192.2,
-       "gain": 42.2
+       "cote": 3.06,
+       "recu": 189.7,
+       "gain": 39.7
       },
       {
        "compte": 2,
-       "mise": 89,
+       "mise": 88,
        "sur": "Liverpool FC",
-       "cote": 2.13,
-       "recu": 189.6,
-       "gain": 39.6
+       "cote": 2.16,
+       "recu": 190.1,
+       "gain": 40.1
       }
      ],
      "perte_si": "Nul",
@@ -57591,20 +57739,20 @@
    "equipe1": "Stoke City",
    "equipe2": "Queens Park Rangers",
    "cotes_1x2": {
-    "1": 2.51,
+    "1": 2.45,
     "X": 3.36,
-    "2": 2.82
+    "2": 2.91
    },
    "double_chance": [
     {
      "pari": "1X",
-     "cote": "1.43",
+     "cote": "1.42",
      "feu": false,
      "modele": null
     },
     {
      "pari": "X2",
-     "cote": "1.52",
+     "cote": "1.55",
      "feu": false,
      "modele": null
     },
@@ -57619,23 +57767,23 @@
     {
      "paire": "1X",
      "total": 150,
-     "gain_min": 65.0,
+     "gain_min": 61.7,
      "comptes": [
       {
        "compte": 1,
-       "mise": 86,
+       "mise": 87,
        "sur": "Stoke City",
-       "cote": 2.51,
-       "recu": 215.9,
-       "gain": 65.9
+       "cote": 2.45,
+       "recu": 213.2,
+       "gain": 63.2
       },
       {
        "compte": 2,
-       "mise": 64,
+       "mise": 63,
        "sur": "Nul",
        "cote": 3.36,
-       "recu": 215.0,
-       "gain": 65.0
+       "recu": 211.7,
+       "gain": 61.7
       }
      ],
      "perte_si": "Queens Park Rangers",
@@ -57645,23 +57793,23 @@
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 78.5,
+     "gain_min": 82.8,
      "comptes": [
       {
        "compte": 1,
-       "mise": 68,
+       "mise": 70,
        "sur": "Nul",
        "cote": 3.36,
-       "recu": 228.5,
-       "gain": 78.5
+       "recu": 235.2,
+       "gain": 85.2
       },
       {
        "compte": 2,
-       "mise": 82,
+       "mise": 80,
        "sur": "Queens Park Rangers",
-       "cote": 2.82,
-       "recu": 231.2,
-       "gain": 81.2
+       "cote": 2.91,
+       "recu": 232.8,
+       "gain": 82.8
       }
      ],
      "perte_si": "Stoke City",
@@ -57671,23 +57819,23 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 48.3,
+     "gain_min": 48.5,
      "comptes": [
       {
        "compte": 1,
-       "mise": 79,
+       "mise": 81,
        "sur": "Stoke City",
-       "cote": 2.51,
-       "recu": 198.3,
-       "gain": 48.3
+       "cote": 2.45,
+       "recu": 198.5,
+       "gain": 48.5
       },
       {
        "compte": 2,
-       "mise": 71,
+       "mise": 69,
        "sur": "Queens Park Rangers",
-       "cote": 2.82,
-       "recu": 200.2,
-       "gain": 50.2
+       "cote": 2.91,
+       "recu": 200.8,
+       "gain": 50.8
       }
      ],
      "perte_si": "Nul",
@@ -61144,77 +61292,77 @@
    "equipe1": "Manchester United",
    "equipe2": "Coventry City",
    "cotes_1x2": {
-    "1": 1.49,
-    "X": 4.76,
-    "2": 5.99
+    "1": 1.48,
+    "X": 4.92,
+    "2": 5.9
    },
    "double_chance": [
     {
      "pari": "1X",
-     "cote": "1.15",
+     "cote": "1.16",
      "feu": true,
      "modele": 80
     },
     {
      "pari": "X2",
-     "cote": "2.51",
+     "cote": "2.45",
      "feu": false,
      "modele": 38
     },
     {
      "pari": "12",
-     "cote": "1.20",
-     "feu": true,
+     "cote": "1.21",
+     "feu": false,
      "modele": 82
     }
    ],
    "paires": [
     {
      "paire": "1X",
-     "total": 151,
-     "gain_min": 20.3,
+     "total": 150,
+     "gain_min": 20.2,
      "comptes": [
       {
        "compte": 1,
        "mise": 115,
        "sur": "Manchester United",
-       "cote": 1.49,
-       "recu": 171.3,
-       "gain": 20.3
+       "cote": 1.48,
+       "recu": 170.2,
+       "gain": 20.2
       },
       {
        "compte": 2,
-       "mise": 36,
+       "mise": 35,
        "sur": "Nul",
-       "cote": 4.76,
-       "recu": 171.4,
-       "gain": 20.4
+       "cote": 4.92,
+       "recu": 172.2,
+       "gain": 22.2
       }
      ],
      "perte_si": "Coventry City",
-     "perte": 151,
+     "perte": 150,
      "proba": 79
     },
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 245.3,
+     "gain_min": 251.2,
      "comptes": [
       {
        "compte": 1,
-       "mise": 84,
+       "mise": 82,
        "sur": "Nul",
-       "cote": 4.76,
-       "recu": 399.8,
-       "gain": 249.8
+       "cote": 4.92,
+       "recu": 403.4,
+       "gain": 253.4
       },
       {
        "compte": 2,
-       "mise": 66,
+       "mise": 68,
        "sur": "Coventry City",
-       "cote": 5.99,
-       "recu": 395.3,
-       "gain": 245.3
+       "cote": 5.9,
+       "recu": 401.2,
+       "gain": 251.2
       }
      ],
      "perte_si": "Manchester United",
@@ -61224,23 +61372,23 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 28.8,
+     "gain_min": 27.0,
      "comptes": [
       {
        "compte": 1,
        "mise": 120,
        "sur": "Manchester United",
-       "cote": 1.49,
-       "recu": 178.8,
-       "gain": 28.8
+       "cote": 1.48,
+       "recu": 177.6,
+       "gain": 27.6
       },
       {
        "compte": 2,
        "mise": 30,
        "sur": "Coventry City",
-       "cote": 5.99,
-       "recu": 179.7,
-       "gain": 29.7
+       "cote": 5.9,
+       "recu": 177.0,
+       "gain": 27.0
       }
      ],
      "perte_si": "Nul",
@@ -61815,9 +61963,9 @@
    "equipe1": "AFC Bournemouth",
    "equipe2": "Hull City",
    "cotes_1x2": {
-    "1": 1.44,
-    "X": 4.85,
-    "2": 6.61
+    "1": 1.41,
+    "X": 5.04,
+    "2": 7.07
    },
    "double_chance": [
     {
@@ -61828,64 +61976,38 @@
     },
     {
      "pari": "X2",
-     "cote": "2.63",
+     "cote": "2.65",
      "feu": false,
      "modele": 55
     },
     {
      "pari": "12",
-     "cote": "1.20",
+     "cote": "1.19",
      "feu": true,
      "modele": 72
     }
    ],
    "paires": [
     {
-     "paire": "1X",
-     "total": 183,
-     "gain_min": 20.0,
-     "comptes": [
-      {
-       "compte": 1,
-       "mise": 141,
-       "sur": "AFC Bournemouth",
-       "cote": 1.44,
-       "recu": 203.0,
-       "gain": 20.0
-      },
-      {
-       "compte": 2,
-       "mise": 42,
-       "sur": "Nul",
-       "cote": 4.85,
-       "recu": 203.7,
-       "gain": 20.7
-      }
-     ],
-     "perte_si": "Hull City",
-     "perte": 183,
-     "proba": 74
-    },
-    {
      "paire": "X2",
      "total": 150,
-     "gain_min": 266.4,
+     "gain_min": 288.3,
      "comptes": [
       {
        "compte": 1,
-       "mise": 87,
+       "mise": 88,
        "sur": "Nul",
-       "cote": 4.85,
-       "recu": 421.9,
-       "gain": 271.9
+       "cote": 5.04,
+       "recu": 443.5,
+       "gain": 293.5
       },
       {
        "compte": 2,
-       "mise": 63,
+       "mise": 62,
        "sur": "Hull City",
-       "cote": 6.61,
-       "recu": 416.4,
-       "gain": 266.4
+       "cote": 7.07,
+       "recu": 438.3,
+       "gain": 288.3
       }
      ],
      "perte_si": "AFC Bournemouth",
@@ -61895,23 +62017,23 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 27.1,
+     "gain_min": 26.2,
      "comptes": [
       {
        "compte": 1,
-       "mise": 123,
+       "mise": 125,
        "sur": "AFC Bournemouth",
-       "cote": 1.44,
-       "recu": 177.1,
-       "gain": 27.1
+       "cote": 1.41,
+       "recu": 176.2,
+       "gain": 26.2
       },
       {
        "compte": 2,
-       "mise": 27,
+       "mise": 25,
        "sur": "Hull City",
-       "cote": 6.61,
-       "recu": 178.5,
-       "gain": 28.5
+       "cote": 7.07,
+       "recu": 176.8,
+       "gain": 26.8
       }
      ],
      "perte_si": "Nul",
@@ -65418,14 +65540,14 @@
    "equipe1": "Willem II Tilburg",
    "equipe2": "Feyenoord Rotterdam",
    "cotes_1x2": {
-    "1": 10.48,
-    "X": 7.1,
-    "2": 1.23
+    "1": 11.06,
+    "X": 7.13,
+    "2": 1.22
    },
    "double_chance": [
     {
      "pari": "1X",
-     "cote": "3.76",
+     "cote": "3.82",
      "feu": false,
      "modele": null
     },
@@ -65446,53 +65568,27 @@
     {
      "paire": "1X",
      "total": 150,
-     "gain_min": 481.9,
+     "gain_min": 498.8,
      "comptes": [
       {
        "compte": 1,
-       "mise": 61,
+       "mise": 59,
        "sur": "Willem II Tilburg",
-       "cote": 10.48,
-       "recu": 639.3,
-       "gain": 489.3
+       "cote": 11.06,
+       "recu": 652.5,
+       "gain": 502.5
       },
       {
        "compte": 2,
-       "mise": 89,
+       "mise": 91,
        "sur": "Nul",
-       "cote": 7.1,
-       "recu": 631.9,
-       "gain": 481.9
+       "cote": 7.13,
+       "recu": 648.8,
+       "gain": 498.8
       }
      ],
      "perte_si": "Feyenoord Rotterdam",
      "perte": 150,
-     "proba": null
-    },
-    {
-     "paire": "12",
-     "total": 200,
-     "gain_min": 20.1,
-     "comptes": [
-      {
-       "compte": 1,
-       "mise": 21,
-       "sur": "Willem II Tilburg",
-       "cote": 10.48,
-       "recu": 220.1,
-       "gain": 20.1
-      },
-      {
-       "compte": 2,
-       "mise": 179,
-       "sur": "Feyenoord Rotterdam",
-       "cote": 1.23,
-       "recu": 220.2,
-       "gain": 20.2
-      }
-     ],
-     "perte_si": "Nul",
-     "perte": 200,
      "proba": null
     }
    ],
@@ -67623,9 +67719,9 @@
    "equipe1": "Vaalerenga IF",
    "equipe2": "Rosenborg BK",
    "cotes_1x2": {
-    "1": 3.32,
-    "X": 4.22,
-    "2": 1.92
+    "1": 3.42,
+    "X": 4.26,
+    "2": 1.88
    },
    "double_chance": [
     {
@@ -67651,23 +67747,23 @@
     {
      "paire": "1X",
      "total": 150,
-     "gain_min": 128.5,
+     "gain_min": 133.9,
      "comptes": [
       {
        "compte": 1,
-       "mise": 84,
+       "mise": 83,
        "sur": "Vaalerenga IF",
-       "cote": 3.32,
-       "recu": 278.9,
-       "gain": 128.9
+       "cote": 3.42,
+       "recu": 283.9,
+       "gain": 133.9
       },
       {
        "compte": 2,
-       "mise": 66,
+       "mise": 67,
        "sur": "Nul",
-       "cote": 4.22,
-       "recu": 278.5,
-       "gain": 128.5
+       "cote": 4.26,
+       "recu": 285.4,
+       "gain": 135.4
       }
      ],
      "perte_si": "Rosenborg BK",
@@ -67677,23 +67773,23 @@
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 47.8,
+     "gain_min": 45.5,
      "comptes": [
       {
        "compte": 1,
-       "mise": 47,
+       "mise": 46,
        "sur": "Nul",
-       "cote": 4.22,
-       "recu": 198.3,
-       "gain": 48.3
+       "cote": 4.26,
+       "recu": 196.0,
+       "gain": 46.0
       },
       {
        "compte": 2,
-       "mise": 103,
+       "mise": 104,
        "sur": "Rosenborg BK",
-       "cote": 1.92,
-       "recu": 197.8,
-       "gain": 47.8
+       "cote": 1.88,
+       "recu": 195.5,
+       "gain": 45.5
       }
      ],
      "perte_si": "Vaalerenga IF",
@@ -67703,21 +67799,21 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 32.4,
+     "gain_min": 31.3,
      "comptes": [
       {
        "compte": 1,
-       "mise": 55,
+       "mise": 53,
        "sur": "Vaalerenga IF",
-       "cote": 3.32,
-       "recu": 182.6,
-       "gain": 32.6
+       "cote": 3.42,
+       "recu": 181.3,
+       "gain": 31.3
       },
       {
        "compte": 2,
-       "mise": 95,
+       "mise": 97,
        "sur": "Rosenborg BK",
-       "cote": 1.92,
+       "cote": 1.88,
        "recu": 182.4,
        "gain": 32.4
       }
@@ -70518,20 +70614,20 @@
    "equipe1": "FC Zurich",
    "equipe2": "FC Lugano",
    "cotes_1x2": {
-    "1": 3.56,
-    "X": 4.12,
-    "2": 1.86
+    "1": 3.71,
+    "X": 4.13,
+    "2": 1.82
    },
    "double_chance": [
     {
      "pari": "1X",
-     "cote": "1.88",
+     "cote": "1.92",
      "feu": false,
      "modele": null
     },
     {
      "pari": "X2",
-     "cote": "1.30",
+     "cote": "1.28",
      "feu": false,
      "modele": null
     },
@@ -70546,23 +70642,23 @@
     {
      "paire": "1X",
      "total": 150,
-     "gain_min": 134.8,
+     "gain_min": 143.1,
      "comptes": [
       {
        "compte": 1,
-       "mise": 80,
+       "mise": 79,
        "sur": "FC Zurich",
-       "cote": 3.56,
-       "recu": 284.8,
-       "gain": 134.8
+       "cote": 3.71,
+       "recu": 293.1,
+       "gain": 143.1
       },
       {
        "compte": 2,
-       "mise": 70,
+       "mise": 71,
        "sur": "Nul",
-       "cote": 4.12,
-       "recu": 288.4,
-       "gain": 138.4
+       "cote": 4.13,
+       "recu": 293.2,
+       "gain": 143.2
       }
      ],
      "perte_si": "FC Lugano",
@@ -70572,23 +70668,23 @@
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 41.6,
+     "gain_min": 39.3,
      "comptes": [
       {
        "compte": 1,
-       "mise": 47,
+       "mise": 46,
        "sur": "Nul",
-       "cote": 4.12,
-       "recu": 193.6,
-       "gain": 43.6
+       "cote": 4.13,
+       "recu": 190.0,
+       "gain": 40.0
       },
       {
        "compte": 2,
-       "mise": 103,
+       "mise": 104,
        "sur": "FC Lugano",
-       "cote": 1.86,
-       "recu": 191.6,
-       "gain": 41.6
+       "cote": 1.82,
+       "recu": 189.3,
+       "gain": 39.3
       }
      ],
      "perte_si": "FC Zurich",
@@ -70598,23 +70694,23 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 31.6,
+     "gain_min": 31.8,
      "comptes": [
       {
        "compte": 1,
-       "mise": 51,
+       "mise": 49,
        "sur": "FC Zurich",
-       "cote": 3.56,
-       "recu": 181.6,
-       "gain": 31.6
+       "cote": 3.71,
+       "recu": 181.8,
+       "gain": 31.8
       },
       {
        "compte": 2,
-       "mise": 99,
+       "mise": 101,
        "sur": "FC Lugano",
-       "cote": 1.86,
-       "recu": 184.1,
-       "gain": 34.1
+       "cote": 1.82,
+       "recu": 183.8,
+       "gain": 33.8
       }
      ],
      "perte_si": "Nul",
@@ -72405,8 +72501,8 @@
    "equipe2": "RC Celta de Vigo",
    "cotes_1x2": {
     "1": 1.1,
-    "X": 10.84,
-    "2": 19.39
+    "X": 10.88,
+    "2": 19.58
    },
    "double_chance": [
     {
@@ -72417,7 +72513,7 @@
     },
     {
      "pari": "X2",
-     "cote": "5.51",
+     "cote": "5.55",
      "feu": false,
      "modele": 20
     },
@@ -72432,23 +72528,23 @@
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 890.6,
+     "gain_min": 894.5,
      "comptes": [
       {
        "compte": 1,
        "mise": 96,
        "sur": "Nul",
-       "cote": 10.84,
-       "recu": 1040.6,
-       "gain": 890.6
+       "cote": 10.88,
+       "recu": 1044.5,
+       "gain": 894.5
       },
       {
        "compte": 2,
        "mise": 54,
        "sur": "RC Celta de Vigo",
-       "cote": 19.39,
-       "recu": 1047.1,
-       "gain": 897.1
+       "cote": 19.58,
+       "recu": 1057.3,
+       "gain": 907.3
       }
      ],
      "perte_si": "FC Barcelona",
@@ -80482,20 +80578,20 @@
    "equipe1": "Ajax Amsterdam",
    "equipe2": "FC Utrecht",
    "cotes_1x2": {
-    "1": 1.34,
-    "X": 5.91,
-    "2": 7.57
+    "1": 1.33,
+    "X": 5.84,
+    "2": 8.03
    },
    "double_chance": [
     {
      "pari": "1X",
-     "cote": "1.11",
+     "cote": "1.10",
      "feu": true,
      "modele": null
     },
     {
      "pari": "X2",
-     "cote": "3.06",
+     "cote": "3.11",
      "feu": false,
      "modele": null
     },
@@ -80510,23 +80606,23 @@
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 346.4,
+     "gain_min": 355.9,
      "comptes": [
       {
        "compte": 1,
-       "mise": 84,
+       "mise": 87,
        "sur": "Nul",
-       "cote": 5.91,
-       "recu": 496.4,
-       "gain": 346.4
+       "cote": 5.84,
+       "recu": 508.1,
+       "gain": 358.1
       },
       {
        "compte": 2,
-       "mise": 66,
+       "mise": 63,
        "sur": "FC Utrecht",
-       "cote": 7.57,
-       "recu": 499.6,
-       "gain": 349.6
+       "cote": 8.03,
+       "recu": 505.9,
+       "gain": 355.9
       }
      ],
      "perte_si": "Ajax Amsterdam",
@@ -80535,28 +80631,28 @@
     },
     {
      "paire": "12",
-     "total": 150,
-     "gain_min": 20.2,
+     "total": 152,
+     "gain_min": 20.9,
      "comptes": [
       {
        "compte": 1,
-       "mise": 127,
+       "mise": 130,
        "sur": "Ajax Amsterdam",
-       "cote": 1.34,
-       "recu": 170.2,
-       "gain": 20.2
+       "cote": 1.33,
+       "recu": 172.9,
+       "gain": 20.9
       },
       {
        "compte": 2,
-       "mise": 23,
+       "mise": 22,
        "sur": "FC Utrecht",
-       "cote": 7.57,
-       "recu": 174.1,
-       "gain": 24.1
+       "cote": 8.03,
+       "recu": 176.7,
+       "gain": 24.7
       }
      ],
      "perte_si": "Nul",
-     "perte": 150,
+     "perte": 152,
      "proba": null
     }
    ],
@@ -82545,9 +82641,9 @@
    "equipe1": "US Cremonese",
    "equipe2": "US Catanzaro",
    "cotes_1x2": {
-    "1": 1.69,
-    "X": 3.79,
-    "2": 4.91
+    "1": 1.72,
+    "X": 3.67,
+    "2": 4.87
    },
    "double_chance": [
     {
@@ -82558,13 +82654,13 @@
     },
     {
      "pari": "X2",
-     "cote": "2.08",
+     "cote": "2.04",
      "feu": false,
      "modele": null
     },
     {
      "pari": "12",
-     "cote": "1.28",
+     "cote": "1.29",
      "feu": false,
      "modele": null
     }
@@ -82573,23 +82669,23 @@
     {
      "paire": "1X",
      "total": 150,
-     "gain_min": 24.3,
+     "gain_min": 25.4,
      "comptes": [
       {
        "compte": 1,
-       "mise": 104,
+       "mise": 102,
        "sur": "US Cremonese",
-       "cote": 1.69,
-       "recu": 175.8,
-       "gain": 25.8
+       "cote": 1.72,
+       "recu": 175.4,
+       "gain": 25.4
       },
       {
        "compte": 2,
-       "mise": 46,
+       "mise": 48,
        "sur": "Nul",
-       "cote": 3.79,
-       "recu": 174.3,
-       "gain": 24.3
+       "cote": 3.67,
+       "recu": 176.2,
+       "gain": 26.2
       }
      ],
      "perte_si": "US Catanzaro",
@@ -82599,23 +82695,23 @@
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 169.2,
+     "gain_min": 161.7,
      "comptes": [
       {
        "compte": 1,
-       "mise": 85,
+       "mise": 86,
        "sur": "Nul",
-       "cote": 3.79,
-       "recu": 322.1,
-       "gain": 172.1
+       "cote": 3.67,
+       "recu": 315.6,
+       "gain": 165.6
       },
       {
        "compte": 2,
-       "mise": 65,
+       "mise": 64,
        "sur": "US Catanzaro",
-       "cote": 4.91,
-       "recu": 319.2,
-       "gain": 169.2
+       "cote": 4.87,
+       "recu": 311.7,
+       "gain": 161.7
       }
      ],
      "perte_si": "US Cremonese",
@@ -82625,23 +82721,23 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 36.6,
+     "gain_min": 39.9,
      "comptes": [
       {
        "compte": 1,
-       "mise": 112,
+       "mise": 111,
        "sur": "US Cremonese",
-       "cote": 1.69,
-       "recu": 189.3,
-       "gain": 39.3
+       "cote": 1.72,
+       "recu": 190.9,
+       "gain": 40.9
       },
       {
        "compte": 2,
-       "mise": 38,
+       "mise": 39,
        "sur": "US Catanzaro",
-       "cote": 4.91,
-       "recu": 186.6,
-       "gain": 36.6
+       "cote": 4.87,
+       "recu": 189.9,
+       "gain": 39.9
       }
      ],
      "perte_si": "Nul",
@@ -90696,20 +90792,20 @@
    "equipe1": "Barcelona SC",
    "equipe2": "CSD Macara",
    "cotes_1x2": {
-    "1": 1.94,
-    "X": 3.36,
-    "2": 3.75
+    "1": 2.0,
+    "X": 3.35,
+    "2": 3.55
    },
    "double_chance": [
     {
      "pari": "1X",
-     "cote": "1.25",
+     "cote": "1.27",
      "feu": false,
      "modele": null
     },
     {
      "pari": "X2",
-     "cote": "1.73",
+     "cote": "1.68",
      "feu": false,
      "modele": null
     },
@@ -90724,23 +90820,23 @@
     {
      "paire": "1X",
      "total": 150,
-     "gain_min": 34.3,
+     "gain_min": 37.6,
      "comptes": [
       {
        "compte": 1,
-       "mise": 95,
+       "mise": 94,
        "sur": "Barcelona SC",
-       "cote": 1.94,
-       "recu": 184.3,
-       "gain": 34.3
+       "cote": 2.0,
+       "recu": 188.0,
+       "gain": 38.0
       },
       {
        "compte": 2,
-       "mise": 55,
+       "mise": 56,
        "sur": "Nul",
-       "cote": 3.36,
-       "recu": 184.8,
-       "gain": 34.8
+       "cote": 3.35,
+       "recu": 187.6,
+       "gain": 37.6
       }
      ],
      "perte_si": "CSD Macara",
@@ -90750,23 +90846,23 @@
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 115.4,
+     "gain_min": 107.9,
      "comptes": [
       {
        "compte": 1,
-       "mise": 79,
+       "mise": 77,
        "sur": "Nul",
-       "cote": 3.36,
-       "recu": 265.4,
-       "gain": 115.4
+       "cote": 3.35,
+       "recu": 257.9,
+       "gain": 107.9
       },
       {
        "compte": 2,
-       "mise": 71,
+       "mise": 73,
        "sur": "CSD Macara",
-       "cote": 3.75,
-       "recu": 266.2,
-       "gain": 116.2
+       "cote": 3.55,
+       "recu": 259.1,
+       "gain": 109.1
       }
      ],
      "perte_si": "Barcelona SC",
@@ -90776,23 +90872,23 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 41.2,
+     "gain_min": 41.7,
      "comptes": [
       {
        "compte": 1,
-       "mise": 99,
+       "mise": 96,
        "sur": "Barcelona SC",
-       "cote": 1.94,
-       "recu": 192.1,
-       "gain": 42.1
+       "cote": 2.0,
+       "recu": 192.0,
+       "gain": 42.0
       },
       {
        "compte": 2,
-       "mise": 51,
+       "mise": 54,
        "sur": "CSD Macara",
-       "cote": 3.75,
-       "recu": 191.2,
-       "gain": 41.2
+       "cote": 3.55,
+       "recu": 191.7,
+       "gain": 41.7
       }
      ],
      "perte_si": "Nul",
@@ -91393,27 +91489,27 @@
    "equipe1": "Universidad de Concepcion",
    "equipe2": "CD Universidad Catolica",
    "cotes_1x2": {
-    "1": 5.65,
-    "X": 4.48,
-    "2": 1.47
+    "1": 4.87,
+    "X": 4.09,
+    "2": 1.59
    },
    "double_chance": [
     {
      "pari": "1X",
-     "cote": "2.38",
+     "cote": "2.13",
      "feu": false,
      "modele": null
     },
     {
      "pari": "X2",
-     "cote": "1.15",
+     "cote": "1.18",
      "feu": true,
      "modele": null
     },
     {
      "pari": "12",
-     "cote": "1.20",
-     "feu": true,
+     "cote": "1.23",
+     "feu": false,
      "modele": null
     }
    ],
@@ -91421,23 +91517,23 @@
     {
      "paire": "1X",
      "total": 150,
-     "gain_min": 222.9,
+     "gain_min": 181.2,
      "comptes": [
       {
        "compte": 1,
-       "mise": 66,
+       "mise": 68,
        "sur": "Universidad de Concepcion",
-       "cote": 5.65,
-       "recu": 372.9,
-       "gain": 222.9
+       "cote": 4.87,
+       "recu": 331.2,
+       "gain": 181.2
       },
       {
        "compte": 2,
-       "mise": 84,
+       "mise": 82,
        "sur": "Nul",
-       "cote": 4.48,
-       "recu": 376.3,
-       "gain": 226.3
+       "cote": 4.09,
+       "recu": 335.4,
+       "gain": 185.4
       }
      ],
      "perte_si": "CD Universidad Catolica",
@@ -91446,172 +91542,50 @@
     },
     {
      "paire": "X2",
-     "total": 190,
-     "gain_min": 20.2,
+     "total": 150,
+     "gain_min": 21.7,
      "comptes": [
       {
        "compte": 1,
-       "mise": 47,
+       "mise": 42,
        "sur": "Nul",
-       "cote": 4.48,
-       "recu": 210.6,
-       "gain": 20.6
+       "cote": 4.09,
+       "recu": 171.8,
+       "gain": 21.8
       },
       {
        "compte": 2,
-       "mise": 143,
+       "mise": 108,
        "sur": "CD Universidad Catolica",
-       "cote": 1.47,
-       "recu": 210.2,
-       "gain": 20.2
+       "cote": 1.59,
+       "recu": 171.7,
+       "gain": 21.7
       }
      ],
      "perte_si": "Universidad de Concepcion",
-     "perte": 190,
+     "perte": 150,
      "proba": null
     },
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 24.9,
+     "gain_min": 29.7,
      "comptes": [
       {
        "compte": 1,
-       "mise": 31,
+       "mise": 37,
        "sur": "Universidad de Concepcion",
-       "cote": 5.65,
-       "recu": 175.2,
-       "gain": 25.2
+       "cote": 4.87,
+       "recu": 180.2,
+       "gain": 30.2
       },
       {
        "compte": 2,
-       "mise": 119,
+       "mise": 113,
        "sur": "CD Universidad Catolica",
-       "cote": 1.47,
-       "recu": 174.9,
-       "gain": 24.9
-      }
-     ],
-     "perte_si": "Nul",
-     "perte": 150,
-     "proba": null
-    }
-   ],
-   "analyse": [
-    {
-     "titre": "Analyse",
-     "lignes": [
-      "Ligue non couverte par le modele."
-     ]
-    }
-   ]
-  },
-  {
-   "date": "06/12",
-   "heure": "22:00",
-   "pays": "Chile",
-   "drapeau": "🌍",
-   "ligue": "Primera Division",
-   "equipe1": "Deportes La Serena",
-   "equipe2": "Audax Italiano",
-   "cotes_1x2": {
-    "1": 2.06,
-    "X": 3.49,
-    "2": 3.25
-   },
-   "double_chance": [
-    {
-     "pari": "1X",
-     "cote": "1.32",
-     "feu": false,
-     "modele": null
-    },
-    {
-     "pari": "X2",
-     "cote": "1.67",
-     "feu": false,
-     "modele": null
-    },
-    {
-     "pari": "12",
-     "cote": "1.29",
-     "feu": false,
-     "modele": null
-    }
-   ],
-   "paires": [
-    {
-     "paire": "1X",
-     "total": 150,
-     "gain_min": 43.6,
-     "comptes": [
-      {
-       "compte": 1,
-       "mise": 94,
-       "sur": "Deportes La Serena",
-       "cote": 2.06,
-       "recu": 193.6,
-       "gain": 43.6
-      },
-      {
-       "compte": 2,
-       "mise": 56,
-       "sur": "Nul",
-       "cote": 3.49,
-       "recu": 195.4,
-       "gain": 45.4
-      }
-     ],
-     "perte_si": "Audax Italiano",
-     "perte": 150,
-     "proba": null
-    },
-    {
-     "paire": "X2",
-     "total": 150,
-     "gain_min": 101.3,
-     "comptes": [
-      {
-       "compte": 1,
-       "mise": 72,
-       "sur": "Nul",
-       "cote": 3.49,
-       "recu": 251.3,
-       "gain": 101.3
-      },
-      {
-       "compte": 2,
-       "mise": 78,
-       "sur": "Audax Italiano",
-       "cote": 3.25,
-       "recu": 253.5,
-       "gain": 103.5
-      }
-     ],
-     "perte_si": "Deportes La Serena",
-     "perte": 150,
-     "proba": null
-    },
-    {
-     "paire": "12",
-     "total": 150,
-     "gain_min": 38.5,
-     "comptes": [
-      {
-       "compte": 1,
-       "mise": 92,
-       "sur": "Deportes La Serena",
-       "cote": 2.06,
-       "recu": 189.5,
-       "gain": 39.5
-      },
-      {
-       "compte": 2,
-       "mise": 58,
-       "sur": "Audax Italiano",
-       "cote": 3.25,
-       "recu": 188.5,
-       "gain": 38.5
+       "cote": 1.59,
+       "recu": 179.7,
+       "gain": 29.7
       }
      ],
      "perte_si": "Nul",
@@ -95649,9 +95623,9 @@
    "equipe1": "Palermo FC",
    "equipe2": "US Cremonese",
    "cotes_1x2": {
-    "1": 1.83,
-    "X": 3.64,
-    "2": 4.21
+    "1": 1.86,
+    "X": 3.5,
+    "2": 4.2
    },
    "double_chance": [
     {
@@ -95681,17 +95655,17 @@
      "comptes": [
       {
        "compte": 1,
-       "mise": 100,
+       "mise": 98,
        "sur": "Palermo FC",
-       "cote": 1.83,
-       "recu": 183.0,
-       "gain": 33.0
+       "cote": 1.86,
+       "recu": 182.3,
+       "gain": 32.3
       },
       {
        "compte": 2,
-       "mise": 50,
+       "mise": 52,
        "sur": "Nul",
-       "cote": 3.64,
+       "cote": 3.5,
        "recu": 182.0,
        "gain": 32.0
       }
@@ -95703,23 +95677,23 @@
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 141.2,
+     "gain_min": 135.6,
      "comptes": [
       {
        "compte": 1,
-       "mise": 80,
+       "mise": 82,
        "sur": "Nul",
-       "cote": 3.64,
-       "recu": 291.2,
-       "gain": 141.2
+       "cote": 3.5,
+       "recu": 287.0,
+       "gain": 137.0
       },
       {
        "compte": 2,
-       "mise": 70,
+       "mise": 68,
        "sur": "US Cremonese",
-       "cote": 4.21,
-       "recu": 294.7,
-       "gain": 144.7
+       "cote": 4.2,
+       "recu": 285.6,
+       "gain": 135.6
       }
      ],
      "perte_si": "Palermo FC",
@@ -95729,23 +95703,23 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 39.4,
+     "gain_min": 43.2,
      "comptes": [
       {
        "compte": 1,
-       "mise": 105,
+       "mise": 104,
        "sur": "Palermo FC",
-       "cote": 1.83,
-       "recu": 192.2,
-       "gain": 42.2
+       "cote": 1.86,
+       "recu": 193.4,
+       "gain": 43.4
       },
       {
        "compte": 2,
-       "mise": 45,
+       "mise": 46,
        "sur": "US Cremonese",
-       "cote": 4.21,
-       "recu": 189.4,
-       "gain": 39.4
+       "cote": 4.2,
+       "recu": 193.2,
+       "gain": 43.2
       }
      ],
      "perte_si": "Nul",
@@ -98241,26 +98215,26 @@
    "equipe1": "Kuopion Palloseura",
    "equipe2": "PFC CSKA Sofia",
    "cotes_1x2": {
-    "1": 3.93,
-    "X": 3.53,
-    "2": 1.95
+    "1": 4.24,
+    "X": 3.68,
+    "2": 1.84
    },
    "double_chance": [
     {
      "pari": "1X",
-     "cote": "1.81",
+     "cote": "1.91",
      "feu": false,
      "modele": null
     },
     {
      "pari": "X2",
-     "cote": "1.27",
+     "cote": "1.24",
      "feu": false,
      "modele": null
     },
     {
      "pari": "12",
-     "cote": "1.32",
+     "cote": "1.30",
      "feu": false,
      "modele": null
     }
@@ -98269,23 +98243,23 @@
     {
      "paire": "1X",
      "total": 150,
-     "gain_min": 128.9,
+     "gain_min": 144.4,
      "comptes": [
       {
        "compte": 1,
-       "mise": 71,
+       "mise": 70,
        "sur": "Kuopion Palloseura",
-       "cote": 3.93,
-       "recu": 279.0,
-       "gain": 129.0
+       "cote": 4.24,
+       "recu": 296.8,
+       "gain": 146.8
       },
       {
        "compte": 2,
-       "mise": 79,
+       "mise": 80,
        "sur": "Nul",
-       "cote": 3.53,
-       "recu": 278.9,
-       "gain": 128.9
+       "cote": 3.68,
+       "recu": 294.4,
+       "gain": 144.4
       }
      ],
      "perte_si": "PFC CSKA Sofia",
@@ -98295,23 +98269,23 @@
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 37.1,
+     "gain_min": 34.0,
      "comptes": [
       {
        "compte": 1,
-       "mise": 53,
+       "mise": 50,
        "sur": "Nul",
-       "cote": 3.53,
-       "recu": 187.1,
-       "gain": 37.1
+       "cote": 3.68,
+       "recu": 184.0,
+       "gain": 34.0
       },
       {
        "compte": 2,
-       "mise": 97,
+       "mise": 100,
        "sur": "PFC CSKA Sofia",
-       "cote": 1.95,
-       "recu": 189.2,
-       "gain": 39.2
+       "cote": 1.84,
+       "recu": 184.0,
+       "gain": 34.0
       }
      ],
      "perte_si": "Kuopion Palloseura",
@@ -98321,23 +98295,23 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 45.0,
+     "gain_min": 40.8,
      "comptes": [
       {
        "compte": 1,
-       "mise": 50,
+       "mise": 45,
        "sur": "Kuopion Palloseura",
-       "cote": 3.93,
-       "recu": 196.5,
-       "gain": 46.5
+       "cote": 4.24,
+       "recu": 190.8,
+       "gain": 40.8
       },
       {
        "compte": 2,
-       "mise": 100,
+       "mise": 105,
        "sur": "PFC CSKA Sofia",
-       "cote": 1.95,
-       "recu": 195.0,
-       "gain": 45.0
+       "cote": 1.84,
+       "recu": 193.2,
+       "gain": 43.2
       }
      ],
      "perte_si": "Nul",
@@ -98363,20 +98337,20 @@
    "equipe1": "AZ Alkmaar",
    "equipe2": "SK Sturm Graz",
    "cotes_1x2": {
-    "1": 1.47,
-    "X": 4.78,
-    "2": 6.29
+    "1": 1.49,
+    "X": 4.73,
+    "2": 6.05
    },
    "double_chance": [
     {
      "pari": "1X",
-     "cote": "1.14",
+     "cote": "1.15",
      "feu": true,
      "modele": null
     },
     {
      "pari": "X2",
-     "cote": "2.56",
+     "cote": "2.51",
      "feu": false,
      "modele": null
     },
@@ -98390,50 +98364,50 @@
    "paires": [
     {
      "paire": "1X",
-     "total": 165,
-     "gain_min": 20.2,
+     "total": 154,
+     "gain_min": 20.3,
      "comptes": [
       {
        "compte": 1,
-       "mise": 126,
+       "mise": 117,
        "sur": "AZ Alkmaar",
-       "cote": 1.47,
-       "recu": 185.2,
-       "gain": 20.2
+       "cote": 1.49,
+       "recu": 174.3,
+       "gain": 20.3
       },
       {
        "compte": 2,
-       "mise": 39,
+       "mise": 37,
        "sur": "Nul",
-       "cote": 4.78,
-       "recu": 186.4,
-       "gain": 21.4
+       "cote": 4.73,
+       "recu": 175.0,
+       "gain": 21.0
       }
      ],
      "perte_si": "SK Sturm Graz",
-     "perte": 165,
+     "perte": 154,
      "proba": null
     },
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 256.3,
+     "gain_min": 247.3,
      "comptes": [
       {
        "compte": 1,
-       "mise": 85,
+       "mise": 84,
        "sur": "Nul",
-       "cote": 4.78,
-       "recu": 406.3,
-       "gain": 256.3
+       "cote": 4.73,
+       "recu": 397.3,
+       "gain": 247.3
       },
       {
        "compte": 2,
-       "mise": 65,
+       "mise": 66,
        "sur": "SK Sturm Graz",
-       "cote": 6.29,
-       "recu": 408.9,
-       "gain": 258.9
+       "cote": 6.05,
+       "recu": 399.3,
+       "gain": 249.3
       }
      ],
      "perte_si": "AZ Alkmaar",
@@ -98443,23 +98417,23 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 26.1,
+     "gain_min": 28.8,
      "comptes": [
       {
        "compte": 1,
-       "mise": 122,
+       "mise": 120,
        "sur": "AZ Alkmaar",
-       "cote": 1.47,
-       "recu": 179.3,
-       "gain": 29.3
+       "cote": 1.49,
+       "recu": 178.8,
+       "gain": 28.8
       },
       {
        "compte": 2,
-       "mise": 28,
+       "mise": 30,
        "sur": "SK Sturm Graz",
-       "cote": 6.29,
-       "recu": 176.1,
-       "gain": 26.1
+       "cote": 6.05,
+       "recu": 181.5,
+       "gain": 31.5
       }
      ],
      "perte_si": "Nul",
@@ -109128,14 +109102,14 @@
    "equipe1": "Malaga CF",
    "equipe2": "FC Barcelona",
    "cotes_1x2": {
-    "1": 12.39,
-    "X": 8.63,
+    "1": 12.54,
+    "X": 8.74,
     "2": 1.17
    },
    "double_chance": [
     {
      "pari": "1X",
-     "cote": "4.36",
+     "cote": "4.42",
      "feu": false,
      "modele": 15
     },
@@ -109156,23 +109130,23 @@
     {
      "paire": "1X",
      "total": 150,
-     "gain_min": 609.4,
+     "gain_min": 619.1,
      "comptes": [
       {
        "compte": 1,
        "mise": 62,
        "sur": "Malaga CF",
-       "cote": 12.39,
-       "recu": 768.2,
-       "gain": 618.2
+       "cote": 12.54,
+       "recu": 777.5,
+       "gain": 627.5
       },
       {
        "compte": 2,
        "mise": 88,
        "sur": "Nul",
-       "cote": 8.63,
-       "recu": 759.4,
-       "gain": 609.4
+       "cote": 8.74,
+       "recu": 769.1,
+       "gain": 619.1
       }
      ],
      "perte_si": "FC Barcelona",
@@ -111203,26 +111177,26 @@
    "equipe1": "Real Betis Seville",
    "equipe2": "Racing Santander",
    "cotes_1x2": {
-    "1": 1.4,
-    "X": 5.39,
-    "2": 6.72
+    "1": 1.38,
+    "X": 5.51,
+    "2": 6.99
    },
    "double_chance": [
     {
      "pari": "1X",
-     "cote": "1.13",
+     "cote": "1.12",
      "feu": true,
      "modele": 88
     },
     {
      "pari": "X2",
-     "cote": "2.79",
+     "cote": "2.86",
      "feu": false,
      "modele": 26
     },
     {
      "pari": "12",
-     "cote": "1.17",
+     "cote": "1.16",
      "feu": true,
      "modele": 86
     }
@@ -111230,50 +111204,50 @@
    "paires": [
     {
      "paire": "1X",
-     "total": 183,
+     "total": 198,
      "gain_min": 20.0,
      "comptes": [
       {
        "compte": 1,
-       "mise": 145,
+       "mise": 158,
        "sur": "Real Betis Seville",
-       "cote": 1.4,
-       "recu": 203.0,
+       "cote": 1.38,
+       "recu": 218.0,
        "gain": 20.0
       },
       {
        "compte": 2,
-       "mise": 38,
+       "mise": 40,
        "sur": "Nul",
-       "cote": 5.39,
-       "recu": 204.8,
-       "gain": 21.8
+       "cote": 5.51,
+       "recu": 220.4,
+       "gain": 22.4
       }
      ],
      "perte_si": "Racing Santander",
-     "perte": 183,
+     "perte": 198,
      "proba": 93
     },
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 297.4,
+     "gain_min": 311.3,
      "comptes": [
       {
        "compte": 1,
-       "mise": 83,
+       "mise": 84,
        "sur": "Nul",
-       "cote": 5.39,
-       "recu": 447.4,
-       "gain": 297.4
+       "cote": 5.51,
+       "recu": 462.8,
+       "gain": 312.8
       },
       {
        "compte": 2,
-       "mise": 67,
+       "mise": 66,
        "sur": "Racing Santander",
-       "cote": 6.72,
-       "recu": 450.2,
-       "gain": 300.2
+       "cote": 6.99,
+       "recu": 461.3,
+       "gain": 311.3
       }
      ],
      "perte_si": "Real Betis Seville",
@@ -111283,23 +111257,23 @@
     {
      "paire": "12",
      "total": 150,
-     "gain_min": 23.6,
+     "gain_min": 22.5,
      "comptes": [
       {
        "compte": 1,
-       "mise": 124,
+       "mise": 125,
        "sur": "Real Betis Seville",
-       "cote": 1.4,
-       "recu": 173.6,
-       "gain": 23.6
+       "cote": 1.38,
+       "recu": 172.5,
+       "gain": 22.5
       },
       {
        "compte": 2,
-       "mise": 26,
+       "mise": 25,
        "sur": "Racing Santander",
-       "cote": 6.72,
-       "recu": 174.7,
-       "gain": 24.7
+       "cote": 6.99,
+       "recu": 174.8,
+       "gain": 24.8
       }
      ],
      "perte_si": "Nul",
@@ -118350,8 +118324,8 @@
    "equipe2": "CA Osasuna",
    "cotes_1x2": {
     "1": 1.12,
-    "X": 9.55,
-    "2": 18.72
+    "X": 9.52,
+    "2": 18.53
    },
    "double_chance": [
     {
@@ -118362,7 +118336,7 @@
     },
     {
      "pari": "X2",
-     "cote": "5.18",
+     "cote": "5.14",
      "feu": false,
      "modele": 17
     },
@@ -118377,23 +118351,23 @@
     {
      "paire": "X2",
      "total": 150,
-     "gain_min": 795.5,
+     "gain_min": 792.5,
      "comptes": [
       {
        "compte": 1,
        "mise": 99,
        "sur": "Nul",
-       "cote": 9.55,
-       "recu": 945.5,
-       "gain": 795.5
+       "cote": 9.52,
+       "recu": 942.5,
+       "gain": 792.5
       },
       {
        "compte": 2,
        "mise": 51,
        "sur": "CA Osasuna",
-       "cote": 18.72,
-       "recu": 954.7,
-       "gain": 804.7
+       "cote": 18.53,
+       "recu": 945.0,
+       "gain": 795.0
       }
      ],
      "perte_si": "Real Madrid",
