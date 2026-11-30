@@ -1,4 +1,4 @@
-import csv, io, json, os
+import csv, io, json, os, time, urllib.request
 from datetime import datetime
 from data import DOSSIER, SAISON_EN_COURS
 
@@ -46,10 +46,42 @@ def table(code):
     return {"nb_matchs": len(rows), "dernier": max(r[0] for r in rows).strftime("%Y-%m-%d"), "clubs": L}
 
 
+API = {"E0": "PL", "SP1": "PD", "I1": "SA", "D1": "BL1", "F1": "FL1"}
+
+
+def table_api(code):
+    jeton = os.environ.get("FOOTBALL_DATA_TOKEN", "").strip()
+    if not jeton:
+        return None
+    try:
+        req = urllib.request.Request(f"https://api.football-data.org/v4/competitions/{API[code]}/standings",
+                                     headers={"X-Auth-Token": jeton})
+        d = json.loads(urllib.request.urlopen(req, timeout=30).read().decode("utf-8"))
+        tot = [s for s in d["standings"] if s.get("type") == "TOTAL"][0]["table"]
+        L = []
+        for r in tot:
+            f = [x for x in (r.get("form") or "").replace(" ", "").split(",") if x]
+            f = [{"W": "V", "D": "N", "L": "D"}.get(x, x) for x in f][-5:]
+            j = r["playedGames"]
+            L.append({"club": r["team"].get("shortName") or r["team"]["name"], "j": j, "v": r["won"], "n": r["draw"],
+                      "d": r["lost"], "bm": r["goalsFor"], "be": r["goalsAgainst"], "pts": r["points"],
+                      "forme": f, "rang": r["position"], "diff": r["goalDifference"],
+                      "ppm": round(r["points"] / j, 2) if j else 0})
+        L.sort(key=lambda e: e["rang"])
+        if not L:
+            return None
+        return {"nb_matchs": sum(e["j"] for e in L) // 2, "dernier": datetime.now().strftime("%Y-%m-%d"), "clubs": L, "source": "API"}
+    except Exception as e:
+        print(f"API {code} indisponible ({str(e)[:60]}), CSV utilise")
+        return None
+
+
 def main():
     out = {"maj": datetime.now().isoformat(timespec="minutes"), "saison": f"20{SAISON_EN_COURS[:2]}-{SAISON_EN_COURS[2:]}", "ligues": []}
     for code, pays, nom, dr in LIGUES:
-        t = table(code)
+        t = table_api(code)
+        time.sleep(7 if os.environ.get('FOOTBALL_DATA_TOKEN') else 0)
+        t = t or table(code)
         if t:
             out["ligues"].append({"code": code, "pays": pays, "nom": nom, "drapeau": dr, **t})
             print(f"Classement {pays}: {len(t['clubs'])} clubs, {t['nb_matchs']} matchs")

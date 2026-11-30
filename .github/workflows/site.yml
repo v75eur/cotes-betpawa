@@ -30,6 +30,8 @@ jobs:
         run: python refresh.py
 
       - name: Classements
+        env:
+          FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
         run: python classement.py
 
       - name: Install dependencies
