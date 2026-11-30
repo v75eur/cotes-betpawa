@@ -298,24 +298,42 @@ def construire(dc_list, x12_list, maintenant):
     return data, ligues
 
 
-async def lire(browser, url, js):
-    page = await browser.new_page()
-    try:
-        await page.goto(url, wait_until="networkidle", timeout=45000)
-    except Exception as ex:
-        print("Chargement lent, on continue:", str(ex)[:80])
+async def lire(page, url, js, defilements):
+    await page.goto(url, wait_until="networkidle", timeout=60000)
     await page.wait_for_timeout(5000)
-    res = await defiler(page, js)
-    await page.close()
-    return res
+    await page.mouse.move(400, 500)
+    stable, dernier = 0, -1
+    liens = page.locator('a[href*="/event/"]')
+    for _ in range(defilements):
+        if await liens.count():
+            await liens.last.scroll_into_view_if_needed()
+        await page.keyboard.press("End")
+        await page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+        await page.mouse.wheel(0, 3000)
+        plus = page.locator("button:has-text('Show more'), button:has-text('Load more'), button:has-text('Voir plus')")
+        if await plus.count():
+            try:
+                await plus.first.click(timeout=3000)
+            except Exception:
+                pass
+        await page.wait_for_timeout(1500)
+        n = await liens.count()
+        stable = stable + 1 if n == dernier else 0
+        dernier = n
+        if stable >= 6:
+            break
+    print("Cartes chargees:", dernier)
+    print("Hauteur page:", await page.evaluate("document.body.scrollHeight"))
+    print("Boutons:", await page.evaluate("[...document.querySelectorAll('button')].map(b => b.innerText.trim()).filter(Boolean).slice(0, 40)"))
+    return await page.evaluate(js)
 
 
 async def main():
     async with async_playwright() as p:
         browser = await p.chromium.launch(headless=True)
         try:
-            x12 = await lire(browser, URL_1X2, S2.JS)
-            dc = await lire(browser, URL_DC, S1.JS)
+            x12 = await lire(await browser.new_page(), S2.URL, S2.JS, 250)
+            dc = await lire(await browser.new_page(), S1.URL, S1.JS, 250)
         finally:
             await browser.close()
     print("1X2 lus:", len(x12), "| Double chance lus:", len(dc))
