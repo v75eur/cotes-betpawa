@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Administration - Radar BetPawa</title>
+<link rel="stylesheet" href="compte.css">
+</head>
+<body>
+<div class="top">⚙️ Administration · Radar BetPawa</div>
+<div class="wrap">
+  <div class="bar">
+    <nav><a href="accueil.html">🏠 Accueil</a><a href="index.html">⚽ Matchs</a><a href="admin.html" class="on">⚙️ Admin</a></nav>
+  </div>
+
+  <section id="entree">
+    <h1>Espace administrateur</h1>
+    <p class="sub">Réservé à l'administrateur du site.</p>
+    <form id="f" class="box" novalidate>
+      <label for="a-pseudo">Pseudo</label>
+      <input id="a-pseudo" type="text" autocomplete="username" autocapitalize="none" spellcheck="false">
+      <label for="a-mdp">Mot de passe</label>
+      <input id="a-mdp" type="password" autocomplete="current-password">
+      <div class="err" id="e" role="alert"></div>
+      <button class="btn" id="b" type="submit">Entrer</button>
+    </form>
+  </section>
+
+  <section id="tableau" class="hide">
+    <h1>Tableau de bord</h1>
+    <p class="sub" id="maj">Chargement…</p>
+    <div class="cards">
+      <div class="st"><b id="s-ins">–</b><span>Inscrits</span></div>
+      <div class="st"><b id="s-on">–</b><span>En ligne maintenant</span></div>
+      <div class="st"><b id="s-24">–</b><span>Connectés (24 h)</span></div>
+      <div class="st"><b id="s-bl">–</b><span>Comptes bloqués</span></div>
+    </div>
+    <div class="box">
+      <input id="q" type="search" placeholder="Chercher un pseudo, un nom, un numéro…" aria-label="Chercher">
+      <p class="sub" style="margin:10px 0 0" id="nb"></p>
+    </div>
+    <div class="box" style="padding:0"><div class="sc"><table>
+      <thead><tr><th></th><th>Pseudo</th><th>Nom</th><th>Téléphone</th><th>Nationalité</th><th>Inscrit le</th><th>Dernière connexion</th><th>Statut</th><th></th></tr></thead>
+      <tbody id="lignes"></tbody>
+    </table></div></div>
+    <button class="btn sec" id="out" type="button">Se déconnecter</button>
+  </section>
+  <footer>Les mots de passe sont chiffrés : personne, pas même l'administrateur, ne peut les lire.</footer>
+</div>
+<script src="auth.js"></script>
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  var tous = [], minuteur = null;
+
+  function dateFR(iso) {
+    if (!iso) return "jamais";
+    var d = new Date(iso);
+    return d.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" }) + " " +
+           d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+  }
+  function enLigne(p) { return p.vu_le && (Date.now() - new Date(p.vu_le).getTime()) < 120000; }
+  function cell(tr, txt, cls) { var td = document.createElement("td"); td.textContent = txt; if (cls) td.className = cls; tr.appendChild(td); return td; }
+
+  function dessiner() {
+    var q = $("q").value.trim().toLowerCase(), corps = $("lignes");
+    corps.textContent = "";
+    var L = tous.filter(function (p) {
+      return !q || (p.pseudo + " " + p.prenom + " " + p.nom + " " + p.telephone + " " + p.nationalite).toLowerCase().indexOf(q) >= 0;
+    });
+    $("nb").textContent = L.length + " compte(s) affiché(s) sur " + tous.length + ". Triés par dernière connexion.";
+    L.forEach(function (p) {
+      var tr = document.createElement("tr");
+      var d = cell(tr, ""); var s = document.createElement("span"); s.className = "dot" + (enLigne(p) ? " on" : ""); d.appendChild(s);
+      cell(tr, p.pseudo + (p.is_admin ? " (admin)" : ""));
+      cell(tr, p.prenom + " " + p.nom);
+      cell(tr, p.telephone);
+      cell(tr, p.nationalite);
+      cell(tr, dateFR(p.cree_le));
+      cell(tr, enLigne(p) ? "en ligne" : dateFR(p.derniere_connexion));
+      var st = cell(tr, ""); var tg = document.createElement("span"); tg.className = "tag" + (p.statut === "bloque" ? " b" : ""); tg.textContent = p.statut === "bloque" ? "bloqué" : "actif"; st.appendChild(tg);
+      var ac = cell(tr, "");
+      if (!p.is_admin) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "mini";
+        b.textContent = p.statut === "bloque" ? "Débloquer" : "Bloquer";
+        b.onclick = async function () {
+          b.disabled = true;
+          var r = await Radar.rpc("admin_statut", { cible: p.id, nouveau: p.statut === "bloque" ? "actif" : "bloque" });
+          if (!r.ok) alert(Radar.message(r));
+          charger();
+        };
+        ac.appendChild(b);
+      }
+      corps.appendChild(tr);
+    });
+  }
+
+  async function charger() {
+    var st = await Radar.rpc("admin_stats");
+    if (!st.ok) {
+      if (st.status === 401 || st.status === 0) { montrerEntree("Session expirée. Reconnecte-toi."); return; }
+      await Radar.deconnecter(); montrerEntree("Ce compte n'est pas administrateur."); return;
+    }
+    var s = st.data;
+    $("s-ins").textContent = s.inscrits; $("s-on").textContent = s.en_ligne; $("s-24").textContent = s.connectes_24h; $("s-bl").textContent = s.bloques;
+    var r = await Radar.rest("/rest/v1/profiles?select=id,pseudo,prenom,nom,telephone,nationalite,statut,is_admin,cree_le,derniere_connexion,vu_le&order=derniere_connexion.desc.nullslast&limit=2000");
+    if (r.ok) tous = r.data || [];
+    $("maj").textContent = "Mis à jour à " + new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", second: "2-digit" }) + " (actualisation automatique toutes les 30 s)";
+    $("entree").classList.add("hide"); $("tableau").classList.remove("hide");
+    dessiner();
+    if (!minuteur) minuteur = setInterval(function () { if (document.visibilityState !== "hidden") charger(); }, 30000);
+  }
+
+  function montrerEntree(msg) {
+    $("tableau").classList.add("hide"); $("entree").classList.remove("hide");
+    if (msg) { $("e").textContent = msg; $("e").classList.add("on"); }
+  }
+
+  $("f").onsubmit = async function (ev) {
+    ev.preventDefault(); $("e").classList.remove("on");
+    var p = $("a-pseudo").value.trim().toLowerCase(), m = $("a-mdp").value;
+    if (!p || !m) { $("e").textContent = "Entre ton pseudo et ton mot de passe."; $("e").classList.add("on"); return; }
+    $("b").disabled = true;
+    var r = await Radar.connecter(p, m);
+    $("b").disabled = false;
+    $("a-mdp").value = "";
+    if (!r.ok) { $("e").textContent = r.erreur; $("e").classList.add("on"); return; }
+    charger();
+  };
+  $("q").oninput = dessiner;
+  $("out").onclick = async function () { await Radar.deconnecter(); location.reload(); };
+  if (Radar.connecte()) charger();
+})();
+</script>
+</body>
+</html>
