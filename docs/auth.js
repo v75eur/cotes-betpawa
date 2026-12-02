@@ -1,7 +1,7 @@
 /* Radar BetPawa - comptes (Supabase). La cle ci-dessous est la cle PUBLIQUE (anon) : elle est faite pour etre visible.
    La securite repose sur les regles de la base (RLS), pas sur le secret de cette cle. */
 (function () {
-  var URL = "__SB_URL__", KEY = "__SB_KEY__", CLE = "radar_session", DOM = "@radar-betpawa.app";
+  var URL = "https://ppxpygseziruhcjujhqi.supabase.co", KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBweHB5Z3NlemlydWhjanVqaHFpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxNjIxNDMsImV4cCI6MjExMTczODE0M30.WZuX33gLshRlh03fQ-qpwNiRxZWheEYvMncYOXUdMAU", CLE = "radar_session", DOM = "@radar-betpawa.app";
 
   function lire() { try { return JSON.parse(localStorage.getItem(CLE) || "null"); } catch (e) { return null; } }
   function ecrire(s) {
