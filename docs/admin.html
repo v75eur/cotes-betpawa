@@ -6,22 +6,34 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Administration - Radar BetPawa</title>
 <link rel="stylesheet" href="compte.css">
+<script src="anim.js"></script>
+<style>.mini{border:1px solid var(--line);background:var(--card2);color:var(--text);border-radius:8px;padding:4px 10px;font:inherit;font-size:12.5px;cursor:pointer}.tag.b{background:var(--red-soft);color:var(--red)}.lock{font-size:46px;text-align:center;margin:8px 0}footer{color:var(--muted);font-size:12.5px;text-align:center;padding:16px 0 30px}</style>
 </head>
 <body>
 <div class="top">⚙️ Administration · Radar BetPawa</div>
 <div class="wrap">
-  <div class="bar">
-    <nav><a href="index.html#compte">🏠 Accueil</a><a href="matchs.html">⚽ Matchs</a><a href="admin.html" class="on">⚙️ Admin</a></nav>
-  </div>
+  <div class="bar"><nav><a href="index.html">🏠 Accueil</a><a href="matchs.html">⚽ Matchs</a><a href="admin.html" class="on">⚙️ Admin</a></nav></div>
 
-  <section id="entree">
+  <section id="verif"><p class="sub" style="margin-top:30px;text-align:center">Vérification…</p></section>
+
+  <section id="bloque" class="hide">
+    <div class="lock">🔒</div>
+    <h1 style="text-align:center">Accès bloqué</h1>
+    <p class="sub" style="text-align:center">Trop d'essais incorrects. Entre le mot de passe de déblocage.</p>
+    <form id="fd" class="box" novalidate>
+      <label for="d-mdp">Mot de passe de déblocage</label>
+      <input id="d-mdp" type="password" autocomplete="off">
+      <div class="err" id="ed" role="alert"></div>
+      <button class="btn" id="bd" type="submit">Débloquer</button>
+    </form>
+  </section>
+
+  <section id="entree" class="hide">
     <h1>Espace administrateur</h1>
     <p class="sub">Réservé à l'administrateur du site.</p>
     <form id="f" class="box" novalidate>
-      
-      <input id="a-pseudo" type="hidden" value="admin">
       <label for="a-mdp">Mot de passe</label>
-      <input id="a-mdp" type="password" autocomplete="current-password">
+      <input id="a-mdp" type="password" autocomplete="off">
       <div class="err" id="e" role="alert"></div>
       <button class="btn" id="b" type="submit">Entrer</button>
     </form>
@@ -49,26 +61,25 @@
   <footer>Les mots de passe sont chiffrés : personne, pas même l'administrateur, ne peut les lire.</footer>
 </div>
 <script src="auth.js"></script>
+<script src="acces.js"></script>
 <script>
 (function () {
   function $(id) { return document.getElementById(id); }
   var tous = [], minuteur = null;
-
+  function vue(n) { ["verif", "bloque", "entree", "tableau"].forEach(function (v) { $(v).classList.toggle("hide", v !== n); }); }
+  function dire(id, msg) { var e = $(id); e.textContent = msg; e.classList.toggle("on", !!msg); }
   function dateFR(iso) {
     if (!iso) return "jamais";
     var d = new Date(iso);
-    return d.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" }) + " " +
-           d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+    return d.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" }) + " " + d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
   }
   function enLigne(p) { return p.vu_le && (Date.now() - new Date(p.vu_le).getTime()) < 120000; }
-  function cell(tr, txt, cls) { var td = document.createElement("td"); td.textContent = txt; if (cls) td.className = cls; tr.appendChild(td); return td; }
+  function cell(tr, txt) { var td = document.createElement("td"); td.textContent = txt; tr.appendChild(td); return td; }
 
   function dessiner() {
     var q = $("q").value.trim().toLowerCase(), corps = $("lignes");
     corps.textContent = "";
-    var L = tous.filter(function (p) {
-      return !q || (p.pseudo + " " + p.prenom + " " + p.nom + " " + p.telephone + " " + p.nationalite).toLowerCase().indexOf(q) >= 0;
-    });
+    var L = tous.filter(function (p) { return !q || (p.pseudo + " " + p.prenom + " " + p.nom + " " + p.telephone + " " + p.nationalite).toLowerCase().indexOf(q) >= 0; });
     $("nb").textContent = L.length + " compte(s) affiché(s) sur " + tous.length + ". Triés par dernière connexion.";
     L.forEach(function (p) {
       var tr = document.createElement("tr");
@@ -98,39 +109,50 @@
 
   async function charger() {
     var st = await Radar.rpc("admin_stats");
-    if (!st.ok) {
-      if (st.status === 401 || st.status === 0) { montrerEntree("Session expirée. Reconnecte-toi."); return; }
-      await Radar.deconnecter(); montrerEntree("Ce compte n'est pas administrateur."); return;
-    }
+    if (!st.ok) { await porte(); return false; }
     var s = st.data;
     $("s-ins").textContent = s.inscrits; $("s-on").textContent = s.en_ligne; $("s-24").textContent = s.connectes_24h; $("s-bl").textContent = s.bloques;
     var r = await Radar.rest("/rest/v1/profiles?select=id,pseudo,prenom,nom,telephone,nationalite,statut,is_admin,cree_le,derniere_connexion,vu_le&order=derniere_connexion.desc.nullslast&limit=2000");
     if (r.ok) tous = r.data || [];
     $("maj").textContent = "Mis à jour à " + new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", second: "2-digit" }) + " (actualisation automatique toutes les 30 s)";
-    $("entree").classList.add("hide"); $("tableau").classList.remove("hide");
-    dessiner();
+    vue("tableau"); dessiner();
     if (!minuteur) minuteur = setInterval(function () { if (document.visibilityState !== "hidden") charger(); }, 30000);
+    return true;
   }
 
-  function montrerEntree(msg) {
-    $("tableau").classList.add("hide"); $("entree").classList.remove("hide");
-    if (msg) { $("e").textContent = msg; $("e").classList.add("on"); }
+  async function porte() {
+    var e = await Radar.etatAdmin();
+    vue(e && e.bloque ? "bloque" : "entree");
   }
+
+  function attente(s) { return s >= 60 ? Math.ceil(s / 60) + " min" : s + " s"; }
 
   $("f").onsubmit = async function (ev) {
-    ev.preventDefault(); $("e").classList.remove("on");
-    var p = $("a-pseudo").value.trim().toLowerCase(), m = $("a-mdp").value;
-    if (!p || !m) { $("e").textContent = "Entre ton pseudo et ton mot de passe."; $("e").classList.add("on"); return; }
+    ev.preventDefault(); dire("e", "");
+    var m = $("a-mdp").value;
+    if (!m) { dire("e", "Entre le mot de passe."); return; }
     $("b").disabled = true;
-    var r = await Radar.connecter(p, m);
-    $("b").disabled = false;
-    $("a-mdp").value = "";
-    if (!r.ok) { $("e").textContent = r.erreur; $("e").classList.add("on"); return; }
-    charger();
+    var r = await Radar.ouvrirAdmin(m);
+    $("b").disabled = false; $("a-mdp").value = "";
+    if (r.ok) { vue("verif"); if (!(await charger())) dire("e", "Connexion impossible. Réessaie."); return; }
+    if (r.bloque) { dire("ed", ""); vue("bloque"); return; }
+    dire("e", r.erreur || ("Mot de passe incorrect. Encore " + r.restant + " essai avant le blocage."));
+  };
+  $("fd").onsubmit = async function (ev) {
+    ev.preventDefault(); dire("ed", "");
+    var m = $("d-mdp").value;
+    if (!m) { dire("ed", "Entre le mot de passe de déblocage."); return; }
+    $("bd").disabled = true;
+    var r = await Radar.debloquerAdmin(m);
+    $("bd").disabled = false; $("d-mdp").value = "";
+    if (!r) { dire("ed", "Pas de connexion internet. Réessaie."); return; }
+    if (r.ok) { dire("e", ""); vue("entree"); return; }
+    if (r.attente) dire("ed", "Trop d'essais. Réessaie dans " + attente(r.attente) + ".");
+    else dire("ed", "Mot de passe incorrect. Encore " + r.restant + " essai(s).");
   };
   $("q").oninput = dessiner;
   $("out").onclick = async function () { await Radar.deconnecter(); location.reload(); };
-  if (Radar.connecte()) charger();
+  (async function () { if (Radar.connecte()) { if (await charger()) return; } else await porte(); })();
 })();
 </script>
 </body>

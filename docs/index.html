@@ -6,6 +6,7 @@
 <title>Accueil - Radar BetPawa</title>
 <meta name="description" content="Crée ton compte ou connecte-toi à Radar BetPawa. Réservé aux personnes de 18 ans et plus.">
 <link rel="stylesheet" href="compte.css">
+<script src="anim.js"></script>
 </head>
 <body>
 <div class="top">⚽ Cotes issues de <b>betPawa Bénin</b> · 🔞 Réservé aux personnes de 18 ans et plus</div>
@@ -91,7 +92,7 @@
     }
     $("m-titre").textContent = "Bonjour " + p.prenom + " 👋";
     $("m-sous").textContent = "Connecté en tant que @" + p.pseudo + ". Bon match !";
-    $("visiteur").classList.add("hide"); $("membre").classList.remove("hide"); if (location.hash !== "#compte") location.replace("matchs.html");
+    $("visiteur").classList.add("hide"); $("membre").classList.remove("hide"); if (location.hash !== "#compte") RadarAller("matchs.html");
   }
 
   $("f-co").onsubmit = async function (ev) {
@@ -134,5 +135,6 @@
   afficher();
 })();
 </script>
+<script src="acces.js"></script>
 </body>
 </html>
