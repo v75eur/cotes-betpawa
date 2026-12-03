@@ -49,6 +49,18 @@
       <div class="st"><b id="s-bl">–</b><span>Comptes bloqués</span></div>
     </div>
     <div class="box">
+      <h2 style="margin:0 0 6px;font-size:17px">📨 Envoyer un message</h2>
+      <p class="sub" style="margin:0 0 4px">Le membre le verra dans sa cloche 🔔 à sa prochaine visite. Il ne peut pas répondre.</p>
+      <label for="n-dest">Pseudo <small>(laisse vide pour écrire à tout le monde)</small></label>
+      <input id="n-dest" type="text" autocapitalize="none" autocomplete="off" spellcheck="false">
+      <label for="n-titre">Titre</label>
+      <input id="n-titre" type="text" maxlength="80" autocomplete="off">
+      <label for="n-texte">Message</label>
+      <textarea id="n-texte" rows="4" maxlength="1000" style="width:100%;border:1px solid var(--line);background:var(--card2);color:var(--text);border-radius:12px;padding:11px 12px;font:inherit;font-size:16px"></textarea>
+      <div class="err" id="n-msg" role="alert"></div>
+      <button class="btn" id="n-btn" type="button">Envoyer</button>
+    </div>
+    <div class="box">
       <input id="q" type="search" placeholder="Chercher un pseudo, un nom, un numéro…" aria-label="Chercher">
       <p class="sub" style="margin:10px 0 0" id="nb"></p>
     </div>
@@ -155,5 +167,22 @@
   (async function () { if (Radar.connecte()) { if (await charger()) return; } else await porte(); })();
 })();
 </script>
+<script>
+(function () {
+  var b = document.getElementById("n-btn"); if (!b) return;
+  b.onclick = async function () {
+    var m = document.getElementById("n-msg"); m.classList.remove("on");
+    var p = document.getElementById("n-dest").value.trim(), t = document.getElementById("n-titre").value.trim(), x = document.getElementById("n-texte").value.trim();
+    if (!t || !x) { m.textContent = "Écris un titre et un message."; m.classList.add("on"); return; }
+    b.disabled = true;
+    var r = await Radar.rpc("admin_envoyer", { pseudo: p, titre: t, texte: x });
+    b.disabled = false;
+    var d = r && r.data ? r.data : {};
+    if (r && r.ok && d.ok) { m.textContent = "✅ Envoyé à " + d.nb + " personne(s)."; m.style.background = "var(--accent-soft)"; m.style.color = "var(--accent)"; m.classList.add("on"); document.getElementById("n-titre").value = ""; document.getElementById("n-texte").value = ""; }
+    else { m.textContent = d.erreur || "Échec de l'envoi."; m.style.background = ""; m.style.color = ""; m.classList.add("on"); }
+  };
+})();
+</script>
+<script src="notifs.js"></script>
 </body>
 </html>
