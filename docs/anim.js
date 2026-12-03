@@ -33,7 +33,9 @@
     marquer(); montrer();
   }, true);
   window.addEventListener("pageshow", function (e) { if (e.persisted) cacher(); });
-  var venu = false; try { venu = sessionStorage.getItem("ra_nav") === "1"; sessionStorage.removeItem("ra_nav"); } catch (e) {}
+  window.addEventListener("load", function () { setTimeout(cacher, 300); });
+  /*ra_fix*/ window.addEventListener("beforeunload", function () { marquer(); montrer(); });
+  var venu = !!document.referrer && document.referrer.indexOf(location.origin) === 0; try { venu = venu || sessionStorage.getItem("ra_nav") === "1"; sessionStorage.removeItem("ra_nav"); } catch (e) {}
   if (venu) {
     var go = function () { montrer(); setTimeout(cacher, 600); };
     if (document.body) go(); else document.addEventListener("DOMContentLoaded", go);
