@@ -77,6 +77,20 @@
       <div id="st-pays"></div>
     </div>
     <div class="box">
+      <h2 style="margin:0 0 6px;font-size:17px">📢 Bandeau publicitaire</h2>
+      <p class="sub" style="margin:0 0 6px">Les pubs actives défilent en haut de toutes les pages, pour tout le monde.</p>
+      <label for="bn-texte">Texte <small>(facultatif si tu mets une image)</small></label>
+      <input id="bn-texte" type="text" maxlength="200" autocomplete="off">
+      <label for="bn-img">Image <small>(facultatif, réduite automatiquement)</small></label>
+      <input id="bn-img" type="file" accept="image/*">
+      <img id="bn-prev" alt="" style="display:none;max-width:100%;max-height:120px;border-radius:10px;margin-top:8px">
+      <label for="bn-lien">Lien <small>(facultatif, commence par https://)</small></label>
+      <input id="bn-lien" type="text" autocapitalize="none" autocomplete="off" spellcheck="false">
+      <div class="err" id="bn-msg" role="alert"></div>
+      <button class="btn" id="bn-add" type="button">Ajouter cette pub</button>
+      <div id="bn-liste" style="margin-top:14px"></div>
+    </div>
+    <div class="box">
       <input id="q" type="search" placeholder="Chercher un pseudo, un nom, un numéro…" aria-label="Chercher">
       <p class="sub" style="margin:10px 0 0" id="nb"></p>
     </div>
@@ -293,6 +307,69 @@
     if (!D.pays.length) document.getElementById("st-pays").textContent = "Pas encore de données.";
   }
   stats(); setInterval(function () { if (document.visibilityState !== "hidden") stats(); }, 60000);
+})();
+</script>
+<script>
+(function () {
+  var L = document.getElementById("bn-liste"); if (!L) return;
+  var image = "";
+  function el(t, txt, css) { var e = document.createElement(t); if (txt !== undefined) e.textContent = txt; if (css) e.style.cssText = css; return e; }
+  function dire(m, ok) { var e = document.getElementById("bn-msg"); e.textContent = m || ""; e.classList.toggle("on", !!m); e.style.background = ok ? "var(--accent-soft)" : ""; e.style.color = ok ? "var(--accent)" : ""; }
+  function compresser(file) {
+    return new Promise(function (res, rej) {
+      var img = new Image(), u = window.URL.createObjectURL(file);
+      img.onload = function () {
+        var w = Math.min(900, img.width), h = Math.round(img.height * w / img.width), c = document.createElement("canvas");
+        c.width = w; c.height = h; c.getContext("2d").drawImage(img, 0, 0, w, h);
+        var q = 0.75, d = c.toDataURL("image/jpeg", q);
+        while (d.length > 400000 && q > 0.3) { q -= 0.1; d = c.toDataURL("image/jpeg", q); }
+        window.URL.revokeObjectURL(u); d.length > 400000 ? rej(new Error("trop lourde")) : res(d);
+      };
+      img.onerror = function () { rej(new Error("illisible")); }; img.src = u;
+    });
+  }
+  document.getElementById("bn-img").onchange = async function () {
+    var f = this.files && this.files[0], p = document.getElementById("bn-prev"); image = ""; p.style.display = "none"; dire("");
+    if (!f) return;
+    try { image = await compresser(f); p.src = image; p.style.display = "block"; }
+    catch (e) { dire("Image impossible à lire ou trop lourde. Essaie une autre."); this.value = ""; }
+  };
+  async function charger() {
+    var r = await Radar.rpc("admin_bandeaux");
+    if (!r || !r.ok || !Array.isArray(r.data)) return;
+    L.textContent = "";
+    if (!r.data.length) { L.appendChild(el("p", "Aucune pub pour le moment.", "color:var(--muted);font-size:13.5px")); return; }
+    var n = r.data.filter(function (b) { return b.actif; }).length;
+    L.appendChild(el("p", n + " pub(s) active(s) sur " + r.data.length + ".", "font-weight:700;font-size:13.5px;margin:0 0 6px"));
+    r.data.forEach(function (b) {
+      var row = el("div", undefined, "display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding:10px 0;opacity:" + (b.actif ? 1 : .55));
+      if (b.image) { var im = el("img", undefined, "width:64px;height:48px;object-fit:cover;border-radius:8px;flex:none"); im.src = b.image; im.alt = ""; row.appendChild(im); }
+      var tx = el("div", undefined, "flex:1;min-width:0;font-size:13.5px");
+      tx.appendChild(el("div", b.texte || "(image seule)", "font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"));
+      tx.appendChild(el("div", (b.actif ? "✅ Active" : "⏸ Désactivée") + (b.lien ? " · lien" : ""), "color:var(--muted);font-size:12.5px"));
+      row.appendChild(tx);
+      var a = el("button", b.actif ? "Désactiver" : "Activer"); a.type = "button"; a.className = "mini";
+      a.onclick = async function () { a.disabled = true; await Radar.rpc("admin_bandeau_actif", { bid: b.id, etat: !b.actif }); try { sessionStorage.removeItem("bn_c"); } catch (e) {} charger(); };
+      var s = el("button", "✕"); s.type = "button"; s.className = "mini"; s.setAttribute("aria-label", "Supprimer");
+      s.onclick = async function () { if (!confirm("Supprimer cette pub ?")) return; s.disabled = true; await Radar.rpc("admin_bandeau_supprimer", { bid: b.id }); try { sessionStorage.removeItem("bn_c"); } catch (e) {} charger(); };
+      row.appendChild(a); row.appendChild(s); L.appendChild(row);
+    });
+  }
+  document.getElementById("bn-add").onclick = async function () {
+    var t = document.getElementById("bn-texte").value.trim(), lk = document.getElementById("bn-lien").value.trim();
+    if (!t && !image) { dire("Ajoute un texte ou une image."); return; }
+    var b = this; b.disabled = true; dire("");
+    var r = await Radar.rpc("admin_bandeau_ajouter", { texte: t, image: image, lien: lk });
+    b.disabled = false;
+    var d = r && r.data ? r.data : {};
+    if (r && r.ok && d.ok) {
+      dire("✅ Pub ajoutée et active.", true);
+      document.getElementById("bn-texte").value = ""; document.getElementById("bn-lien").value = ""; document.getElementById("bn-img").value = "";
+      document.getElementById("bn-prev").style.display = "none"; image = ""; try { sessionStorage.removeItem("bn_c"); } catch (e) {}
+      charger();
+    } else dire(d.erreur || "Échec de l'ajout.");
+  };
+  charger();
 })();
 </script>
 </body>
