@@ -70,6 +70,13 @@
       <div id="m-liste"></div>
     </div>
     <div class="box">
+      <h2 style="margin:0 0 6px;font-size:17px">📊 Statistiques</h2>
+      <p class="sub" style="margin:0 0 6px">Inscriptions et membres actifs sur les 14 derniers jours.</p>
+      <div id="st-jours"></div>
+      <p class="sub" style="margin:14px 0 6px">Nationalités les plus fréquentes</p>
+      <div id="st-pays"></div>
+    </div>
+    <div class="box">
       <input id="q" type="search" placeholder="Chercher un pseudo, un nom, un numéro…" aria-label="Chercher">
       <p class="sub" style="margin:10px 0 0" id="nb"></p>
     </div>
@@ -122,7 +129,7 @@
           if (!r.ok) alert(Radar.message(r));
           charger();
         };
-        ac.appendChild(b);
+        ac.appendChild(b); if (window.RadarReset) ac.appendChild(window.RadarReset(p));
       }
       corps.appendChild(tr);
     });
@@ -235,6 +242,57 @@
   }
   var b = document.getElementById("n-btn"); if (b) b.addEventListener("click", function () { setTimeout(charger, 1200); });
   charger(); setInterval(function () { if (document.visibilityState !== "hidden") charger(); }, 30000);
+})();
+</script>
+<script>
+(function () {
+  function el(t, txt, css) { var e = document.createElement(t); if (txt !== undefined) e.textContent = txt; if (css) e.style.cssText = css; return e; }
+  window.RadarReset = function (p) {
+    var b = el("button", "Mot de passe"); b.type = "button"; b.className = "mini"; b.style.marginLeft = "6px";
+    b.onclick = async function () {
+      if (!confirm("Créer un nouveau mot de passe temporaire pour " + p.pseudo + " ? L'ancien ne marchera plus.")) return;
+      var A = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789", pw = "Rd", a = new Uint32Array(8);
+      crypto.getRandomValues(a); for (var i = 0; i < 8; i++) pw += A.charAt(a[i] % A.length);
+      b.disabled = true;
+      var r = await Radar.rpc("admin_reset_mdp", { cible: p.id, nouveau: pw });
+      b.disabled = false;
+      var d = r && r.data ? r.data : {};
+      if (r && r.ok && d.ok) window.prompt("Nouveau mot de passe de " + p.pseudo + " (copie-le et envoie-le lui) :", pw);
+      else alert(d.erreur || "Échec. Réessaie.");
+    };
+    return b;
+  };
+  function barres(box, lignes, max) {
+    box.textContent = "";
+    lignes.forEach(function (l) {
+      var r = el("div", undefined, "display:grid;grid-template-columns:92px 1fr 34px;gap:8px;align-items:center;font-size:13px;margin:3px 0");
+      r.appendChild(el("span", l[0], "color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis"));
+      var f = el("div", undefined, "background:var(--card2);border-radius:6px;height:12px;overflow:hidden");
+      f.appendChild(el("div", undefined, "background:var(--accent);height:100%;width:" + (max ? Math.round(100 * l[1] / max) : 0) + "%"));
+      r.appendChild(f); r.appendChild(el("b", String(l[1]), "text-align:right")); box.appendChild(r);
+    });
+  }
+  async function stats() {
+    var j = document.getElementById("st-jours"); if (!j) return;
+    var r = await Radar.rpc("admin_stats_plus");
+    if (!r || !r.ok || !r.data || !r.data.jours) return;
+    var D = r.data, mx = 1;
+    D.jours.forEach(function (x) { mx = Math.max(mx, x.inscrits, x.actifs); });
+    j.textContent = "";
+    var lg = el("div", "■ inscriptions   ■ actifs", "font-size:12px;color:var(--muted);margin-bottom:4px"); j.appendChild(lg);
+    D.jours.forEach(function (x) {
+      var jj = x.jour.slice(8, 10) + "/" + x.jour.slice(5, 7);
+      var r1 = el("div", undefined, "display:grid;grid-template-columns:44px 1fr 56px;gap:8px;align-items:center;font-size:12.5px;margin:2px 0");
+      r1.appendChild(el("span", jj, "color:var(--muted)"));
+      var f = el("div", undefined, "display:flex;flex-direction:column;gap:2px");
+      [[x.inscrits, "var(--accent)"], [x.actifs, "#f6b93b"]].forEach(function (s) { var g = el("div", undefined, "background:var(--card2);border-radius:4px;height:6px;overflow:hidden"); g.appendChild(el("div", undefined, "background:" + s[1] + ";height:100%;width:" + Math.round(100 * s[0] / mx) + "%")); f.appendChild(g); });
+      r1.appendChild(f); r1.appendChild(el("b", x.inscrits + " / " + x.actifs, "text-align:right")); j.appendChild(r1);
+    });
+    var pm = 1; D.pays.forEach(function (p) { pm = Math.max(pm, p.nb); });
+    barres(document.getElementById("st-pays"), D.pays.map(function (p) { return [p.nom, p.nb]; }), pm);
+    if (!D.pays.length) document.getElementById("st-pays").textContent = "Pas encore de données.";
+  }
+  stats(); setInterval(function () { if (document.visibilityState !== "hidden") stats(); }, 60000);
 })();
 </script>
 </body>
