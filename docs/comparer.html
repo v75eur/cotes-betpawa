@@ -8,7 +8,7 @@
 <script src="anim.js"></script>
 <style>
 select{width:100%;border:1px solid var(--line);background:var(--card2);color:var(--text);border-radius:12px;padding:11px 12px;font:inherit;font-size:16px}
-.pick{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;margin-bottom:6px}
+.pick{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:start;margin-bottom:6px}.ss{margin-top:6px;font-size:14px;padding:8px 10px}.fm{display:inline-block;min-width:20px;border-radius:5px;margin:0 1px;font-size:12px;font-weight:800;color:#fff;padding:2px 0}.fV{background:#13a54a}.fN{background:#b7791f}.fD{background:#c53030}.hd small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
 .star{width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card2);font-size:22px;cursor:pointer;color:var(--muted)}
 .star.on{color:#f6b93b;background:var(--amber-soft)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}
@@ -31,9 +31,10 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:16px 0 30px
 
   <div class="box">
     <label for="a">Équipe A</label>
-    <div class="pick"><select id="a"></select><button type="button" class="star" id="sa" aria-label="Favori A">☆</button></div>
+    <div class="pick"><div><select id="a"></select><select id="as" class="ss"></select></div><button type="button" class="star" id="sa" aria-label="Favori A">☆</button></div>
     <label for="b">Équipe B</label>
-    <div class="pick"><select id="b"></select><button type="button" class="star" id="sb" aria-label="Favori B">☆</button></div>
+    <div class="pick"><div><select id="b"></select><select id="bs" class="ss"></select></div><button type="button" class="star" id="sb" aria-label="Favori B">☆</button></div>
+    <p class="sub" id="hint" style="margin:6px 0 0"></p>
     <p class="sub" style="margin:10px 0 2px">⭐ Mes favoris <small>(touche un favori pour le mettre en A, puis en B)</small></p>
     <div class="chips" id="favs"></div>
   </div>
@@ -44,12 +45,22 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:16px 0 30px
 <script>
 (function () {
   function $(i) { return document.getElementById(i); }
-  var D = null, T = [], F = [], prochain = "a";
+  var D = null, H = { ligues: {} }, T = [], F = [], prochain = "a";
   try { F = JSON.parse(localStorage.getItem("radar_fav") || "[]"); } catch (e) {}
   function sauver() { try { localStorage.setItem("radar_fav", JSON.stringify(F)); } catch (e) {} }
   function cle(t) { return t.ligue + "|" + t.club; }
   function trouver(k) { return T.filter(function (t) { return cle(t) === k; })[0]; }
+  function lig(code) { return D.ligues.filter(function (l) { return l.code === code; })[0]; }
+  function cell(tr, txt, cls) { var td = document.createElement("td"); td.textContent = txt; if (cls) td.className = cls; tr.appendChild(td); return td; }
 
+  function rec(t, s) {
+    if (s === "cur") return t;
+    var L = (H.ligues[t.ligue] || {})[s]; if (!L) return null;
+    var nom = t.cle || t.club, c = L.filter(function (x) { return x.club === nom; })[0];
+    if (!c) return null;
+    return { club: t.club, ligue: t.ligue, rang: c.rang, j: c.j, v: c.v, n: c.n, d: c.d, bm: c.bm, be: c.be, pts: c.pts,
+             diff: c.bm - c.be, ppm: c.j ? Math.round(100 * c.pts / c.j) / 100 : 0, forme: [], passe: s };
+  }
   function remplir(sel, val) {
     sel.textContent = "";
     D.ligues.forEach(function (l) {
@@ -61,9 +72,26 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:16px 0 30px
     });
     if (val) sel.value = val;
   }
-  function lig(code) { return D.ligues.filter(function (l) { return l.code === code; })[0]; }
-  function cell(tr, txt, cls) { var td = document.createElement("td"); td.textContent = txt; if (cls) td.className = cls; tr.appendChild(td); return td; }
-
+  function saisons() {
+    var S = {}; Object.keys(H.ligues).forEach(function (c) { Object.keys(H.ligues[c]).forEach(function (s) { S[s] = 1; }); });
+    return Object.keys(S).sort().reverse();
+  }
+  function remplirSaisons() {
+    var S = saisons();
+    ["as", "bs"].forEach(function (id) {
+      var sel = $(id); sel.textContent = "";
+      var o = document.createElement("option"); o.value = "cur"; o.textContent = "Saison en cours (" + D.saison + ")"; sel.appendChild(o);
+      S.forEach(function (s) { var x = document.createElement("option"); x.value = s; x.textContent = "Saison " + s; sel.appendChild(x); });
+      sel.style.display = S.length ? "" : "none"; sel.onchange = comparer;
+    });
+    $("hint").textContent = S.length ? "Astuce : choisis une saison passée pour comparer une équipe avec elle-même d'une année à l'autre." : "";
+  }
+  function formeEl(f) {
+    var sp = document.createElement("span");
+    if (!f || !f.length) { sp.textContent = "—"; return sp; }
+    f.forEach(function (x) { var m = document.createElement("span"); m.className = "fm f" + x; m.textContent = x; sp.appendChild(m); });
+    return sp;
+  }
   function etoiles() {
     [["a", "sa"], ["b", "sb"]].forEach(function (p) { var on = F.indexOf($(p[0]).value) >= 0; $(p[1]).textContent = on ? "★" : "☆"; $(p[1]).classList.toggle("on", on); });
     var c = $("favs"); c.textContent = "";
@@ -75,18 +103,28 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:16px 0 30px
       c.appendChild(b);
     });
   }
+  function msg(r, txt) { var p = document.createElement("p"); p.className = "sub"; p.style.padding = "14px"; p.textContent = txt; r.appendChild(p); }
+  function nomSaison(t, s) { return t.club + (s !== "cur" ? " (" + s + ")" : ""); }
 
   function comparer() {
-    var A = trouver($("a").value), B = trouver($("b").value), r = $("res"); r.textContent = "";
+    var tA = trouver($("a").value), tB = trouver($("b").value), r = $("res"); r.textContent = "";
     etoiles();
-    if (!A || !B) return;
-    if (A === B) { var p = document.createElement("p"); p.className = "sub"; p.style.padding = "14px"; p.textContent = "Choisis deux équipes différentes."; r.appendChild(p); return; }
+    if (!tA || !tB) return;
+    var sA = $("as").value || "cur", sB = $("bs").value || "cur";
+    if (tA === tB && sA === sB) { msg(r, "Choisis deux équipes différentes, ou deux saisons différentes."); return; }
+    var A = rec(tA, sA), B = rec(tB, sB);
+    if (!A || !B) { msg(r, (!A ? tA.club + " (" + sA + ")" : tB.club + " (" + sB + ")") + " : pas de données pour cette saison (équipe absente de la 1re division ou fichier manquant)."); return; }
     var sc = document.createElement("div"); sc.className = "sc";
     var tb = document.createElement("table"); tb.className = "cmp";
     var th = document.createElement("thead"), hr = document.createElement("tr");
-    cell(hr, "", "l"); [A, B].forEach(function (t) { var h = document.createElement("th"); h.textContent = t.club; hr.appendChild(h); });
+    cell(hr, "", "l");
+    [[tA, sA], [tB, sB]].forEach(function (x) {
+      var h = document.createElement("th"); h.className = "hd"; h.textContent = x[0].club;
+      var sm = document.createElement("small"); sm.textContent = x[1] === "cur" ? "saison en cours" : "saison " + x[1]; h.appendChild(sm); hr.appendChild(h);
+    });
     th.appendChild(hr); tb.appendChild(th);
     var body = document.createElement("tbody");
+    var memeLigue = A.ligue === B.ligue;
     var lignes = [["Championnat", function (t) { return lig(t.ligue).nom; }, null],
       ["Position", function (t) { return t.rang; }, -1], ["Points", function (t) { return t.pts; }, 1], ["Matchs joués", function (t) { return t.j; }, 0],
       ["Victoires", function (t) { return t.v; }, 1], ["Nuls", function (t) { return t.n; }, 0], ["Défaites", function (t) { return t.d; }, -1],
@@ -95,28 +133,33 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:16px 0 30px
     lignes.forEach(function (L) {
       var tr = document.createElement("tr"); cell(tr, L[0], "l");
       var a = L[1](A), b = L[1](B), ca = "", cb = "";
-      if (L[2] && a !== b && !(L[0] === "Position" && A.ligue !== B.ligue)) { var m = L[2] * (a - b) > 0; ca = m ? "w" : ""; cb = m ? "" : "w"; }
+      if (L[2] && a !== b && !(L[0] === "Position" && !memeLigue)) { var m = L[2] * (a - b) > 0; ca = m ? "w" : ""; cb = m ? "" : "w"; }
       cell(tr, String(a), ca); cell(tr, String(b), cb); body.appendChild(tr);
     });
+    var tf = document.createElement("tr"); cell(tf, "Forme (5 derniers)", "l");
+    [A, B].forEach(function (x) { var td = document.createElement("td"); td.appendChild(formeEl(x.forme)); tf.appendChild(td); });
+    body.appendChild(tf);
     tb.appendChild(body); sc.appendChild(tb); r.appendChild(sc);
     var v = document.createElement("div"); v.className = "verdict"; v.style.margin = "0 12px 12px";
-    var d = A.ppm - B.ppm, M = d >= 0 ? A : B, m2 = d >= 0 ? B : A;
-    if (Math.abs(d) < 0.05) v.textContent = A.club + " et " + B.club + " ont un rendement quasi identique (" + A.ppm + " pts/match).";
-    else v.textContent = M.club + " a le meilleur rendement : " + M.ppm + " pts par match contre " + m2.ppm + " pour " + m2.club + "." + (A.ligue !== B.ligue ? " Attention : championnats différents, les positions ne sont pas comparables." : "");
+    var nA = nomSaison(tA, sA), nB = nomSaison(tB, sB), d = A.ppm - B.ppm, w = d >= 0 ? [nA, A.ppm] : [nB, B.ppm], l2 = d >= 0 ? [nB, B.ppm] : [nA, A.ppm];
+    if (Math.abs(d) < 0.05) v.textContent = nA + " et " + nB + " ont un rendement quasi identique (" + A.ppm + " pts/match).";
+    else v.textContent = w[0] + " a le meilleur rendement : " + w[1] + " pts par match contre " + l2[1] + " pour " + l2[0] + "." + (!memeLigue ? " Attention : championnats différents, les positions ne sont pas comparables." : "");
     r.appendChild(v);
   }
   function basculer(sel) { var k = $(sel).value, i = F.indexOf(k); if (i >= 0) F.splice(i, 1); else F.push(k); sauver(); comparer(); }
   $("sa").onclick = function () { basculer("a"); }; $("sb").onclick = function () { basculer("b"); };
   $("a").onchange = comparer; $("b").onchange = comparer;
 
+  var pH = fetch("historique.json?" + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
   fetch("classement.json?" + Date.now()).then(function (r) { return r.json(); }).then(function (j) {
     D = j; D.ligues.forEach(function (l) { l.clubs.forEach(function (c) { var t = {}; for (var k in c) t[k] = c[k]; t.ligue = l.code; T.push(t); }); });
     F = F.filter(function (k) { return !!trouver(k); });
     var a0 = F[0] || (T[0] && cle(T[0])), b0 = F[1] || (T[1] && cle(T[1]));
     remplir($("a"), a0); remplir($("b"), b0);
     $("maj").textContent = "Saison " + (D.saison || "") + " · mis à jour le " + String(D.maj || "").replace("T", " à ");
-    comparer();
-  }).catch(function () { $("maj").textContent = "Impossible de charger le classement. Réessaie."; });
+    return pH;
+  }).then(function (h) { if (h && h.ligues) H = h; remplirSaisons(); comparer(); })
+    .catch(function () { $("maj").textContent = "Impossible de charger le classement. Réessaie."; });
 })();
 </script>
 <script src="auth.js"></script>
