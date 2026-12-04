@@ -214,6 +214,7 @@
 })();
 </script>
 <script src="notifs.js"></script>
+<script src="push.js"></script>
 <script>
 (function () {
   var L = document.getElementById("m-liste"); if (!L) return;
@@ -370,6 +371,22 @@
     } else dire(d.erreur || "Échec de l'ajout.");
   };
   charger();
+})();
+</script>
+<script>
+(function () {
+  if (!window.Radar) return;
+  var orig = Radar.rpc;
+  Radar.rpc = async function (n, a) {
+    var r = await orig.apply(Radar, arguments);
+    if (n === "admin_envoyer" && r && r.ok && r.data && r.data.ok) {
+      Radar.rest("/functions/v1/envoyer-push", "POST", { pseudo: a.pseudo || "", titre: a.titre, texte: a.texte }).then(function (p) {
+        var m = document.getElementById("n-msg");
+        if (m && p && p.ok && p.data) m.textContent += p.data.appareils ? " 🔊 Notification avec son envoyée à " + p.data.appareils + " appareil(s)." : " (personne n'a activé le son pour le moment)";
+      }).catch(function () {});
+    }
+    return r;
+  };
 })();
 </script>
 </body>
