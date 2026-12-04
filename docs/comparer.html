@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparer - Radar BetPawa</title>
+<link rel="stylesheet" href="compte.css">
+<script src="anim.js"></script>
+<style>
+select{width:100%;border:1px solid var(--line);background:var(--card2);color:var(--text);border-radius:12px;padding:11px 12px;font:inherit;font-size:16px}
+.pick{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;margin-bottom:6px}
+.star{width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card2);font-size:22px;cursor:pointer;color:var(--muted)}
+.star.on{color:#f6b93b;background:var(--amber-soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:6px 12px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.cmp{width:100%;border-collapse:collapse;min-width:0;font-size:15px;table-layout:fixed}.cmp td.l{width:34%}
+.cmp th,.cmp td{text-align:center;padding:9px 6px;border-top:1px solid var(--line);white-space:normal}
+.cmp th{background:var(--card2);color:var(--text);font-size:14px}
+.cmp td.l{text-align:left;color:var(--muted);font-size:13px}
+.cmp .w{background:var(--accent-soft);color:var(--accent);font-weight:800}
+.verdict{background:var(--card2);border-radius:12px;padding:10px 12px;margin-top:12px;font-size:14px}
+footer{color:var(--muted);font-size:12.5px;text-align:center;padding:16px 0 30px}
+</style>
+</head>
+<body>
+<div class="top">⚖️ Comparer des équipes · Radar BetPawa</div>
+<div class="wrap">
+  <div class="bar"><nav><a href="index.html">🏠 Accueil</a><a href="matchs.html">⚽ Matchs</a><a href="classement.html">🏆 Classements</a></nav></div>
+  <h1>Comparer deux équipes</h1>
+  <p class="sub" id="maj">Chargement…</p>
+
+  <div class="box">
+    <label for="a">Équipe A</label>
+    <div class="pick"><select id="a"></select><button type="button" class="star" id="sa" aria-label="Favori A">☆</button></div>
+    <label for="b">Équipe B</label>
+    <div class="pick"><select id="b"></select><button type="button" class="star" id="sb" aria-label="Favori B">☆</button></div>
+    <p class="sub" style="margin:10px 0 2px">⭐ Mes favoris <small>(touche un favori pour le mettre en A, puis en B)</small></p>
+    <div class="chips" id="favs"></div>
+  </div>
+
+  <div class="box" id="res" style="padding:0;overflow:hidden"></div>
+  <footer>Données : classement de la saison en cours, mis à jour automatiquement. Les favoris sont gardés sur ton téléphone.</footer>
+</div>
+<script>
+(function () {
+  function $(i) { return document.getElementById(i); }
+  var D = null, T = [], F = [], prochain = "a";
+  try { F = JSON.parse(localStorage.getItem("radar_fav") || "[]"); } catch (e) {}
+  function sauver() { try { localStorage.setItem("radar_fav", JSON.stringify(F)); } catch (e) {} }
+  function cle(t) { return t.ligue + "|" + t.club; }
+  function trouver(k) { return T.filter(function (t) { return cle(t) === k; })[0]; }
+
+  function remplir(sel, val) {
+    sel.textContent = "";
+    D.ligues.forEach(function (l) {
+      var g = document.createElement("optgroup"); g.label = (l.drapeau || "") + " " + l.nom;
+      T.filter(function (t) { return t.ligue === l.code; }).forEach(function (t) {
+        var o = document.createElement("option"); o.value = cle(t); o.textContent = t.rang + ". " + t.club; g.appendChild(o);
+      });
+      sel.appendChild(g);
+    });
+    if (val) sel.value = val;
+  }
+  function lig(code) { return D.ligues.filter(function (l) { return l.code === code; })[0]; }
+  function cell(tr, txt, cls) { var td = document.createElement("td"); td.textContent = txt; if (cls) td.className = cls; tr.appendChild(td); return td; }
+
+  function etoiles() {
+    [["a", "sa"], ["b", "sb"]].forEach(function (p) { var on = F.indexOf($(p[0]).value) >= 0; $(p[1]).textContent = on ? "★" : "☆"; $(p[1]).classList.toggle("on", on); });
+    var c = $("favs"); c.textContent = "";
+    if (!F.length) { var e = document.createElement("span"); e.className = "sub"; e.textContent = "Aucun favori pour le moment. Touche ☆ à côté d'une équipe."; c.appendChild(e); }
+    F.forEach(function (k) {
+      var t = trouver(k); if (!t) return;
+      var b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = "★ " + t.club;
+      b.onclick = function () { $(prochain).value = k; prochain = prochain === "a" ? "b" : "a"; comparer(); };
+      c.appendChild(b);
+    });
+  }
+
+  function comparer() {
+    var A = trouver($("a").value), B = trouver($("b").value), r = $("res"); r.textContent = "";
+    etoiles();
+    if (!A || !B) return;
+    if (A === B) { var p = document.createElement("p"); p.className = "sub"; p.style.padding = "14px"; p.textContent = "Choisis deux équipes différentes."; r.appendChild(p); return; }
+    var sc = document.createElement("div"); sc.className = "sc";
+    var tb = document.createElement("table"); tb.className = "cmp";
+    var th = document.createElement("thead"), hr = document.createElement("tr");
+    cell(hr, "", "l"); [A, B].forEach(function (t) { var h = document.createElement("th"); h.textContent = t.club; hr.appendChild(h); });
+    th.appendChild(hr); tb.appendChild(th);
+    var body = document.createElement("tbody");
+    var lignes = [["Championnat", function (t) { return lig(t.ligue).nom; }, null],
+      ["Position", function (t) { return t.rang; }, -1], ["Points", function (t) { return t.pts; }, 1], ["Matchs joués", function (t) { return t.j; }, 0],
+      ["Victoires", function (t) { return t.v; }, 1], ["Nuls", function (t) { return t.n; }, 0], ["Défaites", function (t) { return t.d; }, -1],
+      ["Buts marqués", function (t) { return t.bm; }, 1], ["Buts encaissés", function (t) { return t.be; }, -1],
+      ["Différence de buts", function (t) { return t.diff; }, 1], ["Points par match", function (t) { return t.ppm; }, 1]];
+    lignes.forEach(function (L) {
+      var tr = document.createElement("tr"); cell(tr, L[0], "l");
+      var a = L[1](A), b = L[1](B), ca = "", cb = "";
+      if (L[2] && a !== b && !(L[0] === "Position" && A.ligue !== B.ligue)) { var m = L[2] * (a - b) > 0; ca = m ? "w" : ""; cb = m ? "" : "w"; }
+      cell(tr, String(a), ca); cell(tr, String(b), cb); body.appendChild(tr);
+    });
+    tb.appendChild(body); sc.appendChild(tb); r.appendChild(sc);
+    var v = document.createElement("div"); v.className = "verdict"; v.style.margin = "0 12px 12px";
+    var d = A.ppm - B.ppm, M = d >= 0 ? A : B, m2 = d >= 0 ? B : A;
+    if (Math.abs(d) < 0.05) v.textContent = A.club + " et " + B.club + " ont un rendement quasi identique (" + A.ppm + " pts/match).";
+    else v.textContent = M.club + " a le meilleur rendement : " + M.ppm + " pts par match contre " + m2.ppm + " pour " + m2.club + "." + (A.ligue !== B.ligue ? " Attention : championnats différents, les positions ne sont pas comparables." : "");
+    r.appendChild(v);
+  }
+  function basculer(sel) { var k = $(sel).value, i = F.indexOf(k); if (i >= 0) F.splice(i, 1); else F.push(k); sauver(); comparer(); }
+  $("sa").onclick = function () { basculer("a"); }; $("sb").onclick = function () { basculer("b"); };
+  $("a").onchange = comparer; $("b").onchange = comparer;
+
+  fetch("classement.json?" + Date.now()).then(function (r) { return r.json(); }).then(function (j) {
+    D = j; D.ligues.forEach(function (l) { l.clubs.forEach(function (c) { var t = {}; for (var k in c) t[k] = c[k]; t.ligue = l.code; T.push(t); }); });
+    F = F.filter(function (k) { return !!trouver(k); });
+    var a0 = F[0] || (T[0] && cle(T[0])), b0 = F[1] || (T[1] && cle(T[1]));
+    remplir($("a"), a0); remplir($("b"), b0);
+    $("maj").textContent = "Saison " + (D.saison || "") + " · mis à jour le " + String(D.maj || "").replace("T", " à ");
+    comparer();
+  }).catch(function () { $("maj").textContent = "Impossible de charger le classement. Réessaie."; });
+})();
+</script>
+<script src="auth.js"></script>
+<script src="notifs.js"></script>
+</body>
+</html>
