@@ -65,6 +65,11 @@
       <button class="btn" id="n-btn" type="button">Envoyer</button>
     </div>
     <div class="box">
+      <h2 style="margin:0 0 6px;font-size:17px">📬 Messages envoyés</h2>
+      <p class="sub" id="m-nb" style="margin:0 0 8px"></p>
+      <div id="m-liste"></div>
+    </div>
+    <div class="box">
       <input id="q" type="search" placeholder="Chercher un pseudo, un nom, un numéro…" aria-label="Chercher">
       <p class="sub" style="margin:10px 0 0" id="nb"></p>
     </div>
@@ -188,5 +193,49 @@
 })();
 </script>
 <script src="notifs.js"></script>
+<script>
+(function () {
+  var L = document.getElementById("m-liste"); if (!L) return;
+  function d(iso) { if (!iso) return "jamais"; var x = new Date(iso); return x.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" }) + " " + x.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }); }
+  function el(t, txt, css) { var e = document.createElement(t); if (txt !== undefined) e.textContent = txt; if (css) e.style.cssText = css; return e; }
+  function dessiner(T) {
+    L.textContent = "";
+    document.getElementById("m-nb").textContent = T.length ? T.length + " message(s) envoyé(s), du plus récent au plus ancien." : "Aucun message envoyé pour le moment.";
+    T.forEach(function (m) {
+      var c = el("div", undefined, "border-top:1px solid var(--line);padding:10px 0");
+      var h = el("div", undefined, "display:flex;justify-content:space-between;gap:8px");
+      h.appendChild(el("b", m.titre));
+      var x = el("button", "Supprimer"); x.type = "button"; x.className = "mini";
+      x.onclick = async function () {
+        if (!confirm("Supprimer ce message ? Les membres ne le verront plus.")) return;
+        x.disabled = true; await Radar.rpc("admin_supprimer_message", { mid: m.id }); charger();
+      };
+      h.appendChild(x); c.appendChild(h);
+      c.appendChild(el("div", "À : " + (m.dest ? m.dest : "tout le monde") + " · envoyé le " + d(m.cree_le), "color:var(--muted);font-size:13px"));
+      c.appendChild(el("div", m.texte, "margin:4px 0;white-space:pre-wrap"));
+      if (m.dest) {
+        if (m.lu_le) c.appendChild(el("div", "✅ Lu le " + d(m.lu_le), "color:var(--accent);font-weight:700;font-size:13.5px"));
+        else c.appendChild(el("div", "⏳ Pas encore lu · dernière connexion : " + d(m.dest_connexion), "color:var(--amber);font-weight:700;font-size:13.5px"));
+      } else {
+        var lec = m.lecteurs || [], att = m.attente || [];
+        c.appendChild(el("div", "👁 Lu par " + lec.length + " sur " + (m.total || 0) + " membre(s)", "font-weight:700;font-size:13.5px"));
+        if (lec.length || att.length) {
+          var dt = document.createElement("details"); dt.appendChild(el("summary", "Voir le détail", "cursor:pointer;font-size:13px;color:var(--muted)"));
+          lec.forEach(function (p) { dt.appendChild(el("div", "✅ " + p.pseudo + " · lu le " + d(p.lu_le), "font-size:13px;padding:2px 0")); });
+          att.forEach(function (p) { dt.appendChild(el("div", "⏳ " + p.pseudo + " · dernière connexion : " + d(p.connexion), "font-size:13px;padding:2px 0")); });
+          c.appendChild(dt);
+        }
+      }
+      L.appendChild(c);
+    });
+  }
+  async function charger() {
+    var r = await Radar.rpc("admin_messages");
+    if (r && r.ok && Array.isArray(r.data)) dessiner(r.data);
+  }
+  var b = document.getElementById("n-btn"); if (b) b.addEventListener("click", function () { setTimeout(charger, 1200); });
+  charger(); setInterval(function () { if (document.visibilityState !== "hidden") charger(); }, 30000);
+})();
+</script>
 </body>
 </html>
