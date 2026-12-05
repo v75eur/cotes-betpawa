@@ -20,11 +20,13 @@ SORTIE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "docs", "data.
 URL_1X2 = "https://www.betpawa.bj/events?categoryId=2&marketId=1X2"
 URL_DC = "https://www.betpawa.bj/events?categoryId=2&marketId=Double%20Chance"
 ORDRE = ["England", "Spain", "Italy", "Germany", "France"]
+URL_EUROPE_1X2 = "https://www.betpawa.bj/events?categoryId=2&marketId=1X2&day=all&competitions=12541,12546"
+URL_EUROPE_DC = "https://www.betpawa.bj/events?categoryId=2&marketId=Double%20Chance&day=all&competitions=12541,12546"
 ECART_MAX = 0.35   # au-dela, le modele est ecarte (equipe probablement mal reconnue)
 
 DRAPEAUX = dict(S1.PAYS)
 DRAPEAUX.update({
-    "Portugal": "🇵🇹", "Netherlands": "🇳🇱", "Belgium": "🇧🇪", "Turkey": "🇹🇷",
+    "Europe": "🇪🇺", "Portugal": "🇵🇹", "Netherlands": "🇳🇱", "Belgium": "🇧🇪", "Turkey": "🇹🇷",
     "Scotland": "🏴󠁧󠁢󠁳󠁣󠁴󠁿", "Brazil": "🇧🇷", "Argentina": "🇦🇷", "USA": "🇺🇸", "Mexico": "🇲🇽",
     "Greece": "🇬🇷", "Russia": "🇷🇺", "Ukraine": "🇺🇦", "Egypt": "🇪🇬", "Morocco": "🇲🇦",
     "Nigeria": "🇳🇬", "South Africa": "🇿🇦", "Japan": "🇯🇵", "South Korea": "🇰🇷",
@@ -222,6 +224,17 @@ def analyse_modele(n, jour):
     return out
 
 
+def nom_coupe(m):
+    if not m.get("coupe"):
+        return m["ligue"]
+    l = m["ligue"].lower()
+    if "europa" in l:
+        return "Europe / UEFA Europa League"
+    if "champions" in l:
+        return "Europe / UEFA Champions League"
+    return "Europe / " + (m["ligue"].partition(" / ")[2] or m["ligue"])
+
+
 def construire(dc_list, x12_list, maintenant):
     auj = maintenant.date()
     base = {}
@@ -233,7 +246,8 @@ def construire(dc_list, x12_list, maintenant):
         cle = (d.isoformat(), m["heure"], m["equipe1"], m["equipe2"])
         return base.setdefault(cle, {
             "iso": d.isoformat(), "date": d.strftime("%d/%m"), "heure": m["heure"],
-            "ligue": m["ligue"], "equipe1": m["equipe1"], "equipe2": m["equipe2"]})
+            "ligue": nom_coupe(m), "coupe": bool(m.get("coupe")),
+            "equipe1": m["equipe1"], "equipe2": m["equipe2"]})
 
     for m in x12_list:
         n = noeud(m)
@@ -250,18 +264,18 @@ def construire(dc_list, x12_list, maintenant):
         if a and b and c:
             n["dc"] = {"1X": a, "X2": b, "12": c}
     gardes = [v for v in base.values() if "c" in v or "dc" in v]
-    ecartes = sorted({v["ligue"] for v in gardes if not code_modele(v["ligue"])})
-    gardes_5 = [v for v in gardes if code_modele(v["ligue"])]
+    ecartes = sorted({v["ligue"] for v in gardes if not code_modele(v["ligue"]) and not v.get("coupe")})
+    gardes_5 = [v for v in gardes if code_modele(v["ligue"]) or v.get("coupe")]
     print("Ligues ecartees (hors 5 grands championnats):", len(ecartes))
     for nom in ecartes[:60]:
         print("   ecartee:", nom)
-    if gardes and not gardes_5:
+    if gardes and not any(code_modele(v["ligue"]) for v in gardes_5):
         raise SystemExit("Aucun match des 5 grands championnats reconnu: le site garde sa derniere version.")
     gardes = gardes_5
 
     def tri(n):
         pays, _, nom = n["ligue"].partition(" / ")
-        rang = ORDRE.index(pays) if code_modele(n["ligue"]) and pays in ORDRE else 99
+        rang = ORDRE.index(pays) if code_modele(n["ligue"]) and pays in ORDRE else (50 if n.get("coupe") else 99)
         return (n["iso"], rang, pays, nom, n["heure"])
 
     matchs, ligues = [], {}
@@ -339,6 +353,16 @@ async def main():
         try:
             x12 = await lire(await browser.new_page(), S2.URL, S2.JS, 250)
             dc = await lire(await browser.new_page(), S1.URL, S1.JS, 250)
+            for u, js, dest in ((URL_EUROPE_1X2, S2.JS, x12), (URL_EUROPE_DC, S1.JS, dc)):
+                try:
+                    lus = await lire(await browser.new_page(), u, js, 120)
+                except Exception as ex:
+                    print("Coupes d'Europe indisponibles:", str(ex)[:80])
+                    lus = []
+                for m in lus:
+                    m["coupe"] = True
+                print("Coupes d'Europe lues:", len(lus))
+                dest.extend(lus)
         finally:
             await browser.close()
     print("1X2 lus:", len(x12), "| Double chance lus:", len(dc))

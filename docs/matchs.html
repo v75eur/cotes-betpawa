@@ -94,6 +94,7 @@ h1{margin:0;font-size:24px;line-height:1.15;letter-spacing:-.3px}
 .acc .amt{font-weight:800;font-size:17px;white-space:nowrap}
 .pos{color:var(--accent);font-weight:700;font-size:12.5px}
 .loss{padding:9px 12px;border-top:1px solid var(--line);background:var(--red-soft);color:var(--red);font-size:13px;font-weight:600}
+.proof{padding:8px 12px;border-top:1px solid var(--line);background:var(--accent-soft);color:var(--text);font-size:12.5px}
 .proba{padding:9px 12px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 details{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--card2)}
 summary{cursor:pointer;list-style:none;padding:11px 14px;font-weight:700;font-size:14.5px}
@@ -145,7 +146,7 @@ footer b{color:var(--text)}
   </header>
   <section class="about">
     <h2>Comment ça marche ?</h2>
-    <p>Ce site réunit <b>tous les matchs de football proposés par betPawa Bénin</b> (1X2 et double chance, tous les jours, tous les championnats). Un algorithme de calcul automatique transforme les cotes en probabilités et les analyse. Pour les 5 grands championnats (Angleterre, Espagne, Italie, Allemagne, France), un modèle statistique construit sur les résultats réels ajoute une analyse détaillée. Mise à jour automatique toutes les 15 minutes.</p>
+    <p>Ce site réunit <b>tous les matchs de football proposés par betPawa Bénin</b> (1X2 et double chance, tous les jours, tous les championnats). Un algorithme de calcul automatique transforme les cotes en probabilités et les analyse. Les coupes d'Europe (Ligue des Champions et Europa League) sont aussi suivies, avec les cotes et l'analyse des cotes. Pour les 5 grands championnats (Angleterre, Espagne, Italie, Allemagne, France), un modèle statistique construit sur les résultats réels ajoute une analyse détaillée. Mise à jour automatique toutes les 15 minutes.</p>
     <ul>
       <li><b>Ma mise</b> : choisis ton montant en haut de la page. Pour chaque match, le site calcule ce que tu reçois et ce que tu gagnes, et peut répartir ta mise sur 2 comptes.</li>
       <li><b>Double chance</b> : les cotes betPawa et, quand c'est possible, la probabilité estimée.</li>
@@ -356,6 +357,10 @@ window.onerror = function(msg){ var l = document.getElementById("liste"); if (l 
         col.appendChild(gg);
         row.appendChild(col);
         box.appendChild(row);
+      });
+      [[x, m1, m2, r1], [y, m2, m1, r2]].forEach(function(a){
+        var gg = a[3] - tot;
+        box.appendChild(el("div", "proof", "✔ Si " + nomRes(m, a[0]) + " passe : tu reçois " + F(a[3]) + " F = ta mise " + F(a[1]) + " F + perte récupérée " + F(a[2]) + " F " + (gg >= 0 ? "+ gain " + F(gg) : "− manque " + F(-gg)) + " F"));
       });
       box.appendChild(el("div", "loss", "Si " + nomRes(m, z) + " : perte de −" + F(tot) + " F"));
       var pb = probaPaire(m, nom);
