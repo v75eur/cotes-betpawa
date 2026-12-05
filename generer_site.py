@@ -362,6 +362,8 @@ async def main():
                 for m in lus:
                     m["coupe"] = True
                 print("Coupes d'Europe lues:", len(lus))
+                for m in lus[:40]:
+                    print("   EU:", m.get("date"), m.get("heure"), m.get("ligue"), "|", m.get("equipe1"), "-", m.get("equipe2"), "|", m.get("c1", m.get("c1X")))
                 dest.extend(lus)
         finally:
             await browser.close()
