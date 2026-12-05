@@ -263,6 +263,7 @@ def construire(dc_list, x12_list, maintenant):
         a, b, c = cote(m.get("c1X")), cote(m.get("cX2")), cote(m.get("c12"))
         if a and b and c:
             n["dc"] = {"1X": a, "X2": b, "12": c}
+    print("DBG base:", len(base), "| coupes:", sum(1 for v in base.values() if v.get("coupe")), "| coupes avec cotes:", sum(1 for v in base.values() if v.get("coupe") and ("c" in v or "dc" in v)))
     gardes = [v for v in base.values() if "c" in v or "dc" in v]
     ecartes = sorted({v["ligue"] for v in gardes if not code_modele(v["ligue"]) and not v.get("coupe")})
     gardes_5 = [v for v in gardes if code_modele(v["ligue"]) or v.get("coupe")]
@@ -271,6 +272,7 @@ def construire(dc_list, x12_list, maintenant):
         print("   ecartee:", nom)
     if gardes and not any(code_modele(v["ligue"]) for v in gardes_5):
         raise SystemExit("Aucun match des 5 grands championnats reconnu: le site garde sa derniere version.")
+    print("DBG gardes_5:", len(gardes_5), "| dont coupes:", sum(1 for v in gardes_5 if v.get("coupe")))
     gardes = gardes_5
 
     def tri(n):
