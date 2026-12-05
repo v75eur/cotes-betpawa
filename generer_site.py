@@ -244,10 +244,14 @@ def construire(dc_list, x12_list, maintenant):
         if d is None:
             return None
         cle = (d.isoformat(), m["heure"], m["equipe1"], m["equipe2"])
-        return base.setdefault(cle, {
+        nd = base.setdefault(cle, {
             "iso": d.isoformat(), "date": d.strftime("%d/%m"), "heure": m["heure"],
             "ligue": nom_coupe(m), "coupe": bool(m.get("coupe")),
             "equipe1": m["equipe1"], "equipe2": m["equipe2"]})
+        if m.get("coupe"):
+            nd["coupe"] = True
+            nd["ligue"] = nom_coupe(m)
+        return nd
 
     for m in x12_list:
         n = noeud(m)
