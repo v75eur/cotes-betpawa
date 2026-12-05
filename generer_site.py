@@ -323,6 +323,20 @@ def construire(dc_list, x12_list, maintenant):
     return data, ligues
 
 
+def ecrire_version(dossier):
+    import hashlib
+    fich = sorted(f for f in os.listdir(dossier)
+                  if f.endswith((".html", ".js", ".css", ".webmanifest", ".png")) and f != "version.json")
+    h = hashlib.sha1()
+    for f in fich:
+        h.update(f.encode())
+        h.update(open(os.path.join(dossier, f), "rb").read())
+    v = h.hexdigest()[:12]
+    with open(os.path.join(dossier, "version.json"), "w", encoding="utf-8") as fh:
+        json.dump({"v": v, "fichiers": fich}, fh, separators=(",", ":"))
+    print("Version du site:", v, "-", len(fich), "fichiers")
+
+
 async def lire(page, url, js, defilements):
     await page.goto(url, wait_until="networkidle", timeout=60000)
     await page.wait_for_timeout(5000)
@@ -383,6 +397,7 @@ async def main():
     os.makedirs(os.path.dirname(SORTIE), exist_ok=True)
     with open(SORTIE, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
+    ecrire_version(os.path.dirname(SORTIE))
 
 
 if __name__ == "__main__":
