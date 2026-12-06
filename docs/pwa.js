@@ -41,6 +41,73 @@
   verifier();
   setInterval(verifier, 5 * 60 * 1000);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) verifier(); });
+
+  /* inviter : bouton de partage du lien du site (sur toutes les pages) */
+  (function () {
+    var lien = new URL("./", location.href).href;
+    var txt = "⚽ Radar BetPawa : les cotes betPawa Bénin, le calcul de ta mise et des analyses automatiques. Inscris-toi gratuitement (réservé aux 18 ans et plus) :";
+    var enc = encodeURIComponent;
+    var CH = [
+      ["WhatsApp", "https://wa.me/?text=" + enc(txt + " " + lien)],
+      ["Facebook", "https://www.facebook.com/sharer/sharer.php?u=" + enc(lien)],
+      ["Telegram", "https://t.me/share/url?url=" + enc(lien) + "&text=" + enc(txt)],
+      ["X (Twitter)", "https://twitter.com/intent/tweet?text=" + enc(txt) + "&url=" + enc(lien)],
+      ["SMS", "sms:?&body=" + enc(txt + " " + lien)]
+    ];
+    var STYLE = "display:block;box-sizing:border-box;text-align:center;border:0;border-radius:12px;background:#1d2c4d;color:#fff;text-decoration:none;font:700 14px system-ui,sans-serif;padding:13px 8px";
+    function copier(btn) {
+      function fait() { btn.textContent = "✅ Lien copié"; setTimeout(function () { btn.textContent = "📋 Copier le lien"; }, 2000); }
+      function repli() {
+        var t = document.createElement("textarea");
+        t.value = lien; t.style.cssText = "position:fixed;opacity:0";
+        document.body.appendChild(t); t.select();
+        try { document.execCommand("copy"); fait(); } catch (e) {}
+        t.remove();
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(lien).then(fait).catch(repli); else repli();
+    }
+    function ouvrir() {
+      if (document.getElementById("inv-feuille")) return;
+      var fond = document.createElement("div");
+      fond.id = "inv-feuille";
+      fond.style.cssText = "position:fixed;left:0;right:0;top:0;bottom:0;z-index:9700;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center";
+      var f = document.createElement("div");
+      f.style.cssText = "width:100%;max-width:520px;box-sizing:border-box;background:#14203a;color:#fff;border-radius:18px 18px 0 0;padding:16px 16px 22px;font:600 15px system-ui,sans-serif;box-shadow:0 -8px 30px rgba(0,0,0,.4)";
+      f.innerHTML = '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px"><b style="font-size:17px">📤 Inviter un ami</b><button type="button" id="inv-x" aria-label="Fermer" style="border:0;background:none;color:#fff;font-size:22px">✕</button></div><p style="margin:0 0 12px;color:#b9c4dd;font-weight:500;font-size:13.5px">Partage le lien de Radar BetPawa. Réservé aux personnes de 18 ans et plus.</p>';
+      var g = document.createElement("div");
+      g.style.cssText = "display:grid;grid-template-columns:1fr 1fr;gap:10px";
+      CH.forEach(function (c) {
+        var a = document.createElement("a");
+        a.href = c[1]; a.target = "_blank"; a.rel = "noopener"; a.style.cssText = STYLE; a.textContent = c[0];
+        a.onclick = function () { setTimeout(fermer, 300); };
+        g.appendChild(a);
+      });
+      var cp = document.createElement("button");
+      cp.type = "button"; cp.style.cssText = STYLE + ";background:#13a54a;color:#04210f"; cp.textContent = "📋 Copier le lien";
+      cp.onclick = function () { copier(cp); };
+      g.appendChild(cp);
+      if (navigator.share) {
+        var pl = document.createElement("button");
+        pl.type = "button"; pl.style.cssText = STYLE; pl.textContent = "➕ Autres applis";
+        pl.onclick = function () { navigator.share({ title: "Radar BetPawa", text: txt, url: lien }).catch(function () {}); };
+        g.appendChild(pl);
+      }
+      f.appendChild(g);
+      fond.appendChild(f);
+      document.body.appendChild(fond);
+      function fermer() { fond.remove(); }
+      fond.onclick = function (e) { if (e.target === fond) fermer(); };
+      f.querySelector("#inv-x").onclick = fermer;
+    }
+    var b = document.createElement("button");
+    b.id = "inv-btn"; b.type = "button"; b.setAttribute("aria-label", "Inviter un ami");
+    b.textContent = "📤";
+    b.style.cssText = "position:fixed;left:14px;bottom:14px;z-index:9000;width:52px;height:52px;border-radius:50%;border:0;background:#13a54a;color:#04210f;font-size:24px;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer";
+    b.onclick = ouvrir;
+    function poser() { if (document.body && !document.getElementById("inv-btn")) document.body.appendChild(b); }
+    if (document.body) poser(); else document.addEventListener("DOMContentLoaded", poser);
+  })();
+
   var standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
   if (standalone) return;
   try { if (localStorage.getItem("pwa_non") === "1") return; } catch (e) {}
