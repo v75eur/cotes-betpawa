@@ -135,6 +135,7 @@ h1{margin:16px 0 2px;font-size:24px;letter-spacing:-.3px}
     var h = 0; for (var i = 0; i < p.length; i++) { h = ((h << 5) - h) + p.charCodeAt(i); h |= 0; }
     return PALETTE[Math.abs(h) % PALETTE.length];
   }
+  function bulle(m, com) {
     var b = el("div", "bulle" + (m.moi ? " moi" : "")); if (!m.moi && m.pseudo) { var cp = couleurPseudo(m.pseudo); if (cp) { b.style.background = cp.bg; b.style.color = cp.fg; b.style.borderColor = cp.fg + "33"; } }
     b.setAttribute("data-id", m.id);
     b.setAttribute("data-t", new Date(m.cree_le).getTime());
