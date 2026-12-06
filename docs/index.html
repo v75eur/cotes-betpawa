@@ -67,6 +67,7 @@
     </div>
   </section>
 
+  <div id="like-box" style="text-align:center;margin:18px 0"><button id="like-btn" type="button" style="border:2px solid #13a54a;background:#fff;color:#13a54a;border-radius:999px;padding:10px 22px;font:700 16px system-ui,sans-serif;cursor:pointer;transition:all .2s">❤️ J'aime le site · <span id="like-nb">0</span></button></div>
   <div class="note" style="margin-bottom:14px">🔞 <b>Réservé aux personnes de 18 ans et plus.</b> Ce site aide à lire les cotes, il ne garantit aucun gain et ne constitue pas un conseil de pari. Ne misez que ce que vous pouvez perdre.</div>
   <footer>Données de <b>betPawa Bénin</b> · analyses calculées automatiquement.</footer>
 </div>
@@ -139,6 +140,24 @@
   afficher();
 })();
 </script>
+  /* ===== BOUTON J AIME ===== */
+  (function () {
+    var b = document.getElementById("like-btn"), nb = document.getElementById("like-nb");
+    if (!b) return;
+    var aime = false;
+    function peindre(n, on) { nb.textContent = n; aime = on; b.style.background = on ? "#13a54a" : "#fff"; b.style.color = on ? "#04210f" : "#13a54a"; }
+    function rafraichir() { Radar.rpc("like_etat").then(function (r) { if (r.ok && r.data) peindre(r.data.total, r.data.aime); }); }
+    b.onclick = function () {
+      b.disabled = true;
+      var p = aime ? Radar.rpc("like_retirer") : Radar.rpc("like_ajouter");
+      p.then(function (r) {
+        b.disabled = false;
+        if (r.ok && r.data && r.data.ok) peindre(r.data.total, r.data.aime);
+        else alert((r.data && r.data.erreur) || "Erreur. Reessaie.");
+      });
+    };
+    rafraichir();
+  })();
 <script src="acces.js"></script>
 <script src="notifs.js"></script>
 <script src="push.js"></script>
