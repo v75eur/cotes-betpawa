@@ -141,25 +141,56 @@
 })();
 </script>
 <script>
-/* ===== BOUTON J AIME ===== */
+/* ===== BOUTON J AIME (optimistic) ===== */
   (function () {
     var b = document.getElementById("like-btn"), nb = document.getElementById("like-nb");
     if (!b) return;
-    var aime = false;
-    function peindre(n, on) { nb.textContent = n; aime = on; b.style.background = on ? "#13a54a" : "#fff"; b.style.color = on ? "#04210f" : "#13a54a"; }
-    function rafraichir() { Radar.rpc("like_etat").then(function (r) { if (r.ok && r.data) peindre(r.data.total, r.data.aime); }); }
+    var aime = false, total = 0, enCours = false;
+
+    function peindre() {
+      nb.textContent = total;
+      b.style.background = aime ? "#13a54a" : "#fff";
+      b.style.color = aime ? "#04210f" : "#13a54a";
+      b.style.opacity = enCours ? "0.6" : "1";
+    }
+
+    function rafraichir() {
+      Radar.rpc("like_etat").then(function (r) {
+        if (r && r.ok && r.data) { total = r.data.total; aime = r.data.aime; peindre(); }
+      });
+    }
+
     b.onclick = function () {
-      b.disabled = true;
-      var p = aime ? Radar.rpc("like_retirer") : Radar.rpc("like_ajouter");
+      if (enCours) return;
+      enCours = true;
+      var etaitAime = aime, etaitTotal = total;
+      aime = !aime;
+      total = aime ? total + 1 : Math.max(0, total - 1);
+      peindre();
+      var p = aime ? Radar.rpc("like_ajouter") : Radar.rpc("like_retirer");
       p.then(function (r) {
-        b.disabled = false;
-        if (r.ok && r.data && r.data.ok) peindre(r.data.total, r.data.aime);
-        else alert((r.data && r.data.erreur) || "Erreur. Reessaie.");
+        enCours = false;
+        if (r && r.ok && r.data && r.data.ok) {
+          total = r.data.total;
+          aime = r.data.aime;
+          peindre();
+        } else {
+          aime = etaitAime;
+          total = etaitTotal;
+          peindre();
+          alert((r && r.data && r.data.erreur) || "Erreur. Reessaie.");
+        }
+      }).catch(function () {
+        enCours = false;
+        aime = etaitAime;
+        total = etaitTotal;
+        peindre();
+        alert("Pas de connexion. Reessaie.");
       });
     };
     rafraichir();
   })();
-</script>
+  </script>
 <script src="acces.js"></script>
 <script src="notifs.js"></script>
 <script src="push.js"></script>
