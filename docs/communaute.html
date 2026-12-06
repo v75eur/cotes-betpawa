@@ -120,8 +120,22 @@ h1{margin:16px 0 2px;font-size:24px;letter-spacing:-.3px}
   function grandir(t) { t.addEventListener("input", function () { t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight, 120) + "px"; }); }
   ["com-texte", "fil-texte"].forEach(function (i) { grandir($(i)); });
 
-  function bulle(m, com) {
-    var b = el("div", "bulle" + (m.moi ? " moi" : ""));
+
+  /* ===== COULEURS PAR PSEUDO ===== */
+  var PALETTE = [
+    { bg: "#e3f2fd", fg: "#0d47a1" }, { bg: "#fce4ec", fg: "#880e4f" },
+    { bg: "#f3e5f5", fg: "#4a148c" }, { bg: "#e8f5e9", fg: "#1b5e20" },
+    { bg: "#fff3e0", fg: "#e65100" }, { bg: "#e0f7fa", fg: "#006064" },
+    { bg: "#fbe9e7", fg: "#bf360c" }, { bg: "#ede7f6", fg: "#311b92" },
+    { bg: "#fffde7", fg: "#827717" }, { bg: "#e8eaf6", fg: "#1a237e" },
+    { bg: "#f1f8e9", fg: "#33691e" }, { bg: "#efebe9", fg: "#3e2723" }
+  ];
+  function couleurPseudo(p) {
+    if (!p) return null;
+    var h = 0; for (var i = 0; i < p.length; i++) { h = ((h << 5) - h) + p.charCodeAt(i); h |= 0; }
+    return PALETTE[Math.abs(h) % PALETTE.length];
+  }
+    var b = el("div", "bulle" + (m.moi ? " moi" : "")); if (!m.moi && m.pseudo) { var cp = couleurPseudo(m.pseudo); if (cp) { b.style.background = cp.bg; b.style.color = cp.fg; b.style.borderColor = cp.fg + "33"; } }
     b.setAttribute("data-id", m.id);
     b.setAttribute("data-t", new Date(m.cree_le).getTime());
     if (com && !m.moi) {
