@@ -93,6 +93,7 @@ h1{margin:16px 0 2px;font-size:24px;letter-spacing:-.3px}
   </section>
 </div>
 <div id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="auth.js"></script>
 <script>
 (function () {
@@ -289,6 +290,19 @@ h1{margin:16px 0 2px;font-size:24px;letter-spacing:-.3px}
     else if (vue === "fil") filCharger();
   }
   setInterval(cycle, 10000);
+
+  /* ===== REALTIME ===== */
+  try {
+    var sb = window.supabase.createClient("https://ppxpygseziruhcjujhqi.supabase.co", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBweHB5Z3NlemlydWhjanVqaHFpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxNjIxNDMsImV4cCI6MjExMTczODE0M30.WZuX33gLshRlh03fQ-qpwNiRxZWheEYvMncYOXUdMAU");
+    var sess = R.lire();
+    if (sess && sess.access_token) sb.realtime.setAuth(sess.access_token);
+    sb.channel("radar-com")
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "communaute" }, function () { if (onglet === "com") comCharger(); })
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages_prives" }, function () { if (vue === "fil") filCharger(); else if (vue === "liste") convCharger(); nonLus(); })
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "notifications" }, function () { nonLus(); })
+      .subscribe();
+    console.log("[Realtime] connecté");
+  } catch (e) { console.warn("[Realtime] échec, fallback polling", e); }
   document.addEventListener("visibilitychange", function () { if (!document.hidden) cycle(); });
 
   R.profil().then(function (p) {
