@@ -253,54 +253,70 @@ h1{margin:16px 0 2px;font-size:24px;letter-spacing:-.3px}
   $("r-fil").onclick = function () { filPseudo = ""; montrerVue("liste"); convCharger(); };
   $("b-profil").onclick = function () { carte(moi); };
 
-  var envoiNvEnCours = false;
   $("nv-form").onsubmit = function (e) {
     e.preventDefault();
-    if (envoiNvEnCours) return; // VERROU
     var p = $("nv-pseudo").value.trim(), t = $("nv-texte").value.trim(), btn = this.querySelector("button");
-    if (!p || !t) { $("nv-err").textContent = "Écris un pseudo et un message."; return; }
+    if (!p || !t || btn.disabled) { 
+      if(!p || !t) $("nv-err").textContent = "Écris un pseudo et un message."; 
+      return; 
+    }
 
-    envoiNvEnCours = true;
+    btn.disabled = true; btn.textContent = "Envoi...";
+    $("nv-err").textContent = "";
     $("nv-texte").value = "";
     if (document.activeElement) document.activeElement.blur();
-    btn.disabled = true; $("nv-err").textContent = "";
 
     R.rpc("msg_envoyer", { p_dest: p, p_texte: t }).then(function (r) {
-      envoiNvEnCours = false;
-      btn.disabled = false;
-      if (r.ok && r.data && r.data.ok) { $("nv-pseudo").value = ""; ouvrirFil(r.data.pseudo); }
-      else { $("nv-texte").value = t; $("nv-err").textContent = erreur(r); }
+      if (r.ok && r.data && r.data.ok) { 
+        $("nv-pseudo").value = ""; 
+        ouvrirFil(r.data.pseudo); 
+        btn.textContent = "Envoyer";
+      }
+      else { 
+        $("nv-texte").value = t; 
+        $("nv-err").textContent = erreur(r); 
+        btn.disabled = false; btn.textContent = "Envoyer";
+      }
     }).catch(function() {
-      envoiNvEnCours = false;
-      btn.disabled = false;
       $("nv-texte").value = t;
       $("nv-err").textContent = "Pas de connexion.";
+      btn.disabled = false; btn.textContent = "Envoyer";
     });
   };
-  var envoiFilEnCours = false;
+  $("nv-texte").addEventListener("input", function() {
+    var btn = $("nv-form").querySelector("button");
+    if (this.value.trim().length > 0) { btn.disabled = false; } else { btn.disabled = true; }
+  });
   $("fil-form").onsubmit = function (e) {
     e.preventDefault();
-    if (envoiFilEnCours) return; // VERROU
     var t = $("fil-texte"), v = t.value.trim(), btn = this.querySelector("button");
-    if (!v || !filPseudo) return;
+    if (!v || !filPseudo || btn.disabled) return;
 
-    envoiFilEnCours = true;
+    btn.disabled = true; btn.textContent = "Envoi...";
+    $("fil-err").textContent = "";
     t.value = ""; t.style.height = "auto";
     if (document.activeElement) document.activeElement.blur();
-    btn.disabled = true; $("fil-err").textContent = "";
 
     R.rpc("msg_envoyer", { p_dest: filPseudo, p_texte: v }).then(function (r) {
-      envoiFilEnCours = false;
-      btn.disabled = false;
-      if (r.ok && r.data && r.data.ok) { filCharger().then(bas); }
-      else { t.value = v; $("fil-err").textContent = erreur(r); }
+      if (r.ok && r.data && r.data.ok) { 
+        filCharger().then(bas); 
+        btn.textContent = "Envoyer";
+      }
+      else { 
+        t.value = v; 
+        $("fil-err").textContent = erreur(r); 
+        btn.disabled = false; btn.textContent = "Envoyer";
+      }
     }).catch(function() {
-      envoiFilEnCours = false;
-      btn.disabled = false;
       t.value = v;
       $("fil-err").textContent = "Pas de connexion.";
+      btn.disabled = false; btn.textContent = "Envoyer";
     });
   };
+  $("fil-texte").addEventListener("input", function() {
+    var btn = $("fil-form").querySelector("button");
+    if (this.value.trim().length > 0) { btn.disabled = false; } else { btn.disabled = true; }
+  });
 
   function lienProfil(p) { return new URL("communaute.html", location.href).href + "#u=" + encodeURIComponent(p); }
   function copier(t) {
