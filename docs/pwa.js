@@ -155,7 +155,7 @@
       var b = document.createElement("button");
       b.id = "pwa-install-btn"; b.type = "button"; b.setAttribute("aria-label", "Installer l'application");
       b.textContent = "📲";
-      b.style.cssText = "position:fixed;left:14px;bottom:138px;z-index:9000;width:52px;height:52px;border-radius:50%;border:0;background:#14203a;color:#fff;font-size:24px;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer";
+      b.style.cssText = "position:fixed;right:14px;top:70px;z-index:9000;width:44px;height:44px;border-radius:50%;border:0;background:#14203a;color:#fff;font-size:20px;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer";
       b.onclick = function () {
         if (ev) { ev.prompt(); ev = null; b.remove(); }
         else {
