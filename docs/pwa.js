@@ -136,17 +136,36 @@
   })();
 
   var standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
-  if (standalone) return;
-  try { if (localStorage.getItem("pwa_non") === "1") return; } catch (e) {}
-  var ev = null;
-  window.addEventListener("beforeinstallprompt", function (e) {
-    e.preventDefault(); ev = e;
-    var b = document.createElement("div");
-    b.style.cssText = "position:fixed;left:12px;right:12px;top:12px;z-index:9500;background:#14203a;color:#fff;border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;font:600 14px system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.3)";
-    b.innerHTML = '<span style="flex:1">📲 Installe Radar BetPawa sur ton téléphone</span><button type="button" id="pwa-ok" style="border:0;border-radius:10px;background:#13a54a;color:#04210f;font:800 14px system-ui;padding:8px 12px">Installer</button><button type="button" id="pwa-x" aria-label="Fermer" style="border:0;background:none;color:#fff;font-size:20px">✕</button>';
-    document.body.appendChild(b);
-    b.querySelector("#pwa-ok").onclick = function () { b.remove(); ev.prompt(); };
-    b.querySelector("#pwa-x").onclick = function () { b.remove(); try { localStorage.setItem("pwa_non", "1"); } catch (e) {} };
-  });
-  window.addEventListener("appinstalled", function () { var x = document.getElementById("pwa-ok"); if (x) x.parentNode.remove(); });
+  if (!standalone) {
+    try { if (localStorage.getItem("pwa_non") === "1") { /* deja refuse, on ne force pas */ } } catch (e) {}
+    var ev = null;
+    window.addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault();
+      ev = e;
+      poserBouton();
+    });
+    window.addEventListener("appinstalled", function () {
+      var b = document.getElementById("pwa-install-btn");
+      if (b) b.remove();
+    });
+
+    function poserBouton() {
+      if (document.getElementById("pwa-install-btn")) return;
+      if (!document.body) { document.addEventListener("DOMContentLoaded", poserBouton); return; }
+      var b = document.createElement("button");
+      b.id = "pwa-install-btn"; b.type = "button"; b.setAttribute("aria-label", "Installer l'application");
+      b.textContent = "📲";
+      b.style.cssText = "position:fixed;left:14px;bottom:138px;z-index:9000;width:52px;height:52px;border-radius:50%;border:0;background:#14203a;color:#fff;font-size:24px;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer";
+      b.onclick = function () {
+        if (ev) { ev.prompt(); ev = null; b.remove(); }
+        else {
+          alert("📲 Pour installer Radar BetPawa :\n\n1. Touche ⋮ (en haut à droite de Chrome)\n2. Touche « Ajouter à l'écran d'accueil »\n3. Confirme avec « Ajouter »");
+        }
+      };
+      document.body.appendChild(b);
+    }
+    // On affiche le bouton apres un petit delai, meme si beforeinstallprompt ne se declenche pas
+    setTimeout(poserBouton, 3000);
+  }
+
 })();
