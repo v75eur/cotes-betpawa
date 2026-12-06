@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="fr">
+<head><script>try{if(!localStorage.getItem("radar_session"))location.replace("index.html")}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Communauté - Radar BetPawa</title>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--card2:#eef2f9;--line:#dde4f0;--text:#14203a;--muted:#5d6b86;--accent:#13a54a;--accent-soft:#dff5e7;--red:#c53030;--shadow:0 1px 2px rgba(20,32,58,.06),0 6px 18px rgba(20,32,58,.06)}
+@media (prefers-color-scheme:dark){:root{--bg:#0a1120;--card:#121b2e;--card2:#18243b;--line:#243251;--text:#e9eef9;--muted:#93a3c0;--accent:#2fd267;--accent-soft:#12331f;--red:#ff7b7b;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3)}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.top{background:var(--accent);color:#04210f;text-align:center;font-size:13px;font-weight:600;padding:8px 12px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 100px}
+.navt{display:flex;gap:8px;padding:14px 0 0}.navt a{flex:1;text-align:center;text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 12px;font-weight:700;font-size:14px}
+h1{margin:16px 0 2px;font-size:24px;letter-spacing:-.3px}
+.sub{margin:0 0 10px;color:var(--muted);font-size:13.5px}
+.tabs2{display:flex;gap:8px;margin:10px 0 12px}
+.tabs2 button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:10px 12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.tabs2 button.on{background:var(--accent);border-color:var(--accent);color:#04210f}
+.badge{display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;background:#e53e3e;color:#fff;font-size:12px;font-weight:800;text-align:center;margin-left:4px}
+.note{margin:0 0 10px;color:var(--muted);font-size:13px}
+.fil{display:flex;flex-direction:column;gap:8px}
+.bulle{max-width:84%;align-self:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:8px 12px;box-shadow:var(--shadow)}
+.bulle.moi{align-self:flex-end;background:var(--accent-soft);border-radius:14px 14px 4px 14px}
+.bulle .pseudo{display:block;border:0;background:none;padding:0;margin:0 0 2px;color:var(--accent);font:800 13px system-ui,sans-serif;cursor:pointer}
+.bulle .txt{white-space:pre-wrap;word-break:break-word}
+.bulle .pied{margin-top:2px;color:var(--muted);font-size:11.5px;text-align:right}
+.bulle .sup{border:0;background:none;margin-left:8px;cursor:pointer;font-size:13px}
+.vide{text-align:center;color:var(--muted);padding:34px 12px;background:var(--card);border:1px dashed var(--line);border-radius:14px}
+.compo{position:sticky;bottom:84px;display:flex;gap:8px;align-items:flex-end;background:var(--bg);padding:10px 0 4px;margin-top:10px;z-index:5}
+.compo textarea,.bloc textarea,.bloc input{flex:1;min-width:0;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:14px;padding:10px 12px;font:inherit;font-size:16px;resize:none}
+.env,.btn{border:0;border-radius:14px;background:var(--accent);color:#04210f;font:800 15px system-ui,sans-serif;padding:11px 16px;cursor:pointer}
+.env:disabled{opacity:.5}
+.btn.alt{background:var(--card);color:var(--text);border:1px solid var(--line)}
+.err{color:var(--red);font-size:13px;min-height:18px;margin-top:4px}
+.actions{display:flex;gap:8px;margin-bottom:12px}.actions .btn{flex:1}
+.conv{display:flex;width:100%;justify-content:space-between;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:14px;padding:11px 14px;margin-bottom:8px;font:inherit;cursor:pointer}
+.conv b{display:block}.conv small{display:block;color:var(--muted);max-width:60vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.conv .d{color:var(--muted);font-size:11.5px;text-align:right;flex:none}
+.retour{border:0;background:none;color:var(--accent);font:800 15px system-ui,sans-serif;padding:6px 0;cursor:pointer}
+.entete-fil{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.bloc{display:flex;flex-direction:column;gap:10px}
+.fond{position:fixed;left:0;right:0;top:0;bottom:0;z-index:9800;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
+.carte{width:100%;max-width:520px;background:var(--card);border-radius:18px 18px 0 0;padding:18px 16px 24px;box-shadow:0 -8px 30px rgba(0,0,0,.4)}
+.carte h2{margin:0 0 4px;font-size:20px}.carte p{margin:0 0 12px;color:var(--muted);font-size:13.5px}
+.carte .btn{display:block;width:100%;margin-top:8px;text-align:center;text-decoration:none}
+#toast{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);background:#14203a;color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;z-index:9900;display:none}
+</style>
+<script src="anim.js"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#13a54a">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script src="pwa.js" defer></script>
+</head>
+<body>
+<div class="top">💬 Communauté Radar BetPawa · 🔞 Réservé aux personnes de 18 ans et plus</div>
+<div class="wrap">
+  <nav class="navt"><a href="index.html#compte">🏠 Accueil</a><a href="matchs.html">⚽ Matchs</a><a href="classement.html">🏆 Classements</a></nav>
+  <h1>💬 Communauté</h1>
+  <p class="sub">Parle foot (et le reste) avec les autres membres. Les messages disparaissent après 48 h.</p>
+  <div class="tabs2"><button type="button" id="t-com" class="on">👥 Communauté</button><button type="button" id="t-msg">💬 Messages <span id="badge" class="badge" style="display:none">0</span></button></div>
+
+  <section id="p-com">
+    <p class="note">Ici, tout le monde peut lire et écrire. Touche un pseudo pour voir son profil ou lui écrire en privé.</p>
+    <div id="com-liste" class="fil"></div>
+    <div id="com-vide" class="vide">Aucun message pour l'instant. Sois le premier à écrire !</div>
+    <form id="com-form" class="compo"><textarea id="com-texte" maxlength="500" rows="1" placeholder="Écris un message…"></textarea><button class="env" type="submit">Envoyer</button></form>
+    <div id="com-err" class="err"></div>
+  </section>
+
+  <section id="p-msg" style="display:none">
+    <div id="v-liste">
+      <div class="actions"><button type="button" class="btn" id="b-nouveau">✏️ Nouveau message</button><button type="button" class="btn alt" id="b-profil">🔗 Mon profil</button></div>
+      <div id="conv-liste"></div>
+      <div id="conv-vide" class="vide">Aucune conversation. Touche « Nouveau message », ou un pseudo dans la Communauté.</div>
+    </div>
+    <div id="v-nouveau" style="display:none">
+      <button type="button" class="retour" id="r-nouveau">← Retour</button>
+      <form id="nv-form" class="bloc">
+        <input id="nv-pseudo" type="text" placeholder="Pseudo du destinataire" autocapitalize="none" autocomplete="off" maxlength="20">
+        <textarea id="nv-texte" maxlength="500" rows="3" placeholder="Ton message…"></textarea>
+        <button class="env" type="submit">Envoyer</button>
+        <div id="nv-err" class="err"></div>
+      </form>
+    </div>
+    <div id="v-fil" style="display:none">
+      <div class="entete-fil"><button type="button" class="retour" id="r-fil">← Retour</button><b id="fil-titre"></b></div>
+      <div id="fil" class="fil"></div>
+      <form id="fil-form" class="compo"><textarea id="fil-texte" maxlength="500" rows="1" placeholder="Ta réponse…"></textarea><button class="env" type="submit">Envoyer</button></form>
+      <div id="fil-err" class="err"></div>
+    </div>
+  </section>
+</div>
+<div id="toast"></div>
+<script src="auth.js"></script>
+<script>
+(function () {
+  var R = window.Radar;
+  if (!R || !R.connecte()) { location.replace("index.html"); return; }
+  var moi = "", admin = false, onglet = "com", vue = "liste", filPseudo = "", comDernier = 0, filDernier = 0, tic = 0;
+  var MS48 = 48 * 3600 * 1000;
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined && txt !== null) e.textContent = txt; return e; }
+  function deux(n) { return ("0" + n).slice(-2); }
+  function heure(iso) {
+    var d = new Date(iso), a = new Date(), h = deux(d.getHours()) + ":" + deux(d.getMinutes());
+    return d.toDateString() === a.toDateString() ? h : deux(d.getDate()) + "/" + deux(d.getMonth() + 1) + " " + h;
+  }
+  function proche() { return document.documentElement.scrollHeight - window.scrollY - window.innerHeight < 200; }
+  function bas() { window.scrollTo(0, document.documentElement.scrollHeight); }
+  function toast(t) { var x = $("toast"); x.textContent = t; x.style.display = "block"; clearTimeout(toast.t); toast.t = setTimeout(function () { x.style.display = "none"; }, 2500); }
+  function erreur(r) { return (r && r.data && r.data.erreur) || R.message(r || { status: 0, data: {} }); }
+  function badge(n) { var b = $("badge"); b.textContent = n > 99 ? "99+" : String(n); b.style.display = n > 0 ? "inline-block" : "none"; }
+  function elaguer(c) {
+    var lim = Date.now() - MS48;
+    Array.prototype.slice.call(c.children).forEach(function (n) { if (Number(n.getAttribute("data-t")) < lim) n.remove(); });
+  }
+  function grandir(t) { t.addEventListener("input", function () { t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight, 120) + "px"; }); }
+  ["com-texte", "fil-texte"].forEach(function (i) { grandir($(i)); });
+
+  function bulle(m, com) {
+    var b = el("div", "bulle" + (m.moi ? " moi" : ""));
+    b.setAttribute("data-id", m.id);
+    b.setAttribute("data-t", new Date(m.cree_le).getTime());
+    if (com && !m.moi) {
+      var p = el("button", "pseudo", m.pseudo); p.type = "button";
+      p.onclick = function () { ouvrirProfil(m.pseudo); };
+      b.appendChild(p);
+    }
+    b.appendChild(el("div", "txt", m.texte));
+    var pied = el("div", "pied", heure(m.cree_le));
+    if (com && admin) {
+      var x = el("button", "sup", "🗑"); x.type = "button"; x.setAttribute("aria-label", "Supprimer");
+      x.onclick = function () { R.rpc("com_supprimer", { p_id: m.id }).then(function (r) { if (r.ok) { b.remove(); $("com-vide").style.display = $("com-liste").children.length ? "none" : "block"; } }); };
+      pied.appendChild(x);
+    }
+    b.appendChild(pied);
+    return b;
+  }
+
+  function comCharger() {
+    return R.rpc("com_lire", { p_depuis: comDernier }).then(function (r) {
+      if (!r.ok || !Array.isArray(r.data)) return;
+      var l = $("com-liste"), premier = comDernier === 0, proch = proche();
+      r.data.forEach(function (m) { l.appendChild(bulle(m, true)); if (m.id > comDernier) comDernier = m.id; });
+      elaguer(l);
+      $("com-vide").style.display = l.children.length ? "none" : "block";
+      if (r.data.length && (premier || proch)) bas();
+    });
+  }
+  $("com-form").onsubmit = function (e) {
+    e.preventDefault();
+    var t = $("com-texte"), v = t.value.trim(), btn = this.querySelector("button");
+    if (!v) return;
+    btn.disabled = true;
+    R.rpc("com_envoyer", { p_texte: v }).then(function (r) {
+      btn.disabled = false;
+      if (r.ok && r.data && r.data.ok) { t.value = ""; t.style.height = "auto"; $("com-err").textContent = ""; comCharger().then(bas); }
+      else $("com-err").textContent = erreur(r);
+    });
+  };
+
+  function convCharger() {
+    return R.rpc("msg_conversations").then(function (r) {
+      if (!r.ok || !Array.isArray(r.data)) return;
+      var l = $("conv-liste"), tot = 0;
+      l.textContent = "";
+      r.data.forEach(function (c) {
+        tot += Number(c.non_lus) || 0;
+        var row = el("button", "conv"); row.type = "button";
+        var g = el("div"); g.appendChild(el("b", null, c.pseudo)); g.appendChild(el("small", null, (c.moi ? "Toi : " : "") + c.texte));
+        var d = el("div", "d", heure(c.cree_le));
+        if (c.non_lus > 0) { var n = el("span", "badge", String(c.non_lus)); d.appendChild(el("br")); d.appendChild(n); }
+        row.appendChild(g); row.appendChild(d);
+        row.onclick = function () { ouvrirFil(c.pseudo); };
+        l.appendChild(row);
+      });
+      $("conv-vide").style.display = r.data.length ? "none" : "block";
+      badge(tot);
+    });
+  }
+  function filCharger() {
+    var p = filPseudo;
+    return R.rpc("msg_fil", { p_autre: p, p_depuis: filDernier }).then(function (r) {
+      if (p !== filPseudo || !r.ok || !Array.isArray(r.data)) return;
+      var l = $("fil"), premier = filDernier === 0, proch = proche();
+      r.data.forEach(function (m) { l.appendChild(bulle(m, false)); if (m.id > filDernier) filDernier = m.id; });
+      elaguer(l);
+      if (r.data.length && (premier || proch)) bas();
+      nonLus();
+    });
+  }
+  function nonLus() { return R.rpc("msg_non_lus").then(function (r) { if (r.ok) badge(Number(r.data) || 0); }); }
+
+  function montrerVue(v) {
+    vue = v;
+    $("v-liste").style.display = v === "liste" ? "" : "none";
+    $("v-nouveau").style.display = v === "nouveau" ? "" : "none";
+    $("v-fil").style.display = v === "fil" ? "" : "none";
+  }
+  function montrerOnglet(o) {
+    onglet = o;
+    $("p-com").style.display = o === "com" ? "" : "none";
+    $("p-msg").style.display = o === "msg" ? "" : "none";
+    $("t-com").className = o === "com" ? "on" : "";
+    $("t-msg").className = o === "msg" ? "on" : "";
+    if (o === "msg" && vue === "liste") convCharger();
+  }
+  function ouvrirFil(p) {
+    filPseudo = p; filDernier = 0;
+    $("fil").textContent = ""; $("fil-titre").textContent = "💬 " + p; $("fil-err").textContent = "";
+    montrerOnglet("msg"); montrerVue("fil");
+    filCharger();
+  }
+  $("t-com").onclick = function () { montrerOnglet("com"); };
+  $("t-msg").onclick = function () { montrerOnglet("msg"); };
+  $("b-nouveau").onclick = function () { $("nv-err").textContent = ""; montrerVue("nouveau"); };
+  $("r-nouveau").onclick = function () { montrerVue("liste"); convCharger(); };
+  $("r-fil").onclick = function () { filPseudo = ""; montrerVue("liste"); convCharger(); };
+  $("b-profil").onclick = function () { carte(moi); };
+
+  $("nv-form").onsubmit = function (e) {
+    e.preventDefault();
+    var p = $("nv-pseudo").value.trim(), t = $("nv-texte").value.trim(), btn = this.querySelector("button");
+    if (!p || !t) { $("nv-err").textContent = "Écris un pseudo et un message."; return; }
+    btn.disabled = true;
+    R.rpc("msg_envoyer", { p_dest: p, p_texte: t }).then(function (r) {
+      btn.disabled = false;
+      if (r.ok && r.data && r.data.ok) { $("nv-texte").value = ""; $("nv-pseudo").value = ""; ouvrirFil(r.data.pseudo); }
+      else $("nv-err").textContent = erreur(r);
+    });
+  };
+  $("fil-form").onsubmit = function (e) {
+    e.preventDefault();
+    var t = $("fil-texte"), v = t.value.trim(), btn = this.querySelector("button");
+    if (!v || !filPseudo) return;
+    btn.disabled = true;
+    R.rpc("msg_envoyer", { p_dest: filPseudo, p_texte: v }).then(function (r) {
+      btn.disabled = false;
+      if (r.ok && r.data && r.data.ok) { t.value = ""; t.style.height = "auto"; $("fil-err").textContent = ""; filCharger().then(bas); }
+      else $("fil-err").textContent = erreur(r);
+    });
+  };
+
+  function lienProfil(p) { return new URL("communaute.html", location.href).href + "#u=" + encodeURIComponent(p); }
+  function copier(t) {
+    function ok() { toast("Lien copié ✅"); }
+    function repli() { var a = document.createElement("textarea"); a.value = t; a.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); ok(); } catch (e) {} a.remove(); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok).catch(repli); else repli();
+  }
+  function carte(p) {
+    var f = el("div", "fond"), c = el("div", "carte"), soi = p.toLowerCase() === moi.toLowerCase(), lien = lienProfil(p);
+    var txt = "Voilà mon profil sur Radar BetPawa : " + lien;
+    c.appendChild(el("h2", null, "👤 " + p));
+    c.appendChild(el("p", null, soi ? "C'est ton profil. Partage ce lien pour qu'on puisse t'écrire." : "Membre de la communauté Radar BetPawa."));
+    if (!soi) {
+      var e = el("button", "btn", "💬 Écrire à " + p); e.type = "button";
+      e.onclick = function () { f.remove(); ouvrirFil(p); };
+      c.appendChild(e);
+    } else {
+      var w = el("a", "btn", "WhatsApp"); w.href = "https://wa.me/?text=" + encodeURIComponent(txt); w.target = "_blank"; w.rel = "noopener";
+      c.appendChild(w);
+      if (navigator.share) {
+        var s = el("button", "btn alt", "➕ Autres applis"); s.type = "button";
+        s.onclick = function () { navigator.share({ title: "Radar BetPawa", text: "Voilà mon profil sur Radar BetPawa :", url: lien }).catch(function () {}); };
+        c.appendChild(s);
+      }
+    }
+    var cp = el("button", "btn alt", "📋 Copier le lien du profil"); cp.type = "button"; cp.onclick = function () { copier(lien); };
+    c.appendChild(cp);
+    var x = el("button", "btn alt", "Fermer"); x.type = "button"; x.onclick = function () { f.remove(); };
+    c.appendChild(x);
+    f.onclick = function (ev) { if (ev.target === f) f.remove(); };
+    f.appendChild(c);
+    document.body.appendChild(f);
+  }
+  function ouvrirProfil(p) {
+    R.rpc("profil_public", { p_pseudo: p }).then(function (r) {
+      if (r.ok && r.data && r.data.ok) carte(r.data.pseudo); else toast("Profil introuvable.");
+    });
+  }
+
+  function cycle() {
+    if (document.hidden) return;
+    tic++;
+    if (onglet === "com") { comCharger(); if (tic % 3 === 0) nonLus(); }
+    else if (vue === "liste") convCharger();
+    else if (vue === "fil") filCharger();
+  }
+  setInterval(cycle, 10000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) cycle(); });
+
+  R.profil().then(function (p) {
+    if (!p) { location.replace("index.html"); return; }
+    moi = p.pseudo; admin = !!p.is_admin;
+    comCharger(); nonLus();
+    var h = location.hash.match(/^#u=(.+)$/);
+    if (h) { try { ouvrirProfil(decodeURIComponent(h[1])); } catch (e) {} }
+  });
+})();
+</script>
+<script src="acces.js"></script>
+<script src="notifs.js"></script>
+<script src="push.js"></script>
+<script src="bandeau.js" defer></script>
+</body>
+</html>
+<script src="auth.js"></script>
+<script>
+(function () {
+  var R = window.Radar;
+  if (!R || !R.connecte()) { location.replace("index.html"); return; }
+  var moi = "", admin = false, onglet = "com", vue = "liste", filPseudo = "", comDernier = 0, filDernier = 0, tic = 0;
+  var MS48 = 48 * 3600 * 1000;
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined && txt !== null) e.textContent = txt; return e; }
+  function deux(n) { return ("0" + n).slice(-2); }
+  function heure(iso) {
+    var d = new Date(iso), a = new Date(), h = deux(d.getHours()) + ":" + deux(d.getMinutes());
+    return d.toDateString() === a.toDateString() ? h : deux(d.getDate()) + "/" + deux(d.getMonth() + 1) + " " + h;
+  }
+  function proche() { return document.documentElement.scrollHeight - window.scrollY - window.innerHeight < 200; }
+  function bas() { window.scrollTo(0, document.documentElement.scrollHeight); }
+  function toast(t) { var x = $("toast"); x.textContent = t; x.style.display = "block"; clearTimeout(toast.t); toast.t = setTimeout(function () { x.style.display = "none"; }, 2500); }
+  function erreur(r) { return (r && r.data && r.data.erreur) || R.message(r || { status: 0, data: {} }); }
+  function badge(n) { var b = $("badge"); b.textContent = n > 99 ? "99+" : String(n); b.style.display = n > 0 ? "inline-block" : "none"; }
+  function elaguer(c) {
+    var lim = Date.now() - MS48;
+    Array.prototype.slice.call(c.children).forEach(function (n) { if (Number(n.getAttribute("data-t")) < lim) n.remove(); });
+  }
+  function grandir(t) { t.addEventListener("input", function () { t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight, 120) + "px"; }); }
+  ["com-texte", "fil-texte"].forEach(function (i) { grandir($(i)); });
+
+  function bulle(m, com) {
+    var b = el("div", "bulle" + (m.moi ? " moi" : ""));
+    b.setAttribute("data-id", m.id);
+    b.setAttribute("data-t", new Date(m.cree_le).getTime());
+    if (com && !m.moi) {
+      var p = el("button", "pseudo", m.pseudo); p.type = "button";
+      p.onclick = function () { ouvrirProfil(m.pseudo); };
+      b.appendChild(p);
+    }
+    b.appendChild(el("div", "txt", m.texte));
+    var pied = el("div", "pied", heure(m.cree_le));
+    if (com && admin) {
+      var x = el("button", "sup", "🗑"); x.type = "button"; x.setAttribute("aria-label", "Supprimer");
+      x.onclick = function () { R.rpc("com_supprimer", { p_id: m.id }).then(function (r) { if (r.ok) { b.remove(); $("com-vide").style.display = $("com-liste").children.length ? "none" : "block"; } }); };
+      pied.appendChild(x);
+    }
+    b.appendChild(pied);
+    return b;
+  }
+
+  function comCharger() {
+    return R.rpc("com_lire", { p_depuis: comDernier }).then(function (r) {
+      if (!r.ok || !Array.isArray(r.data)) return;
+      var l = $("com-liste"), premier = comDernier === 0, proch = proche();
+      r.data.forEach(function (m) { l.appendChild(bulle(m, true)); if (m.id > comDernier) comDernier = m.id; });
+      elaguer(l);
+      $("com-vide").style.display = l.children.length ? "none" : "block";
+      if (r.data.length && (premier || proch)) bas();
+    });
+  }
+  $("com-form").onsubmit = function (e) {
+    e.preventDefault();
+    var t = $("com-texte"), v = t.value.trim(), btn = this.querySelector("button");
+    if (!v) return;
+    btn.disabled = true;
+    R.rpc("com_envoyer", { p_texte: v }).then(function (r) {
+      btn.disabled = false;
+      if (r.ok && r.data && r.data.ok) { t.value = ""; t.style.height = "auto"; $("com-err").textContent = ""; comCharger().then(bas); }
+      else $("com-err").textContent = erreur(r);
+    });
+  };
+
+  function convCharger() {
+    return R.rpc("msg_conversations").then(function (r) {
+      if (!r.ok || !Array.isArray(r.data)) return;
+      var l = $("conv-liste"), tot = 0;
+      l.textContent = "";
+      r.data.forEach(function (c) {
+        tot += Number(c.non_lus) || 0;
+        var row = el("button", "conv"); row.type = "button";
+        var g = el("div"); g.appendChild(el("b", null, c.pseudo)); g.appendChild(el("small", null, (c.moi ? "Toi : " : "") + c.texte));
+        var d = el("div", "d", heure(c.cree_le));
+        if (c.non_lus > 0) { var n = el("span", "badge", String(c.non_lus)); d.appendChild(el("br")); d.appendChild(n); }
+        row.appendChild(g); row.appendChild(d);
+        row.onclick = function () { ouvrirFil(c.pseudo); };
+        l.appendChild(row);
+      });
+      $("conv-vide").style.display = r.data.length ? "none" : "block";
+      badge(tot);
+    });
+  }
+  function filCharger() {
+    var p = filPseudo;
+    return R.rpc("msg_fil", { p_autre: p, p_depuis: filDernier }).then(function (r) {
+      if (p !== filPseudo || !r.ok || !Array.isArray(r.data)) return;
+      var l = $("fil"), premier = filDernier === 0, proch = proche();
+      r.data.forEach(function (m) { l.appendChild(bulle(m, false)); if (m.id > filDernier) filDernier = m.id; });
+      elaguer(l);
+      if (r.data.length && (premier || proch)) bas();
+      nonLus();
+    });
+  }
+  function nonLus() { return R.rpc("msg_non_lus").then(function (r) { if (r.ok) badge(Number(r.data) || 0); }); }
+
+  function montrerVue(v) {
+    vue = v;
+    $("v-liste").style.display = v === "liste" ? "" : "none";
+    $("v-nouveau").style.display = v === "nouveau" ? "" : "none";
+    $("v-fil").style.display = v === "fil" ? "" : "none";
+  }
+  function montrerOnglet(o) {
+    onglet = o;
+    $("p-com").style.display = o === "com" ? "" : "none";
+    $("p-msg").style.display = o === "msg" ? "" : "none";
+    $("t-com").className = o === "com" ? "on" : "";
+    $("t-msg").className = o === "msg" ? "on" : "";
+    if (o === "msg" && vue === "liste") convCharger();
+  }
+  function ouvrirFil(p) {
+    filPseudo = p; filDernier = 0;
+    $("fil").textContent = ""; $("fil-titre").textContent = "💬 " + p; $("fil-err").textContent = "";
+    montrerOnglet("msg"); montrerVue("fil");
+    filCharger();
+  }
+  $("t-com").onclick = function () { montrerOnglet("com"); };
+  $("t-msg").onclick = function () { montrerOnglet("msg"); };
+  $("b-nouveau").onclick = function () { $("nv-err").textContent = ""; montrerVue("nouveau"); };
+  $("r-nouveau").onclick = function () { montrerVue("liste"); convCharger(); };
+  $("r-fil").onclick = function () { filPseudo = ""; montrerVue("liste"); convCharger(); };
+  $("b-profil").onclick = function () { carte(moi); };
+
+  $("nv-form").onsubmit = function (e) {
+    e.preventDefault();
+    var p = $("nv-pseudo").value.trim(), t = $("nv-texte").value.trim(), btn = this.querySelector("button");
+    if (!p || !t) { $("nv-err").textContent = "Écris un pseudo et un message."; return; }
+    btn.disabled = true;
+    R.rpc("msg_envoyer", { p_dest: p, p_texte: t }).then(function (r) {
+      btn.disabled = false;
+      if (r.ok && r.data && r.data.ok) { $("nv-texte").value = ""; $("nv-pseudo").value = ""; ouvrirFil(r.data.pseudo); }
+      else $("nv-err").textContent = erreur(r);
+    });
+  };
+  $("fil-form").onsubmit = function (e) {
+    e.preventDefault();
+    var t = $("fil-texte"), v = t.value.trim(), btn = this.querySelector("button");
+    if (!v || !filPseudo) return;
+    btn.disabled = true;
+    R.rpc("msg_envoyer", { p_dest: filPseudo, p_texte: v }).then(function (r) {
+      btn.disabled = false;
+      if (r.ok && r.data && r.data.ok) { t.value = ""; t.style.height = "auto"; $("fil-err").textContent = ""; filCharger().then(bas); }
+      else $("fil-err").textContent = erreur(r);
+    });
+  };
+
+  function lienProfil(p) { return new URL("communaute.html", location.href).href + "#u=" + encodeURIComponent(p); }
+  function copier(t) {
+    function ok() { toast("Lien copié ✅"); }
+    function repli() { var a = document.createElement("textarea"); a.value = t; a.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); ok(); } catch (e) {} a.remove(); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok).catch(repli); else repli();
+  }
+  function carte(p) {
+    var f = el("div", "fond"), c = el("div", "carte"), soi = p.toLowerCase() === moi.toLowerCase(), lien = lienProfil(p);
+    var txt = "Voilà mon profil sur Radar BetPawa : " + lien;
+    c.appendChild(el("h2", null, "👤 " + p));
+    c.appendChild(el("p", null, soi ? "C'est ton profil. Partage ce lien pour qu'on puisse t'écrire." : "Membre de la communauté Radar BetPawa."));
+    if (!soi) {
+      var e = el("button", "btn", "💬 Écrire à " + p); e.type = "button";
+      e.onclick = function () { f.remove(); ouvrirFil(p); };
+      c.appendChild(e);
+    } else {
+      var w = el("a", "btn", "WhatsApp"); w.href = "https://wa.me/?text=" + encodeURIComponent(txt); w.target = "_blank"; w.rel = "noopener";
+      c.appendChild(w);
+      if (navigator.share) {
+        var s = el("button", "btn alt", "➕ Autres applis"); s.type = "button";
+        s.onclick = function () { navigator.share({ title: "Radar BetPawa", text: "Voilà mon profil sur Radar BetPawa :", url: lien }).catch(function () {}); };
+        c.appendChild(s);
+      }
+    }
+    var cp = el("button", "btn alt", "📋 Copier le lien du profil"); cp.type = "button"; cp.onclick = function () { copier(lien); };
+    c.appendChild(cp);
+    var x = el("button", "btn alt", "Fermer"); x.type = "button"; x.onclick = function () { f.remove(); };
+    c.appendChild(x);
+    f.onclick = function (ev) { if (ev.target === f) f.remove(); };
+    f.appendChild(c);
+    document.body.appendChild(f);
+  }
+  function ouvrirProfil(p) {
+    R.rpc("profil_public", { p_pseudo: p }).then(function (r) {
+      if (r.ok && r.data && r.data.ok) carte(r.data.pseudo); else toast("Profil introuvable.");
+    });
+  }
+
+  function cycle() {
+    if (document.hidden) return;
+    tic++;
+    if (onglet === "com") { comCharger(); if (tic % 3 === 0) nonLus(); }
+    else if (vue === "liste") convCharger();
+    else if (vue === "fil") filCharger();
+  }
+  setInterval(cycle, 10000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) cycle(); });
+
+  R.profil().then(function (p) {
+    if (!p) { location.replace("index.html"); return; }
+    moi = p.pseudo; admin = !!p.is_admin;
+    comCharger(); nonLus();
+    var h = location.hash.match(/^#u=(.+)$/);
+    if (h) { try { ouvrirProfil(decodeURIComponent(h[1])); } catch (e) {} }
+  });
+})();
+</script>
+<script src="acces.js"></script>
+<script src="notifs.js"></script>
+<script src="push.js"></script>
+<script src="bandeau.js" defer></script>
+</body>
+</html>
