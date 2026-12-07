@@ -165,34 +165,27 @@ h1{margin:16px 0 2px;font-size:24px;letter-spacing:-.3px}
       if (r.data.length && (premier || proch)) bas();
     });
   }
-  var envoiComEnCours = false;
   $("com-form").onsubmit = function (e) {
     e.preventDefault();
-    if (envoiComEnCours) return; // VERROU ANTI-DOUBLE CLIC
     var t = $("com-texte"), v = t.value.trim(), btn = this.querySelector("button");
-    if (!v) return;
-    
-    envoiComEnCours = true;
+    if (!v || btn.disabled) return;
+
+    btn.disabled = true; btn.textContent = "Envoi...";
+    $("com-err").textContent = "";
     t.value = ""; t.style.height = "auto";
     if (document.activeElement) document.activeElement.blur();
-    btn.disabled = true; $("com-err").textContent = "";
 
     R.rpc("com_envoyer", { p_texte: v }).then(function (r) {
-      envoiComEnCours = false;
-      btn.disabled = false;
-      if (r.ok && r.data && r.data.ok) { 
-        comCharger().then(bas); 
-      } else {
-        t.value = v; 
-        $("com-err").textContent = erreur(r);
-      }
+      if (r.ok && r.data && r.data.ok) { comCharger().then(bas); btn.textContent = "Envoyer"; }
+      else { t.value = v; $("com-err").textContent = erreur(r); btn.disabled = false; btn.textContent = "Envoyer"; }
     }).catch(function() {
-      envoiComEnCours = false;
-      btn.disabled = false;
-      t.value = v;
-      $("com-err").textContent = "Pas de connexion. Message non envoyé.";
+      t.value = v; $("com-err").textContent = "Pas de connexion."; btn.disabled = false; btn.textContent = "Envoyer";
     });
   };
+  $("com-texte").addEventListener("input", function() {
+    var btn = $("com-form").querySelector("button");
+    if (this.value.trim().length > 0) { btn.disabled = false; btn.textContent = "Envoyer"; } else { btn.disabled = true; }
+  });
 
   function convCharger() {
     return R.rpc("msg_conversations").then(function (r) {
