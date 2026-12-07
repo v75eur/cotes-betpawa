@@ -155,14 +155,34 @@ h1{margin:16px 0 2px;font-size:24px;letter-spacing:-.3px}
     return b;
   }
 
+  var comEnCours = false;
+  var comRelance = false;
+
   function comCharger() {
+    if (comEnCours) { comRelance = true; return Promise.resolve(); }
+    comEnCours = true;
+
     return R.rpc("com_lire", { p_depuis: comDernier }).then(function (r) {
       if (!r.ok || !Array.isArray(r.data)) return;
       var l = $("com-liste"), premier = comDernier === 0, proch = proche();
-      r.data.forEach(function (m) { l.appendChild(bulle(m, true)); if (m.id > comDernier) comDernier = m.id; });
+
+      r.data.forEach(function (m) {
+        if (l.querySelector('[data-mid="' + m.id + '"]')) {
+          if (m.id > comDernier) comDernier = m.id;
+          return;
+        }
+        var b = bulle(m, true);
+        b.setAttribute("data-mid", m.id);
+        l.appendChild(b);
+        if (m.id > comDernier) comDernier = m.id;
+      });
+
       elaguer(l);
       $("com-vide").style.display = l.children.length ? "none" : "block";
       if (r.data.length && (premier || proch)) bas();
+    }).finally(function () {
+      comEnCours = false;
+      if (comRelance) { comRelance = false; comCharger(); }
     });
   }
   $("com-form").onsubmit = function (e) {
@@ -206,15 +226,36 @@ h1{margin:16px 0 2px;font-size:24px;letter-spacing:-.3px}
       badge(tot);
     });
   }
+  var filEnCours = false;
+  var filRelance = false;
+
   function filCharger() {
     var p = filPseudo;
+    if (!p) return Promise.resolve();
+    if (filEnCours) { filRelance = true; return Promise.resolve(); }
+    filEnCours = true;
+
     return R.rpc("msg_fil", { p_autre: p, p_depuis: filDernier }).then(function (r) {
       if (p !== filPseudo || !r.ok || !Array.isArray(r.data)) return;
       var l = $("fil"), premier = filDernier === 0, proch = proche();
-      r.data.forEach(function (m) { l.appendChild(bulle(m, false)); if (m.id > filDernier) filDernier = m.id; });
+      
+      r.data.forEach(function (m) { 
+        if (l.querySelector('[data-mid="' + m.id + '"]')) {
+          if (m.id > filDernier) filDernier = m.id;
+          return;
+        }
+        var b = bulle(m, false);
+        b.setAttribute("data-mid", m.id);
+        l.appendChild(b); 
+        if (m.id > filDernier) filDernier = m.id; 
+      });
+      
       elaguer(l);
       if (r.data.length && (premier || proch)) bas();
       nonLus();
+    }).finally(function () {
+      filEnCours = false;
+      if (filRelance) { filRelance = false; filCharger(); }
     });
   }
   function nonLus() { return R.rpc("msg_non_lus").then(function (r) { if (r.ok) badge(Number(r.data) || 0); }); }
