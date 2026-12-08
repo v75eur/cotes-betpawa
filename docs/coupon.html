@@ -93,13 +93,26 @@ async function chargerCoupon() {
       if (!rang1 || !rang2) return; // On passe si on ne trouve pas les rangs
       
       const ecart = Math.abs(rang1 - rang2);
-      const matchsEquipe1 = (rangsDetails[ligueCode] && rangsDetails[ligueCode][nom1]) ? rangsDetails[ligueCode][nom1].j : 0;
-      const matchsEquipe2 = (rangsDetails[ligueCode] && rangsDetails[ligueCode][nom2]) ? rangsDetails[ligueCode][nom2].j : 0;
       
-      // Verifier que le championnat est assez avance (nombre de matchs joues)
-      if (matchsEquipe1 < config.matchs_min || matchsEquipe2 < config.matchs_min) return;
+      const info1 = rangsDetails[ligueCode] ? rangsDetails[ligueCode][nom1] : null;
+      const info2 = rangsDetails[ligueCode] ? rangsDetails[ligueCode][nom2] : null;
+      
+      if (!info1 || !info2) return;
 
+      // 1. Verifier que le championnat est assez avance
+      if (info1.j < config.matchs_min || info2.j < config.matchs_min) return;
+
+      // 2. Verifier l'ecart de rang
       if (ecart >= config.ecart_min) {
+        // 3. Verifier l'ecart de points (le favori doit avoir au moins 10 pts de plus)
+        const diffPts = Math.abs(info1.pts - info2.pts);
+        if (diffPts < 10) return; // Si moins de 10 points d'ecart, on ignore
+
+        // 4. Verifier la forme du favori (doit avoir au moins 3 victoires sur les 5 derniers matchs)
+        const formeFav = rang1 < rang2 ? info1.forme : info2.forme;
+        const victoiresFav = formeFav ? formeFav.filter(f => f === "V").length : 0;
+        if (victoiresFav < 3) return; // Si le favori n'a pas au moins 3 victoires, on ignore
+
         // C'est un match avec un gros écart
         const favori = rang1 < rang2 ? m.equipe1 : m.equipe2;
         const outsider = rang1 < rang2 ? m.equipe2 : m.equipe1;
@@ -114,7 +127,11 @@ async function chargerCoupon() {
              favori, outsider,
              rangFav, rangOut,
              ecart,
-             cote: coteFav
+             cote: coteFav,
+             ptsFav: rang1 < rang2 ? info1.pts : info2.pts,
+             ptsOut: rang1 < rang2 ? info2.pts : info1.pts,
+             diffPts: diffPts,
+             formeFavStr: formeFav ? formeFav.join(" ") : "Inconnue"
            });
         }
       }
@@ -140,7 +157,9 @@ async function chargerCoupon() {
           <span>${f.match.equipe2}</span>
         </div>
         <div class="rank-info">
-          🏆 ${f.favori} (${f.rangFav}e) vs ${f.outsider} (${f.rangOut}e) · Écart : ${f.ecart} places
+          🏆 ${f.favori} (${f.rangFav}e, ${f.ptsFav} pts) vs ${f.outsider} (${f.rangOut}e, ${f.ptsOut} pts)
+          <br>📊 Écart : ${f.ecart} places · ${f.diffPts} points d'écart
+          <br>🔥 Forme ${f.favori} : ${f.formeFavStr}
         </div>
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <span style="font-size:13px; color:var(--muted)">${f.match.ligue}</span>
