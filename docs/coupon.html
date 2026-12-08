@@ -31,13 +31,15 @@
 
 <script>
 async function chargerCoupon() {
-  let config = { ecart_min: 5, matchs_min: 8, cote_max: 1.60 }; // Valeurs par defaut
+  let configs = {};
   try {
     if (window.Radar) {
-      const r = await Radar.rpc("coupon_get");
-      if (r && r.ok && r.data) config = r.data;
+      const r = await Radar.rpc("coupon_get_all");
+      if (r && r.ok && r.data) {
+        r.data.forEach(c => configs[c.code] = c);
+      }
     }
-  } catch(e) { console.log("Config non chargee, valeurs par defaut utilisees."); }
+  } catch(e) { console.log("Config non chargee."); }
 
   try {
     const [resData, resClass] = await Promise.all([
@@ -68,13 +70,49 @@ async function chargerCoupon() {
     const favoris = [];
     
     matchsAujourdhui.forEach(m => {
-      // On ne garde que les 5 grands championnats
-      const ligueCode = { "England": "E0", "Spain": "SP1", "Italy": "I1", "Germany": "D1", "France": "F1" }[m.pays];
+      // On inclut les 5 grands championnats + l'Europe
+      let ligueCode = { "England": "E0", "Spain": "SP1", "Italy": "I1", "Germany": "D1", "France": "F1" }[m.pays];
+      
+      // Si c'est l'Europe, on determine si c'est UCL ou UEL
+      if (m.pays === "Europe") {
+        if (m.ligue.includes("Champions")) ligueCode = "UCL";
+        else if (m.ligue.includes("Europa")) ligueCode = "UEL";
+        else return; // Autre coupe europeenne, on ignore
+      }
+      
       if (!ligueCode) return;
+      
+      const conf = configs[ligueCode];
+      if (!conf || !conf.actif) return; // Si le championnat est desactive dans l'admin
       
       // Trouver les rangs
       const nom1 = m.equipe1.toLowerCase().replace(/[^a-z0-9]/g, '');
       const nom2 = m.equipe2.toLowerCase().replace(/[^a-z0-9]/g, '');
+      
+      // Pour l'Europe, il n'y a pas de classement, on ne peut pas utiliser les rangs
+      if (ligueCode === "UCL" || ligueCode === "UEL") {
+        // On verifie juste la cote du favori (celle qui est la plus basse)
+        let coteFav = 99;
+        let favori = "";
+        if (m.cotes_1x2) {
+          if (m.cotes_1x2["1"] && m.cotes_1x2["1"] < coteFav) { coteFav = m.cotes_1x2["1"]; favori = m.equipe1; }
+          if (m.cotes_1x2["2"] && m.cotes_1x2["2"] < coteFav) { coteFav = m.cotes_1x2["2"]; favori = m.equipe2; }
+        }
+        if (coteFav <= conf.cote_max) {
+          favoris.push({
+            match: m,
+            favori: favori,
+            outsider: favori === m.equipe1 ? m.equipe2 : m.equipe1,
+            rangFav: "-", rangOut: "-",
+            ecart: 0,
+            cote: coteFav,
+            ptsFav: "-", ptsOut: "-",
+            diffPts: "-",
+            formeFavStr: "N/A (Europe)"
+          });
+        }
+        return; // On s'arrete la pour l'Europe
+      }
       
       let rang1 = rangs[ligueCode][nom1];
       let rang2 = rangs[ligueCode][nom2];
@@ -99,18 +137,18 @@ async function chargerCoupon() {
       if (!info1 || !info2) return;
 
       // 1. Verifier que le championnat est assez avance
-      if (info1.j < config.matchs_min || info2.j < config.matchs_min) return;
+      if (info1.j < conf.matchs_min || info2.j < conf.matchs_min) return;
 
       // 2. Verifier l'ecart de rang
-      if (ecart >= config.ecart_min) {
+      if (ecart >= conf.ecart_min) {
         // 3. Verifier l'ecart de points (le favori doit avoir au moins 10 pts de plus)
         const diffPts = Math.abs(info1.pts - info2.pts);
-        if (diffPts < 10) return; // Si moins de 10 points d'ecart, on ignore
+        if (diffPts < conf.points_min) return; // Si moins de 10 points d'ecart, on ignore
 
         // 4. Verifier la forme du favori (doit avoir au moins 3 victoires sur les 5 derniers matchs)
         const formeFav = rang1 < rang2 ? info1.forme : info2.forme;
         const victoiresFav = formeFav ? formeFav.filter(f => f === "V").length : 0;
-        if (victoiresFav < 3) return; // Si le favori n'a pas au moins 3 victoires, on ignore
+        if (victoiresFav < conf.forme_min) return; // Si le favori n'a pas au moins 3 victoires, on ignore
 
         // C'est un match avec un gros écart
         const favori = rang1 < rang2 ? m.equipe1 : m.equipe2;
@@ -120,7 +158,7 @@ async function chargerCoupon() {
         const coteFav = rang1 < rang2 ? m.cotes_1x2["1"] : m.cotes_1x2["2"];
         
         // On ajoute une condition sur la cote (ex: < 1.60) pour être sûr que le favori est réel
-        if (coteFav && coteFav <= config.cote_max) {
+        if (coteFav && coteFav <= conf.cote_max) {
            favoris.push({
              match: m,
              favori, outsider,
