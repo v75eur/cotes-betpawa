@@ -139,37 +139,64 @@ async function chargerCoupon() {
     const liste = document.getElementById('coupon-liste');
     const vide = document.getElementById('coupon-vide');
     
-    if (favoris.length === 0) {
-      vide.style.display = 'block';
-      return;
-    }
-    
-    favoris.sort((a, b) => b.ecart - a.ecart); // Trier par plus grand écart
-    
+    // 1. Grouper les favoris par championnat
+    const parChampionnat = {};
     favoris.forEach(f => {
-      const div = document.createElement('div');
-      div.className = 'coupon-card';
-      div.innerHTML = `
-        <div class="match-teams">
-          <span>${f.match.equipe1}</span>
-          <span class="vs">VS</span>
-          <span>${f.match.equipe2}</span>
-        </div>
-        <div class="rank-info">
-          🏆 ${f.favori} (${f.rangFav}e, ${f.ptsFav} pts) vs ${f.outsider} (${f.rangOut}e, ${f.ptsOut} pts)
-          <br>📊 Écart : ${f.ecart} places · ${f.diffPts} points d'écart
-          <br>🔥 Forme ${f.favori} : ${f.formeFavStr}
-        </div>
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <span style="font-size:13px; color:var(--muted)">${f.match.ligue}</span>
-          <span class="odd-badge">Cote : ${f.cote.toFixed(2)}</span>
-        </div>
-        <div style="margin-top:10px; font-size:12px; color:var(--muted); text-align:center">
-          💡 Pronostic : Victoire ${f.favori}
-        </div>
-      `;
-      liste.appendChild(div);
+      const nomLigue = f.match.ligue; // ex: "Premier League", "Liga"
+      if (!parChampionnat[nomLigue]) parChampionnat[nomLigue] = [];
+      parChampionnat[nomLigue].push(f);
     });
+
+    let totalAffiche = 0;
+
+    // 2. Parcourir les championnats
+    Object.keys(parChampionnat).forEach(ligue => {
+      const matchs = parChampionnat[ligue];
+      
+      // CONDITION : On n'affiche que si le championnat a AU MOINS 2 matchs favoris
+      if (matchs.length >= 2) {
+        totalAffiche += matchs.length;
+        
+        // Titre du championnat
+        const titre = document.createElement('h2');
+        titre.style.margin = "24px 0 12px 0";
+        titre.style.fontSize = "18px";
+        titre.textContent = `🏆 ${ligue} (${matchs.length} matchs)`;
+        liste.appendChild(titre);
+
+        // Trier les matchs du championnat par plus grand écart
+        matchs.sort((a, b) => b.ecart - a.ecart);
+
+        matchs.forEach(f => {
+          const div = document.createElement('div');
+          div.className = 'coupon-card';
+          div.innerHTML = `
+            <div class="match-teams">
+              <span>${f.match.equipe1}</span>
+              <span class="vs">VS</span>
+              <span>${f.match.equipe2}</span>
+            </div>
+            <div class="rank-info">
+              🏆 ${f.favori} (${f.rangFav}e, ${f.ptsFav} pts) vs ${f.outsider} (${f.rangOut}e, ${f.ptsOut} pts)
+              <br>📊 Écart : ${f.ecart} places · ${f.diffPts} points
+              <br>🔥 Forme ${f.favori} : ${f.formeFavStr}
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:13px; color:var(--muted)">⏰ ${f.match.heure}</span>
+              <span class="odd-badge">Cote : ${f.cote.toFixed(2)}</span>
+            </div>
+            <div style="margin-top:10px; font-size:12px; color:var(--muted); text-align:center">
+              💡 Pronostic : Victoire ${f.favori}
+            </div>
+          `;
+          liste.appendChild(div);
+        });
+      }
+    });
+
+    if (totalAffiche === 0) {
+      vide.style.display = 'block';
+    }
     
   } catch (e) {
     console.error(e);
