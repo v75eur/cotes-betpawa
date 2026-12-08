@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coupon du Jour - Radar BetPawa</title>
+<link rel="stylesheet" href="compte.css">
+<script src="anim.js"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#13a54a">
+<script src="pwa.js" defer></script>
+<style>
+  .coupon-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 12px; box-shadow: var(--shadow); }
+  .match-teams { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 16px; margin-bottom: 8px; }
+  .match-teams .vs { color: var(--muted); font-size: 12px; }
+  .rank-info { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .odd-badge { display: inline-block; background: var(--accent-soft); color: var(--accent); padding: 4px 8px; border-radius: 8px; font-weight: bold; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="top">🎟️ Coupon du Jour · 🔞 18+</div>
+<div class="wrap">
+  <div class="bar"><nav><a href="index.html">🏠 Accueil</a><a href="matchs.html">⚽ Matchs</a><a href="classement.html">🏆 Classements</a><a href="coupon.html" class="on">🎟️ Coupon</a></nav></div>
+  
+  <h1>🎟️ Coupon du Jour</h1>
+  <p class="sub">Les matchs des 5 grands championnats où l'écart de classement est d'au moins 5 places.</p>
+  
+  <div id="coupon-liste"></div>
+  <div id="coupon-vide" class="vide" style="display:none">Aucun match favori trouvé pour aujourd'hui selon les critères.</div>
+</div>
+
+<script>
+async function chargerCoupon() {
+  try {
+    const [resData, resClass] = await Promise.all([
+      fetch('data.json?t=' + Date.now()), 
+      fetch('classement.json?t=' + Date.now())
+    ]);
+    const data = await resData.json();
+    const classement = await resClass.json();
+    
+    const matchsAujourdhui = data.matchs || [];
+    const ligues = classement.ligues || [];
+    
+    // Créer un dictionnaire de correspondance : nom de ligue => { nom d'équipe => rang }
+    const rangs = {};
+    ligues.forEach(l => {
+      const code = l.code; // ex: E0, SP1...
+      rangs[code] = {};
+      l.clubs.forEach(c => {
+        // On normalise un peu le nom pour la comparaison
+        const nomPropre = c.club.toLowerCase().replace(/[^a-z0-9]/g, '');
+        rangs[code][nomPropre] = c.rang;
+      });
+    });
+
+    const favoris = [];
+    
+    matchsAujourdhui.forEach(m => {
+      // On ne garde que les 5 grands championnats
+      const ligueCode = { "England": "E0", "Spain": "SP1", "Italy": "I1", "Germany": "D1", "France": "F1" }[m.pays];
+      if (!ligueCode) return;
+      
+      // Trouver les rangs
+      const nom1 = m.equipe1.toLowerCase().replace(/[^a-z0-9]/g, '');
+      const nom2 = m.equipe2.toLowerCase().replace(/[^a-z0-9]/g, '');
+      
+      let rang1 = rangs[ligueCode][nom1];
+      let rang2 = rangs[ligueCode][nom2];
+      
+      // Si on ne trouve pas exactement, on cherche une correspondance partielle
+      if (rang1 === undefined) {
+        const key = Object.keys(rangs[ligueCode]).find(k => k.includes(nom1) || nom1.includes(k));
+        if (key) rang1 = rangs[ligueCode][key];
+      }
+      if (rang2 === undefined) {
+        const key = Object.keys(rangs[ligueCode]).find(k => k.includes(nom2) || nom2.includes(k));
+        if (key) rang2 = rangs[ligueCode][key];
+      }
+      
+      if (!rang1 || !rang2) return; // On passe si on ne trouve pas les rangs
+      
+      const ecart = Math.abs(rang1 - rang2);
+      if (ecart >= 5) {
+        // C'est un match avec un gros écart
+        const favori = rang1 < rang2 ? m.equipe1 : m.equipe2;
+        const outsider = rang1 < rang2 ? m.equipe2 : m.equipe1;
+        const rangFav = Math.min(rang1, rang2);
+        const rangOut = Math.max(rang1, rang2);
+        const coteFav = rang1 < rang2 ? m.cotes_1x2["1"] : m.cotes_1x2["2"];
+        
+        // On ajoute une condition sur la cote (ex: < 1.60) pour être sûr que le favori est réel
+        if (coteFav && coteFav <= 1.60) {
+           favoris.push({
+             match: m,
+             favori, outsider,
+             rangFav, rangOut,
+             ecart,
+             cote: coteFav
+           });
+        }
+      }
+    });
+    
+    const liste = document.getElementById('coupon-liste');
+    const vide = document.getElementById('coupon-vide');
+    
+    if (favoris.length === 0) {
+      vide.style.display = 'block';
+      return;
+    }
+    
+    favoris.sort((a, b) => b.ecart - a.ecart); // Trier par plus grand écart
+    
+    favoris.forEach(f => {
+      const div = document.createElement('div');
+      div.className = 'coupon-card';
+      div.innerHTML = `
+        <div class="match-teams">
+          <span>${f.match.equipe1}</span>
+          <span class="vs">VS</span>
+          <span>${f.match.equipe2}</span>
+        </div>
+        <div class="rank-info">
+          🏆 ${f.favori} (${f.rangFav}e) vs ${f.outsider} (${f.rangOut}e) · Écart : ${f.ecart} places
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:13px; color:var(--muted)">${f.match.ligue}</span>
+          <span class="odd-badge">Cote : ${f.cote.toFixed(2)}</span>
+        </div>
+        <div style="margin-top:10px; font-size:12px; color:var(--muted); text-align:center">
+          💡 Pronostic : Victoire ${f.favori}
+        </div>
+      `;
+      liste.appendChild(div);
+    });
+    
+  } catch (e) {
+    console.error(e);
+    document.getElementById('coupon-vide').style.display = 'block';
+    document.getElementById('coupon-vide').textContent = "Erreur de chargement des données.";
+  }
+}
+chargerCoupon();
+</script>
+<script src="auth.js"></script>
+<script src="acces.js"></script>
+<script src="notifs.js"></script>
+<script src="bandeau.js" defer></script>
+</body>
+</html>
