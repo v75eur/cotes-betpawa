@@ -17,51 +17,9 @@ from defil import defiler
 
 FUSEAU = ZoneInfo("Africa/Porto-Novo")
 
-JS_LIVE = r"""() => {
-  const results = [];
-  const seen = new Set();
-  document.querySelectorAll('div').forEach(div => {
-    const text = div.innerText || '';
-    if ((text.match(/Football \//g) || []).length !== 1) return;
-    const lines = text.split('\n').map(l => l.replace('🔥','').trim()).filter(Boolean);
-    if (lines.length < 6 || lines.length > 25) return;
-    
-    // On cherche le temps (ex: 1H | 3' ou 2H | 71')
-    const tempsMatch = lines[0].match(/(\d+[H]?\s*\|\s*\d+\+?\d*')/);
-    if (!tempsMatch) return;
-    
-    const ligue = lines[3].replace('Football / ', '');
-    const d = text.match(/(\d{2}\/\d{2})/);
-    
-    // On ne garde que les matchs des 7 competitions
-    const LIGUES_CIBLES = ["Premier League", "Liga", "Serie A", "Bundesliga", "Ligue 1", "Champions League", "Europa League"];
-    const estCible = LIGUES_CIBLES.some(l => ligue.toLowerCase().includes(l.toLowerCase()));
-    if (!estCible) return;
-    
-    const rest = lines.slice(4);
-    const val = (label) => {
-      const i = rest.indexOf(label);
-      return i >= 0 ? rest[i + 1] : '';
-    };
-    
-    const m = {
-      temps: tempsMatch[1],
-      date: d ? d[1] : '',
-      equipe1: lines[1],
-      equipe2: lines[2],
-      ligue: ligue,
-      score: lines[4] || '',
-      c1: val('1'), cX: val('X'), c2: val('2')
-    };
-    const key = m.date + m.equipe1 + m.equipe2;
-    if (!seen.has(key)) { seen.add(key); results.push(m); }
-  });
-  return results;
-}"""
 
 SORTIE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "docs", "data.json")
 URL_1X2 = "https://www.betpawa.bj/events?categoryId=2&marketId=1X2"
-URL_LIVE = "https://www.betpawa.bj/events/live?categoryId=2&marketId=1X2&sorting=competitionPriority_DESC"
 URL_DC = "https://www.betpawa.bj/events?categoryId=2&marketId=Double%20Chance"
 ORDRE = ["England", "Spain", "Italy", "Germany", "France"]
 URL_EUROPE_1X2 = "https://www.betpawa.bj/events?categoryId=2&marketId=1X2&day=all&competitions=12541,12546"
@@ -419,16 +377,6 @@ async def main():
             x12 = await lire(await browser.new_page(), S2.URL, S2.JS, 250)
             dc = await lire(await browser.new_page(), S1.URL, S1.JS, 250)
             
-            # 2. Scraper les matchs en direct (Live)
-            print("=== SCRAPING LIVE ===")
-            live = await lire(await browser.new_page(), URL_LIVE, JS_LIVE, 50)
-            print(f"Matchs Live trouves dans les 7 competitions: {len(live)}")
-            
-            # Sauvegarder le live
-            os.makedirs("docs", exist_ok=True)
-            with open("docs/live.json", "w", encoding="utf-8") as f:
-                json.dump({"maj": datetime.now(FUSEAU).isoformat(timespec="minutes"), "matchs": live}, f, ensure_ascii=False, separators=(",", ":"))
-            print("Fichier docs/live.json cree.")
 
             for u, js, dest in ((URL_EUROPE_1X2, S2.JS, x12), (URL_EUROPE_DC, S1.JS, dc)):
                 try:
