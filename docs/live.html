@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live - Radar BetPawa</title>
+<link rel="stylesheet" href="compte.css">
+<script src="anim.js"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#13a54a">
+<script src="pwa.js" defer></script>
+<style>
+  .live-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 12px; box-shadow: var(--shadow); position: relative; }
+  .live-badge { position: absolute; top: 12px; right: 12px; background: #e53e3e; color: #fff; font-size: 11px; font-weight: bold; padding: 3px 8px; border-radius: 8px; animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+  .live-teams { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 16px; margin-bottom: 4px; }
+  .live-score { font-size: 22px; font-weight: 900; color: var(--accent); margin: 8px 0; text-align: center; }
+  .live-time { font-size: 13px; color: var(--muted); text-align: center; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<div class="top">🔴 Matchs en direct · 🔞 18+</div>
+<div class="wrap">
+  <div class="bar"><nav><a href="index.html">🏠 Accueil</a><a href="matchs.html">⚽ Matchs</a><a href="classement.html">🏆 Classements</a><a href="coupon.html">🎟️ Coupon</a><a href="live.html" class="on">🔴 Live</a></nav></div>
+  
+  <h1>🔴 Matchs en direct</h1>
+  <p class="sub">Suivi en temps réel des matchs des 7 compétitions (5 grands championnats + UCL + UEL).</p>
+  
+  <div id="maj-info" style="font-size:12px; color:var(--muted); margin-bottom:10px"></div>
+  <div id="live-liste"></div>
+  <div id="live-vide" class="vide" style="display:none">Aucun match en direct pour le moment dans les 7 compétitions.</div>
+</div>
+
+<script>
+async function chargerLive() {
+  try {
+    const res = await fetch('live.json?t=' + Date.now());
+    if (!res.ok) throw new Error("Pas de données live");
+    const data = await res.json();
+    
+    const liste = document.getElementById('live-liste');
+    const vide = document.getElementById('live-vide');
+    const info = document.getElementById('maj-info');
+    
+    info.textContent = "Dernière mise à jour : " + (data.maj || "inconnue");
+    liste.innerHTML = "";
+    
+    const matchs = data.matchs || [];
+    if (matchs.length === 0) {
+      vide.style.display = 'block';
+      return;
+    }
+    vide.style.display = 'none';
+    
+    matchs.forEach(m => {
+      const div = document.createElement('div');
+      div.className = 'live-card';
+      div.innerHTML = `
+        <div class="live-badge">🔴 EN DIRECT</div>
+        <div class="live-teams">
+          <span>${m.equipe1}</span>
+          <span style="color:var(--muted); font-size:12px;">VS</span>
+          <span>${m.equipe2}</span>
+        </div>
+        <div class="live-score">${m.score || '0 - 0'}</div>
+        <div class="live-time">⏱️ ${m.temps}</div>
+        <div style="font-size:12px; color:var(--muted); text-align:center; border-top:1px solid var(--line); padding-top:8px; margin-top:8px">
+          ${m.ligue} | Cotes : ${m.c1 || '-'} | ${m.cX || '-'} | ${m.c2 || '-'}
+        </div>
+      `;
+      liste.appendChild(div);
+    });
+  } catch (e) {
+    console.error(e);
+    document.getElementById('live-vide').style.display = 'block';
+  }
+}
+chargerLive();
+setInterval(chargerLive, 30000); // Rafraichir toutes les 30 secondes
+</script>
+<script src="auth.js"></script>
+<script src="acces.js"></script>
+<script src="notifs.js"></script>
+<script src="bandeau.js" defer></script>
+</body>
+</html>
