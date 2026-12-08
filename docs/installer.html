@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installer l'application - Radar BetPawa</title>
+<link rel="stylesheet" href="compte.css">
+<script src="anim.js"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#13a54a">
+<script src="pwa.js" defer></script>
+<style>
+  .install-box { text-align: center; padding: 30px 20px; background: var(--card); border-radius: 16px; border: 1px solid var(--line); box-shadow: var(--shadow); margin-top: 20px; }
+  .install-box h2 { font-size: 22px; margin-bottom: 10px; }
+  .install-box p { color: var(--muted); font-size: 14.5px; margin-bottom: 24px; line-height: 1.5; }
+  .btn-install { display: inline-block; background: var(--accent); color: #04210f; font: 800 18px system-ui; padding: 14px 28px; border-radius: 999px; text-decoration: none; border: none; cursor: pointer; box-shadow: 0 4px 14px rgba(19,165,74,.4); transition: transform 0.1s; }
+  .btn-install:active { transform: scale(0.96); }
+  .instructions { text-align: left; background: var(--card2); padding: 16px; border-radius: 12px; margin-top: 20px; font-size: 14px; display: none; }
+  .instructions ol { margin: 0; padding-left: 20px; }
+  .instructions li { margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<div class="top">📲 Installation · Radar BetPawa</div>
+<div class="wrap">
+  <div class="bar"><nav><a href="index.html">🏠 Accueil</a><a href="matchs.html">⚽ Matchs</a><a href="classement.html">🏆 Classements</a><a href="coupon.html">🎟️ Coupon</a></nav></div>
+  
+  <h1>Installer l'application</h1>
+  <p class="sub">Installe Radar BetPawa sur ton téléphone pour y accéder plus vite, comme une vraie application.</p>
+
+  <div class="install-box">
+    <div style="font-size: 60px; margin-bottom: 10px;">📱</div>
+    <h2>Radar BetPawa</h2>
+    <p>Ajoute l'application à ton écran d'accueil pour un accès rapide, en plein écran et sans barre d'adresse.</p>
+    
+    <button id="btn-install" class="btn-install">📲 Installer maintenant</button>
+    
+    <div id="instructions" class="instructions">
+      <b>💡 Ton navigateur ne propose pas l'installation directe ?</b><br><br>
+      <ol>
+        <li>Ouvre le menu de ton navigateur (les 3 petits points en haut à droite).</li>
+        <li>Cherche et touche <b>« Ajouter à l'écran d'accueil »</b> (ou <i>Installer l'application</i>).</li>
+        <li>Confirme en touchant <b>« Ajouter »</b>.</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<script>
+  let deferredPrompt;
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    // Empêche la bannière automatique de Chrome
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+
+  document.getElementById('btn-install').addEventListener('click', async () => {
+    if (deferredPrompt) {
+      // On a le prompt natif, on l'affiche
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        document.getElementById('btn-install').style.display = 'none';
+      }
+      deferredPrompt = null;
+    } else {
+      // Pas de prompt natif, on affiche les instructions
+      const inst = document.getElementById('instructions');
+      inst.style.display = 'block';
+      document.getElementById('btn-install').textContent = "Voir les instructions ci-dessous";
+    }
+  });
+
+  // Si l'app est déjà installée, on change le texte
+  if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) {
+    document.getElementById('btn-install').style.display = 'none';
+    document.querySelector('.install-box p').textContent = "L'application est déjà installée sur ton appareil !";
+  }
+</script>
+<script src="auth.js"></script>
+<script src="acces.js"></script>
+<script src="notifs.js"></script>
+<script src="bandeau.js" defer></script>
+</body>
+</html>
