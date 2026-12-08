@@ -31,6 +31,14 @@
 
 <script>
 async function chargerCoupon() {
+  let config = { ecart_min: 5, matchs_min: 8, cote_max: 1.60 }; // Valeurs par defaut
+  try {
+    if (window.Radar) {
+      const r = await Radar.rpc("coupon_get");
+      if (r && r.ok && r.data) config = r.data;
+    }
+  } catch(e) { console.log("Config non chargee, valeurs par defaut utilisees."); }
+
   try {
     const [resData, resClass] = await Promise.all([
       fetch('data.json?t=' + Date.now()), 
@@ -44,13 +52,16 @@ async function chargerCoupon() {
     
     // Créer un dictionnaire de correspondance : nom de ligue => { nom d'équipe => rang }
     const rangs = {};
+    const rangsDetails = {};
     ligues.forEach(l => {
       const code = l.code; // ex: E0, SP1...
       rangs[code] = {};
+      rangsDetails[code] = {};
       l.clubs.forEach(c => {
         // On normalise un peu le nom pour la comparaison
         const nomPropre = c.club.toLowerCase().replace(/[^a-z0-9]/g, '');
         rangs[code][nomPropre] = c.rang;
+        rangsDetails[code][nomPropre] = { j: c.j, pts: c.pts }; // On stocke le nombre de matchs
       });
     });
 
@@ -81,7 +92,13 @@ async function chargerCoupon() {
       if (!rang1 || !rang2) return; // On passe si on ne trouve pas les rangs
       
       const ecart = Math.abs(rang1 - rang2);
-      if (ecart >= 5) {
+      const matchsEquipe1 = (rangsDetails[ligueCode] && rangsDetails[ligueCode][nom1]) ? rangsDetails[ligueCode][nom1].j : 0;
+      const matchsEquipe2 = (rangsDetails[ligueCode] && rangsDetails[ligueCode][nom2]) ? rangsDetails[ligueCode][nom2].j : 0;
+      
+      // Verifier que le championnat est assez avance (nombre de matchs joues)
+      if (matchsEquipe1 < config.matchs_min || matchsEquipe2 < config.matchs_min) return;
+
+      if (ecart >= config.ecart_min) {
         // C'est un match avec un gros écart
         const favori = rang1 < rang2 ? m.equipe1 : m.equipe2;
         const outsider = rang1 < rang2 ? m.equipe2 : m.equipe1;
@@ -90,7 +107,7 @@ async function chargerCoupon() {
         const coteFav = rang1 < rang2 ? m.cotes_1x2["1"] : m.cotes_1x2["2"];
         
         // On ajoute une condition sur la cote (ex: < 1.60) pour être sûr que le favori est réel
-        if (coteFav && coteFav <= 1.60) {
+        if (coteFav && coteFav <= config.cote_max) {
            favoris.push({
              match: m,
              favori, outsider,

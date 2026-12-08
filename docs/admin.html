@@ -100,6 +100,18 @@
     </table></div></div>
     <button class="btn sec" id="out" type="button">Se déconnecter</button>
   </section>
+    <div class="box">
+      <h2 style="margin:0 0 6px;font-size:17px">🎟️ Paramètres du Coupon</h2>
+      <p class="sub" style="margin:0 0 6px">Ajustez les critères pour la génération du coupon du jour.</p>
+      <label for="c-ecart">Écart de rang minimum</label>
+      <input id="c-ecart" type="number" min="1" max="20">
+      <label for="c-matchs">Matchs joués minimum (stabilité)</label>
+      <input id="c-matchs" type="number" min="1" max="38">
+      <label for="c-cote">Cote maximum du favori</label>
+      <input id="c-cote" type="number" step="0.01" min="1.01" max="5">
+      <div class="err" id="c-msg" role="alert"></div>
+      <button class="btn" id="c-btn" type="button">Enregistrer les paramètres</button>
+    </div>
   <footer>Les mots de passe sont chiffrés : personne, pas même l'administrateur, ne peut les lire.</footer>
 </div>
 <script src="auth.js"></script>
@@ -390,5 +402,42 @@
 })();
 </script>
 <script src="/anti-doublon.js"></script>
+
+<script>
+(function () {
+  var b = document.getElementById("c-btn"); if (!b) return;
+  var m = document.getElementById("c-msg");
+  
+  async function charger() {
+    var r = await Radar.rpc("coupon_get");
+    if (r && r.ok && r.data) {
+      document.getElementById("c-ecart").value = r.data.ecart_min;
+      document.getElementById("c-matchs").value = r.data.matchs_min;
+      document.getElementById("c-cote").value = r.data.cote_max;
+    }
+  }
+  
+  b.onclick = async function () {
+    var ecart = parseInt(document.getElementById("c-ecart").value) || 5;
+    var matchs = parseInt(document.getElementById("c-matchs").value) || 8;
+    var cote = parseFloat(document.getElementById("c-cote").value) || 1.60;
+    
+    b.disabled = true;
+    var r = await Radar.rpc("coupon_set", { p_ecart: ecart, p_matchs: matchs, p_cote: cote });
+    b.disabled = false;
+    
+    if (r && r.ok && r.data && r.data.ok) {
+      m.textContent = "✅ Paramètres enregistrés.";
+      m.style.color = "var(--accent)";
+    } else {
+      m.textContent = (r && r.data && r.data.erreur) || "Erreur lors de l'enregistrement.";
+      m.style.color = "var(--red)";
+    }
+  };
+  
+  // Charger les valeurs des que l'admin est pret
+  setTimeout(charger, 2000);
+})();
+</script>
 </body>
 </html>
