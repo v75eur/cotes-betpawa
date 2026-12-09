@@ -26,7 +26,7 @@
 <body>
 <div class="top">⚙️ Administration · Radar BetPawa</div>
 <div class="wrap">
-  <div class="bar"><nav><a href="index.html">🏠 Accueil</a><a href="matchs.html">⚽ Matchs</a><a href="admin.html" class="on">⚙️ Admin</a><a href="coupon.html">🎟️ Coupon</a><a href="installer.html" class="clignote">📲 Installer</a></nav></div>
+  <div class="bar"><nav><a href="index.html">🏠 Accueil</a><a href="matchs.html">⚽ Matchs</a><a href="admin.html" class="on">⚙️ Admin</a><a href="installer.html" class="clignote">📲 Installer</a></nav></div>
 
   <section id="verif"><p class="sub" style="margin-top:30px;text-align:center">Vérification…</p></section>
 
@@ -110,11 +110,7 @@
     </table></div></div>
     <button class="btn sec" id="out" type="button">Se déconnecter</button>
   </section>
-    <div class="box">
-      <h2 style="margin:0 0 6px;font-size:17px">🎟️ Paramètres du Coupon</h2>
-      <p class="sub" style="margin:0 0 12px">Configurez les règles pour chaque compétition.</p>
-      <div id="coupon-list"></div>
-    </div>
+    
   <footer>Les mots de passe sont chiffrés : personne, pas même l'administrateur, ne peut les lire.</footer>
 </div>
 <script src="auth.js"></script>
@@ -406,52 +402,6 @@
 </script>
 <script src="/anti-doublon.js"></script>
 
-<script>
-(function () {
-  var list = document.getElementById("coupon-list"); if (!list) return;
 
-  async function charger() {
-    list.innerHTML = "<p>Chargement...</p>";
-    var r = await Radar.rpc("coupon_get_all");
-    if (!r || !r.ok || !Array.isArray(r.data)) { list.innerHTML = "<p>Erreur de chargement.</p>"; return; }
-    
-    list.innerHTML = "";
-    r.data.forEach(c => {
-      var box = document.createElement("div");
-      box.style.cssText = "border:1px solid var(--line); padding:12px; border-radius:10px; margin-bottom:10px; background:var(--card2)";
-      box.innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <b style="font-size:15px">${c.nom}</b>
-          <label style="font-size:13px; cursor:pointer;"><input type="checkbox" id="c-act-${c.code}" ${c.actif ? "checked" : ""}> Actif</label>
-        </div>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:13px;">
-          <label>Écart rang min: <input type="number" id="c-ec-${c.code}" value="${c.ecart_min}" style="width:60px"></label>
-          <label>Matchs min: <input type="number" id="c-ma-${c.code}" value="${c.matchs_min}" style="width:60px"></label>
-          <label>Cote max: <input type="number" step="0.01" id="c-co-${c.code}" value="${c.cote_max}" style="width:60px"></label>
-          <label>Pts min: <input type="number" id="c-pt-${c.code}" value="${c.points_min}" style="width:60px"></label>
-          <label>Forme min: <input type="number" id="c-fo-${c.code}" value="${c.forme_min}" style="width:60px"></label>
-        </div>
-        <button type="button" onclick="sauver('${c.code}')" class="mini" style="margin-top:8px;">Enregistrer</button>
-      `;
-      list.appendChild(box);
-    });
-  }
-
-  window.sauver = async function(code) {
-    var actif = document.getElementById("c-act-" + code).checked;
-    var ecart = parseInt(document.getElementById("c-ec-" + code).value) || 0;
-    var matchs = parseInt(document.getElementById("c-ma-" + code).value) || 0;
-    var cote = parseFloat(document.getElementById("c-co-" + code).value) || 0;
-    var pts = parseInt(document.getElementById("c-pt-" + code).value) || 0;
-    var forme = parseInt(document.getElementById("c-fo-" + code).value) || 0;
-    
-    var r = await Radar.rpc("coupon_set_one", { p_code: code, p_actif: actif, p_ecart: ecart, p_matchs: matchs, p_cote: cote, p_points: pts, p_forme: forme });
-    if (r && r.ok && r.data && r.data.ok) alert("✅ Paramètres enregistrés pour " + code);
-    else alert("Erreur lors de l'enregistrement.");
-  };
-
-  setTimeout(charger, 1500);
-})();
-</script>
 </body>
 </html>
