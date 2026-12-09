@@ -129,11 +129,17 @@ footer b{color:var(--text)}
 <meta name="theme-color" content="#13a54a">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script src="pwa.js" defer></script>
+
+    <style>
+      @keyframes clignote { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
+      a.clignote { animation: clignote 1.5s infinite; background: var(--accent-soft) !important; color: var(--accent) !important; font-weight: 800 !important; }
+    </style>
+    
 </head>
 <body>
 <div class="top">⚽ Cotes issues de <b>betPawa Bénin</b> · 🔞 Réservé aux personnes de 18 ans et plus</div>
 <div class="wrap">
-  <nav class="navt"><a href="index.html#compte">🏠 Accueil</a><a href="matchs.html" class="on">⚽ Matchs</a><a href="classement.html">🏆 Classements</a><a href="coupon.html">🎟️ Coupon</a><a href="installer.html">📲 Installer</a></nav>
+  <nav class="navt"><a href="index.html#compte">🏠 Accueil</a><a href="matchs.html" class="on">⚽ Matchs</a><a href="classement.html">🏆 Classements</a><a href="coupon.html">🎟️ Coupon</a><a href="installer.html" class="clignote">📲 Installer</a></nav>
   <header>
     <div class="brand">
       <div class="logo">⚽</div>
