@@ -49,7 +49,18 @@ async function chargerCoupon() {
         r.data.forEach(c => configs[c.code] = c);
       }
     }
-  } catch(e) { console.log("Config non chargee."); }
+  } catch(e) { 
+    console.warn("Config non chargee, on utilise les valeurs par defaut", e); 
+    configs = {
+      E0: {actif: true, ecart_min: 5, matchs_min: 8, cote_max: 1.60, points_min: 10, forme_min: 3},
+      SP1: {actif: true, ecart_min: 5, matchs_min: 8, cote_max: 1.60, points_min: 10, forme_min: 3},
+      I1: {actif: true, ecart_min: 5, matchs_min: 8, cote_max: 1.60, points_min: 10, forme_min: 3},
+      D1: {actif: true, ecart_min: 5, matchs_min: 8, cote_max: 1.60, points_min: 10, forme_min: 3},
+      F1: {actif: true, ecart_min: 5, matchs_min: 8, cote_max: 1.60, points_min: 10, forme_min: 3},
+      UCL: {actif: true, ecart_min: 0, matchs_min: 0, cote_max: 1.35, points_min: 0, forme_min: 0},
+      UEL: {actif: true, ecart_min: 0, matchs_min: 0, cote_max: 1.35, points_min: 0, forme_min: 0}
+    };
+  }
 
   try {
     const [resData, resClass] = await Promise.all([
@@ -78,6 +89,7 @@ async function chargerCoupon() {
     });
 
     const favoris = [];
+    let matchsAnalyses = 0, matchsRejetes = 0;
     
     matchsAujourdhui.forEach(m => {
       // On inclut les 5 grands championnats + l'Europe
@@ -137,7 +149,8 @@ async function chargerCoupon() {
         if (key) rang2 = rangs[ligueCode][key];
       }
       
-      if (!rang1 || !rang2) return; // On passe si on ne trouve pas les rangs
+      matchsAnalyses++;
+      if (!rang1 || !rang2) { matchsRejetes++; return; } // On passe si on ne trouve pas les rangs
       
       const ecart = Math.abs(rang1 - rang2);
       
@@ -242,8 +255,11 @@ async function chargerCoupon() {
       }
     });
 
+    console.log(`Coupon: ${matchsAnalyses} matchs analyses dans les 7 competitions, ${favoris.length} favoris trouves, ${matchsRejetes} rejetes (rang introuvable)`);
+    
     if (totalAffiche === 0) {
       vide.style.display = 'block';
+      vide.innerHTML = "<h2>😴 Aucun match favori aujourd'hui</h2><p>Les critères sont peut-être trop stricts, ou il n'y a pas de matchs des 7 compétitions aujourd'hui.</p>";
     }
     
   } catch (e) {
