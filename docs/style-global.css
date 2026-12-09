@@ -1,0 +1,84 @@
+
+/* ========================================================
+   RADAR BETPAWA - DESIGN SYSTEM GLOBAL (Mobile First)
+   ======================================================== */
+
+:root {
+  --bg: #f3f6fb; --card: #fff; --card2: #eef2f9; --line: #dde4f0;
+  --text: #14203a; --muted: #5d6b86; --accent: #13a54a; --accent-soft: #dff5e7;
+  --amber: #b7791f; --amber-soft: #fdf1d8; --red: #c53030; --red-soft: #fde4e4;
+  --shadow: 0 1px 2px rgba(20,32,58,.06), 0 6px 18px rgba(20,32,58,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0a1120; --card: #121b2e; --card2: #18243b; --line: #243251;
+    --text: #e9eef9; --muted: #93a3c0; --accent: #2fd267; --accent-soft: #12331f;
+    --amber: #f6b93b; --amber-soft: #3a2d0f; --red: #ff7b7b; --red-soft: #3b1717;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+  }
+}
+
+/* 1. Reset et Base */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-x: hidden; padding-bottom: 100px; }
+
+/* 2. Conteneur principal */
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 12px; width: 100%; }
+
+/* 3. Bannière du haut */
+.top { background: var(--accent); color: #04210f; text-align: center; font-size: 13px; font-weight: 600; padding: 8px 12px; letter-spacing: .2px; }
+
+/* 4. Menu de navigation (ULTRA COMPACT SUR MOBILE) */
+.bar, nav { display: flex; align-items: center; gap: 8px; padding: 12px 0 6px; width: 100%; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+.bar::-webkit-scrollbar, nav::-webkit-scrollbar { display: none; }
+nav a, .bar nav a { flex: none; text-align: center; text-decoration: none; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; font-weight: 700; font-size: 13px; }
+nav a.on, .bar nav a.on { background: var(--accent); border-color: var(--accent); color: #04210f; }
+.gear { flex: none; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); display: grid; place-items: center; text-decoration: none; font-size: 18px; }
+
+/* 5. Titres */
+h1 { margin: 14px 0 4px; font-size: 22px; letter-spacing: -.3px; line-height: 1.2; }
+h2 { font-size: 17px; margin: 18px 0 8px; }
+.sub { margin: 0 0 12px; color: var(--muted); font-size: 13.5px; }
+
+/* 6. Cartes et Boîtes */
+.box, .card, .coupon-card, .st, .about { background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 16px; margin: 0 0 14px; width: 100%; }
+.card { padding: 0; overflow: hidden; }
+
+/* 7. Formulaires (Inputs) */
+label { display: block; font-weight: 700; font-size: 13.5px; margin: 12px 0 4px; }
+input, textarea, select { width: 100%; border: 1px solid var(--line); background: var(--card2); color: var(--text); border-radius: 12px; padding: 11px 12px; font: inherit; font-size: 16px; margin-bottom: 8px; }
+
+/* 8. Boutons */
+.btn { display: block; width: 100%; margin-top: 12px; border: 0; border-radius: 12px; padding: 13px; font: inherit; font-weight: 800; font-size: 16px; background: var(--accent); color: #04210f; cursor: pointer; text-align: center; text-decoration: none; }
+.btn.sec { background: var(--card2); color: var(--text); border: 1px solid var(--line); }
+
+/* 9. Grilles */
+.row2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+
+/* 10. Tableaux (Scrollables) */
+.sc { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 600px; }
+th, td { padding: 9px 8px; text-align: left; border-top: 1px solid var(--line); white-space: nowrap; }
+th { background: var(--card2); color: var(--muted); font-size: 12px; border-top: 0; }
+
+/* 11. Notes et alertes */
+.note { background: var(--amber-soft); border-radius: 12px; padding: 10px 12px; font-size: 13px; margin-top: 12px; }
+.err { display: none; margin-top: 12px; background: var(--red-soft); color: var(--red); border-radius: 12px; padding: 10px 12px; font-size: 14px; font-weight: 600; }
+.err.on { display: block; }
+
+/* 12. Footer */
+footer { padding: 18px 0 120px 0; color: var(--muted); font-size: 12.5px; text-align: center; }
+
+/* 13. Animations */
+@keyframes clignote { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
+a.clignote { animation: clignote 1.5s infinite; background: var(--accent-soft) !important; color: var(--accent) !important; font-weight: 800 !important; }
+
+/* 14. Mobile Specifique */
+@media (max-width: 600px) {
+  .wrap { padding: 0 10px; }
+  h1 { font-size: 20px; }
+  .cards { grid-template-columns: 1fr; }
+  .row2 { grid-template-columns: 1fr; }
+}
