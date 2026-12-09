@@ -64,7 +64,7 @@ async function chargerCoupon() {
 
   try {
     const [resData, resClass] = await Promise.all([
-      fetch('data.json?t=' + Date.now()), 
+      fetch('data_test.json?t=' + Date.now()), 
       fetch('classement.json?t=' + Date.now())
     ]);
     const data = await resData.json();
