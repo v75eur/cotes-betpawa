@@ -22,6 +22,22 @@
       a.clignote { animation: clignote 1.5s infinite; background: var(--accent-soft) !important; color: var(--accent) !important; font-weight: 800 !important; }
     </style>
     
+
+<style id="anti-zoom-fix">
+  /* Empêche le zoom automatique sur les champs de saisie sur mobile (iOS/Android) */
+  input, textarea, select { font-size: 16px !important; }
+  
+  /* Empêche les sauts de mise en page quand la barre d'adresse ou le clavier apparaît */
+  html, body { overflow-x: hidden; }
+  body { min-height: 100vh; min-height: -webkit-fill-available; }
+  
+  /* Stabilise l'affichage des animations de chargement */
+  .ra-ov { will-change: opacity; }
+  
+  /* Optionnel : adoucit le défilement */
+  * { -webkit-tap-highlight-color: transparent; }
+</style>
+
 </head>
 <body>
 <div class="top">🎟️ Coupon du Jour · 🔞 18+</div>
