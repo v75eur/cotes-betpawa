@@ -47,6 +47,12 @@
   .badge { display: inline-block; min-width: 20px; padding: 0 6px; border-radius: 10px; background: #e53e3e; color: #fff; font-size: 12px; font-weight: 800; text-align: center; margin-left: 4px; }
 </style>
 
+
+<style>
+  /* On cache la cloche flottante */
+  .nt-b { display: none !important; }
+</style>
+
 </head>
 <body>
 <div class="top">💬 Communauté Radar BetPawa · 🔞 Réservé aux personnes de 18 ans et plus</div>
@@ -60,7 +66,7 @@
     <p class="note">Ici, tout le monde peut lire et écrire. Touche un pseudo pour voir son profil ou lui écrire en privé.</p>
     <div id="com-liste" class="fil" style="flex:1; overflow-y:auto; padding-bottom:80px;"></div>
     <div id="com-vide" class="vide">Aucun message pour l'instant. Sois le premier à écrire !</div>
-    <form id="com-form" class="compo" style="position:fixed; bottom:0; left:0; right:0; background:var(--bg); padding:10px 12px; border-top:1px solid var(--line); z-index:1000; display:flex; gap:8px;"><textarea id="com-texte" style="flex:1;" style="flex:1;" maxlength="500" rows="1" placeholder="Écris un message…"></textarea><button class="env" type="submit">Envoyer</button></form>
+    <form id="com-form" class="compo" style="position:fixed; bottom:0; left:0; right:0; background:var(--bg); padding:10px 60px 10px 12px; border-top:1px solid var(--line); z-index:1000; display:flex; gap:8px;"><textarea id="com-texte" style="flex:1;" style="flex:1;" maxlength="500" rows="1" placeholder="Écris un message…"></textarea><button class="env" type="submit" style="flex:none; white-space:nowrap;">Envoyer</button></form>
     <div id="com-err" class="err"></div>
   </section>
 
@@ -75,14 +81,14 @@
       <form id="nv-form" class="bloc">
         <input id="nv-pseudo" type="text" placeholder="Pseudo du destinataire" autocapitalize="none" autocomplete="off" maxlength="20">
         <textarea id="nv-texte" maxlength="500" rows="3" placeholder="Ton message…"></textarea>
-        <button class="env" type="submit">Envoyer</button>
+        <button class="env" type="submit" style="flex:none; white-space:nowrap;">Envoyer</button>
         <div id="nv-err" class="err"></div>
       </form>
     </div>
     <div id="v-fil" style="display:none">
       <div class="entete-fil"><button type="button" class="retour" id="r-fil">← Retour</button><b id="fil-titre"></b></div>
       <div id="fil" class="fil" style="flex:1; overflow-y:auto; padding-bottom:80px;"></div>
-      <form id="fil-form" class="compo" style="position:fixed; bottom:0; left:0; right:0; background:var(--bg); padding:10px 12px; border-top:1px solid var(--line); z-index:1000; display:flex; gap:8px;"><textarea id="fil-texte" style="flex:1;" style="flex:1;" maxlength="500" rows="1" placeholder="Ta réponse…"></textarea><button class="env" type="submit">Envoyer</button></form>
+      <form id="fil-form" class="compo" style="position:fixed; bottom:0; left:0; right:0; background:var(--bg); padding:10px 60px 10px 12px; border-top:1px solid var(--line); z-index:1000; display:flex; gap:8px;"><textarea id="fil-texte" style="flex:1;" style="flex:1;" maxlength="500" rows="1" placeholder="Ta réponse…"></textarea><button class="env" type="submit" style="flex:none; white-space:nowrap;">Envoyer</button></form>
       <div id="fil-err" class="err"></div>
     </div>
   </section>
