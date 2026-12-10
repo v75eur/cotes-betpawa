@@ -50,7 +50,7 @@
 </head>
 <body>
 <div class="top">💬 Communauté Radar BetPawa · 🔞 Réservé aux personnes de 18 ans et plus</div>
-<div class="wrap">
+<div class="wrap" style="display:flex; flex-direction:column; min-height:100vh;">
   <nav class="navt"><a href="index.html#compte">🏠 Accueil</a><a href="matchs.html">⚽ Matchs</a><a href="classement.html">🏆 Classements</a><a href="communaute.html">💬 Communauté</a></nav>
   <h1>💬 Communauté</h1>
   <p class="sub">Parle foot (et le reste) avec les autres membres. Les messages disparaissent après 48 h.</p>
@@ -58,16 +58,16 @@
 
   <section id="p-com">
     <p class="note">Ici, tout le monde peut lire et écrire. Touche un pseudo pour voir son profil ou lui écrire en privé.</p>
-    <div id="com-liste" class="fil"></div>
+    <div id="com-liste" class="fil" style="flex:1; overflow-y:auto; padding-bottom:80px;"></div>
     <div id="com-vide" class="vide">Aucun message pour l'instant. Sois le premier à écrire !</div>
-    <form id="com-form" class="compo"><textarea id="com-texte" maxlength="500" rows="1" placeholder="Écris un message…"></textarea><button class="env" type="submit">Envoyer</button></form>
+    <form id="com-form" class="compo" style="position:fixed; bottom:0; left:0; right:0; background:var(--bg); padding:10px 12px; border-top:1px solid var(--line); z-index:1000; display:flex; gap:8px;"><textarea id="com-texte" style="flex:1;" maxlength="500" rows="1" placeholder="Écris un message…"></textarea><button class="env" type="submit">Envoyer</button></form>
     <div id="com-err" class="err"></div>
   </section>
 
   <section id="p-msg" style="display:none">
     <div id="v-liste">
       <div class="actions"><button type="button" class="btn" id="b-nouveau">✏️ Nouveau message</button><button type="button" class="btn alt" id="b-profil">🔗 Mon profil</button></div>
-      <div id="conv-liste"></div>
+      <div id="conv-liste" style="flex:1; overflow-y:auto; padding-bottom:80px;"></div>
       <div id="conv-vide" class="vide">Aucune conversation. Touche « Nouveau message », ou un pseudo dans la Communauté.</div>
     </div>
     <div id="v-nouveau" style="display:none">
@@ -81,8 +81,8 @@
     </div>
     <div id="v-fil" style="display:none">
       <div class="entete-fil"><button type="button" class="retour" id="r-fil">← Retour</button><b id="fil-titre"></b></div>
-      <div id="fil" class="fil"></div>
-      <form id="fil-form" class="compo"><textarea id="fil-texte" maxlength="500" rows="1" placeholder="Ta réponse…"></textarea><button class="env" type="submit">Envoyer</button></form>
+      <div id="fil" class="fil" style="flex:1; overflow-y:auto; padding-bottom:80px;"></div>
+      <form id="fil-form" class="compo" style="position:fixed; bottom:0; left:0; right:0; background:var(--bg); padding:10px 12px; border-top:1px solid var(--line); z-index:1000; display:flex; gap:8px;"><textarea id="fil-texte" style="flex:1;" maxlength="500" rows="1" placeholder="Ta réponse…"></textarea><button class="env" type="submit">Envoyer</button></form>
       <div id="fil-err" class="err"></div>
     </div>
   </section>
