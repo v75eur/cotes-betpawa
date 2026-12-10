@@ -106,3 +106,29 @@
   }
 
 })();
+
+  /* communaute : bouton 💬 (pastille = messages prives non lus) */
+  (function () {
+    if (/communaute\.html$/.test(location.pathname)) return;
+    function poser() {
+      if (!window.Radar || !Radar.connecte() || !document.body || document.getElementById("com-btn")) return;
+      var a = document.createElement("a");
+      a.id = "com-btn"; a.href = "communaute.html"; a.setAttribute("aria-label", "Communauté");
+      a.style.cssText = "position:fixed;left:14px;bottom:76px;z-index:9000;width:52px;height:52px;border-radius:50%;background:#1d2c4d;color:#fff;border:2px solid #13a54a;display:flex;align-items:center;justify-content:center;font-size:24px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.35)";
+      a.textContent = "💬";
+      var n = document.createElement("span");
+      n.style.cssText = "position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:#e53e3e;color:#fff;font:800 12px system-ui,sans-serif;display:none;align-items:center;justify-content:center;padding:0 5px;box-sizing:border-box";
+      a.appendChild(n);
+      document.body.appendChild(a);
+      function maj() {
+        Radar.rpc("msg_non_lus").then(function (r) {
+          var k = r && r.ok ? Number(r.data) || 0 : 0;
+          n.textContent = k > 99 ? "99+" : String(k);
+          n.style.display = k > 0 ? "flex" : "none";
+        }).catch(function () {});
+      }
+      maj();
+      document.addEventListener("visibilitychange", function () { if (!document.hidden) maj(); });
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", poser); else poser();
+  })();
