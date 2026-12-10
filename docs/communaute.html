@@ -53,6 +53,42 @@
   .nt-b { display: none !important; }
 </style>
 
+
+<style>
+  @keyframes rebond {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+  }
+  @keyframes rotation {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .btn-ballon {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 0;
+    background: var(--accent);
+    color: #04210f;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(19,165,74,.3);
+    transition: all 0.2s;
+  }
+  .btn-ballon:active {
+    animation: rebond 0.4s ease, rotation 0.4s linear;
+  }
+  .btn-ballon:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+</style>
+
 </head>
 <body>
 <div class="top">💬 Communauté Radar BetPawa · 🔞 Réservé aux personnes de 18 ans et plus</div>
