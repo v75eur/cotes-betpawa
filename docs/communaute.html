@@ -4,49 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Communauté - Radar BetPawa</title>
-<style>
-:root{--bg:#f3f6fb;--card:#fff;--card2:#eef2f9;--line:#dde4f0;--text:#14203a;--muted:#5d6b86;--accent:#13a54a;--accent-soft:#dff5e7;--red:#c53030;--shadow:0 1px 2px rgba(20,32,58,.06),0 6px 18px rgba(20,32,58,.06)}
-@media (prefers-color-scheme:dark){:root{--bg:#0a1120;--card:#121b2e;--card2:#18243b;--line:#243251;--text:#e9eef9;--muted:#93a3c0;--accent:#2fd267;--accent-soft:#12331f;--red:#ff7b7b;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3)}}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.top{background:var(--accent);color:#04210f;text-align:center;font-size:13px;font-weight:600;padding:8px 12px}
-.wrap{max-width:760px;margin:0 auto;padding:0 16px 100px}
-.navt{display:flex;gap:8px;padding:14px 0 0}.navt a{flex:1;text-align:center;text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 12px;font-weight:700;font-size:14px}
-h1{margin:16px 0 2px;font-size:24px;letter-spacing:-.3px}
-.sub{margin:0 0 10px;color:var(--muted);font-size:13.5px}
-.tabs2{display:flex;gap:8px;margin:10px 0 12px}
-.tabs2 button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:10px 12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
-.tabs2 button.on{background:var(--accent);border-color:var(--accent);color:#04210f}
-.badge{display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;background:#e53e3e;color:#fff;font-size:12px;font-weight:800;text-align:center;margin-left:4px}
-.note{margin:0 0 10px;color:var(--muted);font-size:13px}
-.fil{display:flex;flex-direction:column;gap:8px}
-.bulle{max-width:84%;align-self:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:8px 12px;box-shadow:var(--shadow)}
-.bulle.moi{align-self:flex-end;background:var(--accent-soft);border-radius:14px 14px 4px 14px}
-.bulle .pseudo{display:block;border:0;background:none;padding:0;margin:0 0 2px;color:var(--accent);font:800 13px system-ui,sans-serif;cursor:pointer}
-.bulle .txt{white-space:pre-wrap;word-break:break-word}
-.bulle .pied{margin-top:2px;color:var(--muted);font-size:11.5px;text-align:right}
-.bulle .sup{border:0;background:none;margin-left:8px;cursor:pointer;font-size:13px}
-.vide{text-align:center;color:var(--muted);padding:34px 12px;background:var(--card);border:1px dashed var(--line);border-radius:14px}
-.compo{position:sticky;bottom:84px;display:flex;gap:8px;align-items:flex-end;background:var(--bg);padding:10px 0 4px;margin-top:10px;z-index:5}
-.compo textarea,.bloc textarea,.bloc input{flex:1;min-width:0;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:14px;padding:10px 12px;font:inherit;font-size:16px;resize:none}
-.env,.btn{border:0;border-radius:14px;background:var(--accent);color:#04210f;font:800 15px system-ui,sans-serif;padding:11px 16px;cursor:pointer}
-.env:disabled{opacity:.5}
-.btn.alt{background:var(--card);color:var(--text);border:1px solid var(--line)}
-.err{color:var(--red);font-size:13px;min-height:18px;margin-top:4px}
-.actions{display:flex;gap:8px;margin-bottom:12px}.actions .btn{flex:1}
-.conv{display:flex;width:100%;justify-content:space-between;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:14px;padding:11px 14px;margin-bottom:8px;font:inherit;cursor:pointer}
-.conv b{display:block}.conv small{display:block;color:var(--muted);max-width:60vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.conv .d{color:var(--muted);font-size:11.5px;text-align:right;flex:none}
-.retour{border:0;background:none;color:var(--accent);font:800 15px system-ui,sans-serif;padding:6px 0;cursor:pointer}
-.entete-fil{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-.bloc{display:flex;flex-direction:column;gap:10px}
-.fond{position:fixed;left:0;right:0;top:0;bottom:0;z-index:9800;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
-.carte{width:100%;max-width:520px;background:var(--card);border-radius:18px 18px 0 0;padding:18px 16px 24px;box-shadow:0 -8px 30px rgba(0,0,0,.4)}
-.carte h2{margin:0 0 4px;font-size:20px}.carte p{margin:0 0 12px;color:var(--muted);font-size:13.5px}
-.carte .btn{display:block;width:100%;margin-top:8px;text-align:center;text-decoration:none}
-#toast{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);background:#14203a;color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;z-index:9900;display:none}
-</style>
+
 <script src="anim.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#13a54a">
@@ -62,6 +20,30 @@ h1{margin:16px 0 2px;font-size:24px;letter-spacing:-.3px}
 
 
 <link rel="stylesheet" href="style-global.css">
+
+<style>
+  .fil { display: flex; flex-direction: column; gap: 8px; }
+  .bulle { max-width: 84%; align-self: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: 14px 14px 14px 4px; padding: 8px 12px; box-shadow: var(--shadow); }
+  .bulle.moi { align-self: flex-end; background: var(--accent-soft); border-radius: 14px 14px 4px 14px; }
+  .bulle .pseudo { display: block; border: 0; background: none; padding: 0; margin: 0 0 2px; color: var(--accent); font: 800 13px system-ui, sans-serif; cursor: pointer; }
+  .bulle .txt { white-space: pre-wrap; word-break: break-word; }
+  .bulle .pied { margin-top: 2px; color: var(--muted); font-size: 11.5px; text-align: right; }
+  .bulle .sup { border: 0; background: none; margin-left: 8px; cursor: pointer; font-size: 13px; }
+  .vide { text-align: center; color: var(--muted); padding: 34px 12px; background: var(--card); border: 1px dashed var(--line); border-radius: 14px; }
+  .compo { display: flex; gap: 8px; align-items: flex-end; background: var(--bg); padding: 10px 0 4px; margin-top: 10px; }
+  .compo textarea, .bloc textarea, .bloc input { flex: 1; min-width: 0; border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: 14px; padding: 10px 12px; font: inherit; font-size: 16px; resize: none; }
+  .env, .btn { border: 0; border-radius: 14px; background: var(--accent); color: #04210f; font: 800 15px system-ui, sans-serif; padding: 11px 16px; cursor: pointer; }
+  .tabs2 { display: flex; gap: 8px; margin: 10px 0 12px; }
+  .tabs2 button { flex: 1; border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: 999px; padding: 10px 12px; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; }
+  .tabs2 button.on { background: var(--accent); border-color: var(--accent); color: #04210f; }
+  .conv { display: flex; width: 100%; justify-content: space-between; gap: 10px; align-items: center; text-align: left; border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: 14px; padding: 11px 14px; margin-bottom: 8px; font: inherit; cursor: pointer; }
+  .conv b { display: block; } .conv small { display: block; color: var(--muted); max-width: 60vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .actions { display: flex; gap: 8px; margin-bottom: 12px; } .actions .btn { flex: 1; }
+  .entete-fil { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .bloc { display: flex; flex-direction: column; gap: 10px; }
+  .badge { display: inline-block; min-width: 20px; padding: 0 6px; border-radius: 10px; background: #e53e3e; color: #fff; font-size: 12px; font-weight: 800; text-align: center; margin-left: 4px; }
+</style>
+
 </head>
 <body>
 <div class="top">💬 Communauté Radar BetPawa · 🔞 Réservé aux personnes de 18 ans et plus</div>
