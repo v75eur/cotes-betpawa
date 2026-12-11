@@ -172,34 +172,48 @@ footer b{color:var(--text)}
     <div class="meta" id="meta"></div>
   </header>
   <section class="about">
-    <h2>Comment ça marche ?</h2>
-    <p>Ce site réunit <b>tous les matchs de football proposés par betPawa Bénin</b> (1X2 et double chance, tous les jours, tous les championnats). Un algorithme de calcul automatique transforme les cotes en probabilités et les analyse. Les coupes d'Europe (Ligue des Champions et Europa League) sont aussi suivies, avec les cotes et l'analyse des cotes. Pour les 5 grands championnats (Angleterre, Espagne, Italie, Allemagne, France), un modèle statistique construit sur les résultats réels ajoute une analyse détaillée. Mise à jour automatique toutes les 15 minutes.</p>
+    <h2>📖 Comment fonctionne la répartition de mise ?</h2>
+    <p>La répartition de mise est une technique qui consiste à <b>miser sur deux résultats différents</b> (par exemple, "Barcelone gagne" ET "Match nul") sur <b>deux comptes betPawa différents</b>. Comme ça, si l'un des deux résultats se produit, tu gagnes de l'argent. Si le troisième résultat arrive, tu perds tout.</p>
+    
+    <h3>🎯 Pourquoi utiliser la répartition ?</h3>
+    <p>Parce que cela te permet de <b>maximiser tes chances de gagner</b> sur un match où le favori est très fort. Au lieu de miser tout sur une seule issue, tu "couvres" deux issues possibles.</p>
+    
+    <h3>⚽ Exemple concret : Barcelone vs Getafe</h3>
+    <p>Imaginons que le FC Barcelone joue contre Getafe (une équipe faible). Les cotes sont :</p>
     <ul>
-      <li><b>Ma mise</b> : choisis ton montant en haut de la page. Pour chaque match, le site calcule ce que tu reçois et ce que tu gagnes, et peut répartir ta mise sur 2 comptes.</li>
-      <li><b>Double chance</b> : les cotes betPawa et, quand c'est possible, la probabilité estimée.</li>
-      <li><b>Analyse</b> : probabilités déduites des cotes, lecture du match et, pour les grands championnats, forme, attaque, défense et confrontations.</li>
+      <li><b>Victoire Barcelone (1)</b> : 1.20</li>
+      <li><b>Match nul (X)</b> : 6.00</li>
+      <li><b>Victoire Getafe (2)</b> : 15.00</li>
     </ul>
-    <details class="guide">
-      <summary>📖 Comprendre les cotes (de 1.00 à 3.00)</summary>
-      <div class="body">
-        <div style="overflow-x:auto">
-        <table class="gtab">
-          <tr><th>Cote</th><th>Chance*</th><th>Sens</th><th>Gain net pour 1 000 F</th></tr>
-          <tr><td>1.00 – 1.05</td><td>95 % et plus</td><td>Quasi certain</td><td>0 à 50 F</td></tr>
-          <tr><td>1.05 – 1.10</td><td>91 – 95 %</td><td>Ultra favori</td><td>50 à 100 F</td></tr>
-          <tr><td>1.10 – 1.20</td><td>83 – 91 %</td><td>Très gros favori</td><td>100 à 200 F</td></tr>
-          <tr><td>1.20 – 1.30</td><td>77 – 83 %</td><td>Gros favori</td><td>200 à 300 F</td></tr>
-          <tr><td>1.30 – 1.50</td><td>67 – 77 %</td><td>Net favori</td><td>300 à 500 F</td></tr>
-          <tr><td>1.50 – 1.75</td><td>57 – 67 %</td><td>Favori</td><td>500 à 750 F</td></tr>
-          <tr><td>1.75 – 2.00</td><td>50 – 57 %</td><td>Léger favori</td><td>750 à 1 000 F</td></tr>
-          <tr><td>2.00 – 2.50</td><td>40 – 50 %</td><td>Incertain</td><td>1 000 à 1 500 F</td></tr>
-          <tr><td>2.50 – 3.00</td><td>33 – 40 %</td><td>Outsider</td><td>1 500 à 2 000 F</td></tr>
-        </table>
-        </div>
-        <p class="gnote">*Chance affichée = 1 ÷ cote. Le bookmaker garde une marge (souvent 5 à 10 %), donc la vraie chance est un peu plus faible. Une cote basse ne protège pas : un favori peut perdre. Gain net = mise × (cote − 1).</p>
-      </div>
-    </details>
-    <div class="age">🔞 <b>Réservé aux personnes de 18 ans et plus.</b> Le site est accessible à tous, mais les paris sont interdits aux mineurs. Ce n'est pas un conseil de pari : aucune analyse ne garantit un gain.</div>
+    <p>La probabilité que Barcelone gagne est <b>très forte</b>. Donc, on va miser sur <b>"Barcelone gagne" (1)</b> et sur <b>"Match nul" (X)</b>. Si Barcelone gagne ou fait match nul, on gagne. Si Getafe gagne (très improbable), on perd.</p>
+    
+    <h3>💰 Comment calculer la répartition ?</h3>
+    <p>Le site fait le calcul pour toi. Tu dois juste :</p>
+    <ul>
+      <li>Saisir les <b>3 cotes</b> que tu vois sur betPawa (1, X, 2).</li>
+      <li>Saisir le <b>montant total</b> que tu veux miser (par exemple 1 000 F).</li>
+      <li>Le site te dit <b>combien mettre sur chaque compte</b>.</li>
+    </ul>
+    <div class="exemple" style="background: var(--card2); border-radius: 12px; padding: 12px; margin-top: 10px; border-left: 4px solid var(--accent);">
+      <b>💡 Exemple :</b><br>
+      Tu saisis les cotes 1.20 (1), 6.00 (X), 15.00 (2) et une mise de 1 000 F.<br>
+      Le site calcule qu'il faut mettre <b>850 F sur le compte 1</b> (Barcelone gagne) et <b>150 F sur le compte 2</b> (Match nul).<br><br>
+      <b>Résultat :</b><br>
+      • Si Barcelone gagne : le compte 1 reçoit 850 × 1.20 = <b>1 020 F</b> (gain de +20 F).<br>
+      • Si match nul : le compte 2 reçoit 150 × 6.00 = <b>900 F</b> (perte de -100 F).<br>
+      • Si Getafe gagne : tu perds <b>1 000 F</b>.
+    </div>
+    
+    <h3>📝 Étapes à suivre</h3>
+    <ol style="margin: 0; padding-left: 20px; font-size: 14px; color: var(--muted);">
+      <li>Créer deux comptes betPawa différents.</li>
+      <li>Saisir les 3 cotes (1, X, 2) sur le site.</li>
+      <li>Le site calcule combien miser sur chaque compte.</li>
+      <li>Placer les paris sur betPawa (un sur chaque compte).</li>
+      <li>Regarder le match et récupérer l'argent.</li>
+    </ol>
+    
+    <div class="age" style="margin-top: 16px;">⚠️ <b>Attention :</b> si tu te trompes de montant ou de résultat, tu peux perdre de l'argent. Vérifie toujours avant de valider sur betPawa. Les cotes peuvent changer à tout moment.</div>
   </section>
   <div class="stake">
     <div class="srow">
