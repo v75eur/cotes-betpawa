@@ -28,6 +28,9 @@ jobs:
 
       - name: Mise a jour des donnees
         run: python refresh.py
+        
+      - name: Mise a jour du mercato
+        run: python mercato.py
 
       - name: Classements
         env:
