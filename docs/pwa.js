@@ -1,134 +1,146 @@
-/* Radar BetPawa - installation comme application (Android) */
-(function () {
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
+/* Radar BetPawa - Installation + Mise à jour forcée (PWA) */
 
-  /* mise a jour : compare la version du site a celle deja appliquee sur cet appareil */
+(function () {
+  // 1. Enregistrer le Service Worker
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  }
+
+  // 2. Gérer la mise à jour
   var verEnCours = false;
-  function appliquerMaj(d, b) {
-    var ok = b.querySelector("#maj-ok");
-    ok.textContent = "Mise à jour…"; ok.disabled = true;
-    var t = [];
-    if (window.caches && caches.keys) t.push(caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }));
-    (d.fichiers || []).concat([location.pathname]).forEach(function (f) { t.push(fetch(f, { cache: "reload" }).catch(function () {})); });
-    if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) t.push(navigator.serviceWorker.getRegistration().then(function (r) { return r && r.update(); }).catch(function () {}));
-    Promise.all(t).catch(function () {}).then(function () {
-      try { localStorage.setItem("radar_ver", d.v); } catch (e) {}
-      location.reload();
-    });
+  var derniereVersion = null;
+
+  // Fonction pour afficher l'écran de mise à jour avec le ballon
+  function afficherEcranMiseAJour() {
+    if (document.getElementById("maj-overlay")) return;
+
+    var overlay = document.createElement("div");
+    overlay.id = "maj-overlay";
+    overlay.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(10,17,32,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font:16px system-ui,sans-serif;";
+
+    // CSS pour le ballon qui tourne
+    var style = document.createElement("style");
+    style.textContent = `
+      @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+      @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+      .ball-spin { font-size: 60px; display: inline-block; animation: spin 1.5s linear infinite, bounce 0.8s ease-in-out infinite; }
+      .maj-texte { margin-top: 20px; font-size: 18px; font-weight: bold; color: #13a54a; }
+      .maj-pourcent { margin-top: 10px; font-size: 28px; font-weight: 900; }
+      .maj-bar-container { width: 80%; max-width: 300px; height: 8px; background: rgba(255,255,255,.2); border-radius: 4px; margin-top: 15px; overflow: hidden; }
+      .maj-bar { height: 100%; background: #13a54a; width: 0%; transition: width 0.3s; }
+    `;
+    document.head.appendChild(style);
+
+    overlay.innerHTML = `
+      <div class="ball-spin">⚽</div>
+      <div class="maj-texte">Mise à jour en cours...</div>
+      <div class="maj-pourcent" id="maj-pourcent">0%</div>
+      <div class="maj-bar-container"><div class="maj-bar" id="maj-bar"></div></div>
+    `;
+    document.body.appendChild(overlay);
   }
-  function banniereMaj(d) {
-    if (document.getElementById("maj-bar") || !document.body) return;
-    var b = document.createElement("div");
-    b.id = "maj-bar";
-    b.style.cssText = "position:fixed;left:12px;right:12px;bottom:14px;z-index:9600;background:#13a54a;color:#04210f;border-radius:14px;padding:11px 12px;display:flex;gap:10px;align-items:center;font:700 14px system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";
-    b.innerHTML = '<span style="flex:1">🔄 Nouvelle version disponible</span><button type="button" id="maj-ok" style="border:0;border-radius:10px;background:#04210f;color:#fff;font:800 14px system-ui;padding:8px 12px">Mettre à jour</button><button type="button" id="maj-x" aria-label="Plus tard" style="border:0;background:none;color:#04210f;font-size:20px">✕</button>';
-    document.body.appendChild(b);
-    b.querySelector("#maj-x").onclick = function () { b.remove(); };
-    b.querySelector("#maj-ok").onclick = function () { appliquerMaj(d, b); };
+
+  // Fonction pour mettre à jour le pourcentage
+  function updatePourcent(p) {
+    var pct = document.getElementById("maj-pourcent");
+    var bar = document.getElementById("maj-bar");
+    if (pct && bar) {
+      pct.textContent = p + "%";
+      bar.style.width = p + "%";
+    }
   }
-  function verifier() {
+
+  // Fonction pour forcer la mise à jour (vide le cache et recharge)
+  async function forcerMiseAJour() {
     if (verEnCours) return;
     verEnCours = true;
-    fetch("version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-      verEnCours = false;
-      if (!d || !d.v) return;
-      var cur = null;
-      try { cur = localStorage.getItem("radar_ver"); } catch (e) {}
-      if (!cur) { try { localStorage.setItem("radar_ver", d.v); } catch (e) {} return; }
-      if (cur !== d.v) banniereMaj(d);
-    }).catch(function () { verEnCours = false; });
-  }
-  verifier();
-  setInterval(verifier, 5 * 60 * 1000);
-  document.addEventListener("visibilitychange", function () { if (!document.hidden) verifier(); });
+    afficherEcranMiseAJour();
 
-  /* inviter : bouton de partage du lien du site (sur toutes les pages) */
-  (function () {
-    var lien = new URL("./", location.href).href;
-    var txt = "⚽ Radar BetPawa : les cotes betPawa Bénin, le calcul de ta mise et des analyses automatiques. Inscris-toi gratuitement (réservé aux 18 ans et plus) :";
-    var enc = encodeURIComponent;
-    var CH = [
-      ["WhatsApp", "https://wa.me/?text=" + enc(txt + " " + lien)],
-      ["Facebook", "https://www.facebook.com/sharer/sharer.php?u=" + enc(lien)],
-      ["Telegram", "https://t.me/share/url?url=" + enc(lien) + "&text=" + enc(txt)],
-      ["X (Twitter)", "https://twitter.com/intent/tweet?text=" + enc(txt) + "&url=" + enc(lien)],
-      ["SMS", "sms:?&body=" + enc(txt + " " + lien)]
-    ];
-    var STYLE = "display:block;box-sizing:border-box;text-align:center;border:0;border-radius:12px;background:#1d2c4d;color:#fff;text-decoration:none;font:700 14px system-ui,sans-serif;padding:13px 8px";
-    function copier(btn) {
-      function fait() { btn.textContent = "✅ Lien copié"; setTimeout(function () { btn.textContent = "📋 Copier le lien"; }, 2000); }
-      function repli() {
-        var t = document.createElement("textarea");
-        t.value = lien; t.style.cssText = "position:fixed;opacity:0";
-        document.body.appendChild(t); t.select();
-        try { document.execCommand("copy"); fait(); } catch (e) {}
-        t.remove();
+    var etapes = [10, 25, 45, 65, 80, 95, 100];
+    for (var i = 0; i < etapes.length; i++) {
+      await new Promise(function (r) { setTimeout(r, 300); });
+      updatePourcent(etapes[i]);
+    }
+
+    // On vide tous les caches
+    try {
+      if (window.caches && caches.keys) {
+        var keys = await caches.keys();
+        await Promise.all(keys.map(function (k) { return caches.delete(k); }));
       }
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(lien).then(fait).catch(repli); else repli();
-    }
-    function ouvrir() {
-      if (document.getElementById("inv-feuille")) return;
-      var fond = document.createElement("div");
-      fond.id = "inv-feuille";
-      fond.style.cssText = "position:fixed;left:0;right:0;top:0;bottom:0;z-index:9700;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center";
-      var f = document.createElement("div");
-      f.style.cssText = "width:100%;max-width:520px;box-sizing:border-box;background:#14203a;color:#fff;border-radius:18px 18px 0 0;padding:16px 16px 22px;font:600 15px system-ui,sans-serif;box-shadow:0 -8px 30px rgba(0,0,0,.4)";
-      f.innerHTML = '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px"><b style="font-size:17px">📤 Inviter un ami</b><button type="button" id="inv-x" aria-label="Fermer" style="border:0;background:none;color:#fff;font-size:22px">✕</button></div><p style="margin:0 0 12px;color:#b9c4dd;font-weight:500;font-size:13.5px">Partage le lien de Radar BetPawa. Réservé aux personnes de 18 ans et plus.</p>';
-      var g = document.createElement("div");
-      g.style.cssText = "display:grid;grid-template-columns:1fr 1fr;gap:10px";
-      CH.forEach(function (c) {
-        var a = document.createElement("a");
-        a.href = c[1]; a.target = "_blank"; a.rel = "noopener"; a.style.cssText = STYLE; a.textContent = c[0];
-        a.onclick = function () { setTimeout(fermer, 300); };
-        g.appendChild(a);
-      });
-      var cp = document.createElement("button");
-      cp.type = "button"; cp.style.cssText = STYLE + ";background:#13a54a;color:#04210f"; cp.textContent = "📋 Copier le lien";
-      cp.onclick = function () { copier(cp); };
-      g.appendChild(cp);
-      if (navigator.share) {
-        var pl = document.createElement("button");
-        pl.type = "button"; pl.style.cssText = STYLE; pl.textContent = "➕ Autres applis";
-        pl.onclick = function () { navigator.share({ title: "Radar BetPawa", text: txt, url: lien }).catch(function () {}); };
-        g.appendChild(pl);
+    } catch (e) {}
+
+    // On force le Service Worker à se mettre à jour
+    try {
+      if (navigator.serviceWorker) {
+        var reg = await navigator.serviceWorker.getRegistration();
+        if (reg) await reg.update();
       }
-      f.appendChild(g);
-      fond.appendChild(f);
-      document.body.appendChild(fond);
-      function fermer() { fond.remove(); }
-      fond.onclick = function (e) { if (e.target === fond) fermer(); };
-      f.querySelector("#inv-x").onclick = fermer;
-    }
-    
-    }
-    
-    
+    } catch (e) {}
+
+    // On recharge la page en ignorant le cache
+    setTimeout(function () {
+      location.reload(true);
+    }, 800);
   }
 
+  // Vérifier les mises à jour toutes les 5 minutes
+  function verifierVersion() {
+    if (verEnCours) return;
+    fetch("version.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !d.v) return;
+        var derniere = localStorage.getItem("radar_ver");
+        if (!derniere) {
+          localStorage.setItem("radar_ver", d.v);
+          return;
+        }
+        if (derniere !== d.v) {
+          // Nouvelle version détectée !
+          derniereVersion = d;
+          afficherBoutonMiseAJour();
+        }
+      })
+      .catch(function () {});
+  }
+
+  // Afficher le bouton clignotant
+  function afficherBoutonMiseAJour() {
+    if (document.getElementById("btn-maj")) return;
+
+    var style = document.createElement("style");
+    style.textContent = `
+      @keyframes clignote-rouge { 0% { opacity: 1; background: #e53e3e; } 50% { opacity: 0.6; background: #c53030; } 100% { opacity: 1; background: #e53e3e; } }
+      #btn-maj { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 99999; border: 0; border-radius: 999px; padding: 12px 24px; font: 800 15px system-ui, sans-serif; color: #fff; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,.4); animation: clignote-rouge 1.5s infinite; display: flex; align-items: center; gap: 8px; }
+    `;
+    document.head.appendChild(style);
+
+    var btn = document.createElement("button");
+    btn.id = "btn-maj";
+    btn.innerHTML = "⚽ Mettre à jour l'application";
+    btn.onclick = forcerMiseAJour;
+    document.body.appendChild(btn);
+  }
+
+  // Lancer la vérification au démarrage et toutes les 5 minutes
+  setTimeout(verifierVersion, 3000);
+  setInterval(verifierVersion, 5 * 60 * 1000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) verifierVersion(); });
+
+  // 3. Installation PWA
+  var standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  if (standalone) return;
+  try { if (localStorage.getItem("pwa_non") === "1") return; } catch (e) {}
+  var ev = null;
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault(); ev = e;
+    var b = document.createElement("div");
+    b.style.cssText = "position:fixed;left:12px;right:12px;top:12px;z-index:9500;background:#14203a;color:#fff;border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;font:600 14px system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.3)";
+    b.innerHTML = '<span style="flex:1">📲 Installe Radar BetPawa sur ton téléphone</span><button type="button" id="pwa-ok" style="border:0;border-radius:10px;background:#13a54a;color:#04210f;font:800 14px system-ui;padding:8px 12px">Installer</button><button type="button" id="pwa-x" aria-label="Fermer" style="border:0;background:none;color:#fff;font-size:20px">✕</button>';
+    document.body.appendChild(b);
+    b.querySelector("#pwa-ok").onclick = function () { b.remove(); ev.prompt(); };
+    b.querySelector("#pwa-x").onclick = function () { b.remove(); try { localStorage.setItem("pwa_non", "1"); } catch (e) {} };
+  });
+  window.addEventListener("appinstalled", function () { var x = document.getElementById("pwa-ok"); if (x) x.parentNode.remove(); });
 })();
-
-  /* communaute : bouton 💬 (pastille = messages prives non lus) */
-  (function () {
-    if (/communaute\.html$/.test(location.pathname)) return;
-    function poser() {
-      if (!window.Radar || !Radar.connecte() || !document.body || document.getElementById("com-btn")) return;
-      var a = document.createElement("a");
-      a.id = "com-btn"; a.href = "communaute.html"; a.setAttribute("aria-label", "Communauté");
-      a.style.cssText = "position:fixed;left:14px;bottom:76px;z-index:9000;width:52px;height:52px;border-radius:50%;background:#1d2c4d;color:#fff;border:2px solid #13a54a;display:flex;align-items:center;justify-content:center;font-size:24px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.35)";
-      a.textContent = "💬";
-      var n = document.createElement("span");
-      n.style.cssText = "position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:#e53e3e;color:#fff;font:800 12px system-ui,sans-serif;display:none;align-items:center;justify-content:center;padding:0 5px;box-sizing:border-box";
-      a.appendChild(n);
-      document.body.appendChild(a);
-      function maj() {
-        Radar.rpc("msg_non_lus").then(function (r) {
-          var k = r && r.ok ? Number(r.data) || 0 : 0;
-          n.textContent = k > 99 ? "99+" : String(k);
-          n.style.display = k > 0 ? "flex" : "none";
-        }).catch(function () {});
-      }
-      maj();
-      document.addEventListener("visibilitychange", function () { if (!document.hidden) maj(); });
-    }
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", poser); else poser();
-  })();
