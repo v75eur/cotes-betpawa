@@ -401,25 +401,42 @@ window.onerror = function(msg){ var l = document.getElementById("liste"); if (l 
 
   function panelMise(m){
     var p = el("div", "panel");
-    var info = el("p", "note", "Ta mise : " + F(mise) + " F. Si ton pari perd, tu perds " + F(mise) + " F. Les gains sont indicatifs : vérifie sur ton ticket betPawa.");
+    var info = el("p", "note", "Saisis les cotes que tu vois sur betPawa pour ce match. Le calcul se met à jour en temps réel.");
     info.style.marginBottom = "12px";
     p.appendChild(info);
-    var any = false;
-    if (m.cotes_1x2){
-      any = true;
-      p.appendChild(groupe("Résultat du match (1X2)", [
-        ligneParis("1", m.equipe1 + " gagne", m.cotes_1x2["1"]),
-        ligneParis("X", "Match nul", m.cotes_1x2["X"]),
-        ligneParis("2", m.equipe2 + " gagne", m.cotes_1x2["2"])
-      ]));
+    
+    // On crée un conteneur pour la répartition qui sera mis à jour
+    var conteneurRepartition = el("div");
+    p.appendChild(conteneurRepartition);
+    
+    // Fonction de mise à jour de la répartition
+    function majRepartition() {
+      conteneurRepartition.innerHTML = "";
+      var cotes = m._cotesSaisies || { "1": 0, "X": 0, "2": 0 };
+      var cotesValides = (cotes["1"] > 0 && cotes["X"] > 0 && cotes["2"] > 0);
+      
+      if (!cotesValides) {
+        conteneurRepartition.appendChild(el("p", "note", "Saisis les 3 cotes (1, X, 2) pour voir la répartition."));
+        return;
+      }
+      
+      // On crée un faux objet match avec les cotes saisies
+      var mCotes = { 
+        equipe1: m.equipe1, 
+        equipe2: m.equipe2, 
+        cotes_1x2: cotes,
+        double_chance: null
+      };
+      
+      conteneurRepartition.appendChild(repartition(mCotes));
     }
-    if (m.double_chance){
-      any = true;
-      var noms = {"1X": m.equipe1 + " ou nul", "X2": "Nul ou " + m.equipe2, "12": m.equipe1 + " ou " + m.equipe2};
-      p.appendChild(groupe("Double chance", m.double_chance.map(function(d){ return ligneParis(d.pari, noms[d.pari], d.cote); })));
-    }
-    if (!any){ p.appendChild(el("p", "note", "Aucune cote disponible pour ce match.")); return p; }
-    if (m.cotes_1x2) p.appendChild(repartition(m));
+    
+    // On stocke la fonction pour que les champs de saisie puissent l'appeler
+    m._recalculer = majRepartition;
+    
+    // Premier affichage
+    majRepartition();
+    
     return p;
   }
 
@@ -468,22 +485,55 @@ window.onerror = function(msg){ var l = document.getElementById("liste"); if (l 
     t.appendChild(el("span", "vs", "contre"));
     t.appendChild(el("span", null, m.equipe2));
     c.appendChild(t);
-    if (m.cotes_1x2){
-      var o = el("div", "odds");
-      [["1", m.cotes_1x2["1"]], ["X", m.cotes_1x2["X"]], ["2", m.cotes_1x2["2"]]].forEach(function(x){
-        var d = el("div", "odd"); d.appendChild(el("small", null, x[0])); d.appendChild(el("b", null, Number(x[1]).toFixed(2)));
-        o.appendChild(d);
-      });
-      c.appendChild(o);
-    }
-    var makers = [panelDC, panelMise, panelAnalyse];
-    var noms = ["Double chance", "Ma mise", "Analyse"];
-    var built = [null, null, null];
+    // On remplace les cotes fixes par des champs de saisie
+    var o = el("div", "odds");
+    var cotesSaisies = { "1": 0, "X": 0, "2": 0 };
+    
+    // On crée les 3 champs (1, X, 2)
+    [["1", "1"], ["X", "X"], ["2", "2"]].forEach(function(x){
+      var d = el("div", "odd");
+      d.appendChild(el("small", null, x[0]));
+      
+      var input = document.createElement("input");
+      input.type = "number";
+      input.step = "0.01";
+      input.min = "1.01";
+      input.placeholder = "Cote";
+      input.style.width = "60px";
+      input.style.textAlign = "center";
+      input.style.border = "1px solid var(--line)";
+      input.style.borderRadius = "6px";
+      input.style.padding = "4px";
+      input.style.fontSize = "14px";
+      input.style.background = "var(--card)";
+      input.style.color = "var(--text)";
+      
+      input.oninput = function() {
+        cotesSaisies[x[0]] = parseFloat(this.value) || 0;
+        // On déclenche le recalcul de la répartition si l'onglet est ouvert
+        if (m._recalculer) m._recalculer(cotesSaisies);
+      };
+      
+      d.appendChild(input);
+      o.appendChild(d);
+    });
+    c.appendChild(o);
+    
+    // On stocke les cotes saisies pour les autres onglets
+    m._cotesSaisies = cotesSaisies;
+    m._mettreAJour = function(nouvellesCotes) {
+      if (nouvellesCotes) {
+        Object.keys(nouvellesCotes).forEach(function(k) { cotesSaisies[k] = nouvellesCotes[k]; });
+      }
+    };
+    var makers = [panelMise];
+    var noms = ["Ma mise"];
+    var built = [null];
     var tabs = el("div", "tabs"), zone = el("div");
     var boutons = [];
     function montrer(i){
       if (!built[i]) { built[i] = makers[i](m); zone.appendChild(built[i]); }
-      for (var j = 0; j < 3; j++){
+      for (var j = 0; j < 1; j++){
         boutons[j].classList.toggle("on", j === i);
         if (built[j]) built[j].classList.toggle("on", j === i);
       }
