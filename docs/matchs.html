@@ -486,11 +486,39 @@ window.onerror = function(msg){ var l = document.getElementById("liste"); if (l 
       if (!ligueCode) return null;
       var ligue = window.CLASSEMENTS.ligues.find(function(l) { return l.code === ligueCode; });
       if (!ligue) return null;
-      var nomNorm = nom.toLowerCase().replace(/[^a-z0-9]/g, '');
-      return ligue.clubs.find(function(c) {
-        var cNorm = c.club.toLowerCase().replace(/[^a-z0-9]/g, '');
+      
+      // Normalisation : on enleve les accents, les mots inutiles (fc, cf, ac...), et on met en minuscules
+      function nettoyer(n) {
+        var mots = n.toLowerCase().replace(/[^a-z0-9 ]/g, '').split(' ');
+        var inutiles = ['fc', 'cf', 'ac', 'as', 'sc', 'ud', 'cd', 'ca', 'afc', 'rc', 'us', 'ss', 'calcio', 'club', 'de', 'futbol', 'sad'];
+        return mots.filter(function(m) { return m && inutiles.indexOf(m) === -1; }).join('');
+      }
+      
+      var nomNorm = nettoyer(nom);
+      
+      // 1. Correspondance exacte (apres nettoyage)
+      var exact = ligue.clubs.find(function(c) {
+        return nettoyer(c.club) === nomNorm;
+      });
+      if (exact) return exact;
+      
+      // 2. Correspondance partielle (l'un contient l'autre)
+      var partiel = ligue.clubs.find(function(c) {
+        var cNorm = nettoyer(c.club);
         return cNorm.includes(nomNorm) || nomNorm.includes(cNorm);
       });
+      if (partiel) return partiel;
+      
+      // 3. Correspondance floue (premiers mots)
+      var premierMot = nomNorm.slice(0, 3);
+      if (premierMot.length >= 3) {
+        var flou = ligue.clubs.find(function(c) {
+          return nettoyer(c.club).indexOf(premierMot) === 0;
+        });
+        if (flou) return flou;
+      }
+      
+      return null;
     }
     
     var e1 = trouverEquipe(m.equipe1);
