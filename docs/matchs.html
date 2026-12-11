@@ -234,7 +234,13 @@ footer b{color:var(--text)}
   </footer>
 </div>
 <script>
-window.onerror = function(msg){ var l = document.getElementById("liste"); if (l && l.textContent.indexOf("Chargement") >= 0) { l.textContent = "Erreur : " + msg; } };
+// On charge le classement AVANT tout le reste
+  fetch("classement.json?t=" + Date.now())
+    .then(function(r) { return r.json(); })
+    .then(function(d) { window.CLASSEMENTS = d; console.log("Classements chargés:", d.ligues.length, "ligues"); })
+    .catch(function(e) { console.warn("Classements non chargés:", e); });
+  
+  window.onerror = function(msg){ var l = document.getElementById("liste"); if (l && l.textContent.indexOf("Chargement") >= 0) { l.textContent = "Erreur : " + msg; } };
 (function(){
   var data = null, jour = null, ligue = "", q = "", majVue = "";
   var mise = 200, cartes = [], timer = null;
@@ -490,7 +496,7 @@ window.onerror = function(msg){ var l = document.getElementById("liste"); if (l 
       // Normalisation : on enleve les accents, les mots inutiles (fc, cf, ac...), et on met en minuscules
       function nettoyer(n) {
         var mots = n.toLowerCase().replace(/[^a-z0-9 ]/g, '').split(' ');
-        var inutiles = ['fc', 'cf', 'ac', 'as', 'sc', 'ud', 'cd', 'ca', 'afc', 'rc', 'us', 'ss', 'calcio', 'club', 'de', 'futbol', 'sad'];
+        var inutiles = ['fc', 'cf', 'ac', 'as', 'sc', 'ud', 'cd', 'ca', 'afc', 'rc', 'us', 'ss', 'calcio', 'club', 'de', 'futbol', 'sad', 'real', 'athletic', 'atletico', 'sporting'];
         return mots.filter(function(m) { return m && inutiles.indexOf(m) === -1; }).join('');
       }
       
