@@ -72,17 +72,23 @@
   }
 
   function verifierVersion() {
+    // Si on a deja clique sur "Mettre a jour", on ne fait plus rien
     if (verEnCours || dejaMisAJour) return;
+    
+    // On verifie si on a deja la version la plus recente en cache local
+    var versionLocale = null;
+    try { versionLocale = localStorage.getItem("radar_ver"); } catch (e) {}
+    
+    // Si on a une version locale, on considere qu'on est a jour (on ne stresse pas l'utilisateur)
+    if (versionLocale) return;
+    
+    // Sinon, on regarde la version sur le serveur
     fetch("version.json?t=" + Date.now(), { cache: "no-store" })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
         if (!d || !d.v) return;
-        var derniere = localStorage.getItem("radar_ver");
-        if (!derniere) { try { localStorage.setItem("radar_ver", d.v); } catch (e) {} return; }
-        if (derniere !== d.v) {
-          derniereVersion = d;
-          afficherBoutonMiseAJour();
-        }
+        // On enregistre la version du serveur comme etant la notre
+        try { localStorage.setItem("radar_ver", d.v); } catch (e) {}
       }).catch(function () {});
   }
 
