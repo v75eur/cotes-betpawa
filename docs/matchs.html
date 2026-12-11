@@ -488,8 +488,33 @@ footer b{color:var(--text)}
     // On cherche les infos des deux equipes dans le classement
     function trouverEquipe(nom) {
       if (!window.CLASSEMENTS) return null;
-      var ligueCode = { "England": "E0", "Spain": "SP1", "Italy": "I1", "Germany": "D1", "France": "F1" }[m.pays];
-      if (!ligueCode) return null;
+      
+      // On determine le code de la ligue, avec plusieurs possibilites
+      var ligueCode = null;
+      var pays = (m.pays || "").toLowerCase();
+      var ligueNom = (m.ligue || "").toLowerCase();
+      
+      if (pays === "england" || ligueNom.indexOf("premier") >= 0) ligueCode = "E0";
+      else if (pays === "spain" || ligueNom.indexOf("laliga") >= 0 || ligueNom.indexOf("la liga") >= 0) ligueCode = "SP1";
+      else if (pays === "italy" || ligueNom.indexOf("serie a") >= 0) ligueCode = "I1";
+      else if (pays === "germany" || ligueNom.indexOf("bundesliga") >= 0) ligueCode = "D1";
+      else if (pays === "france" || ligueNom.indexOf("ligue 1") >= 0) ligueCode = "F1";
+      
+      // Si on n'a pas trouve la ligue, on cherche dans TOUTES les ligues
+      if (!ligueCode) {
+        // On essaie de trouver l'equipe dans n'importe quelle ligue
+        for (var i = 0; i < window.CLASSEMENTS.ligues.length; i++) {
+          var l = window.CLASSEMENTS.ligues[i];
+          var trouve = l.clubs.find(function(c) {
+            var cNorm = c.club.toLowerCase().replace(/[^a-z0-9]/g, '');
+            var nNorm = nom.toLowerCase().replace(/[^a-z0-9]/g, '');
+            return cNorm === nNorm || cNorm.includes(nNorm) || nNorm.includes(cNorm);
+          });
+          if (trouve) return trouve;
+        }
+        return null;
+      }
+      
       var ligue = window.CLASSEMENTS.ligues.find(function(l) { return l.code === ligueCode; });
       if (!ligue) return null;
       
