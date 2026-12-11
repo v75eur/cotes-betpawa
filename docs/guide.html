@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide - Comment répartir sa mise ?</title>
+<link rel="stylesheet" href="style-global.css">
+<script src="anim.js"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#13a54a">
+<script src="pwa.js" defer></script>
+<style>
+  .etape { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 16px; box-shadow: var(--shadow); }
+  .etape h3 { margin: 0 0 10px; font-size: 18px; color: var(--accent); display: flex; align-items: center; gap: 8px; }
+  .etape p { margin: 0 0 10px; font-size: 14.5px; line-height: 1.5; }
+  .etape ul { margin: 0 0 10px; padding-left: 20px; font-size: 14.5px; }
+  .etape li { margin-bottom: 6px; }
+  .exemple { background: var(--card2); border-radius: 12px; padding: 12px; margin-top: 10px; border-left: 4px solid var(--accent); }
+  .exemple b { color: var(--accent); }
+  .highlight { background: var(--amber-soft); color: var(--amber); padding: 2px 6px; border-radius: 4px; font-weight: bold; }
+  .warning { background: var(--red-soft); color: var(--red); padding: 10px 12px; border-radius: 12px; margin-top: 10px; font-size: 13.5px; font-weight: 600; }
+  .btn-guide { display: block; width: 100%; margin-top: 16px; border: 0; border-radius: 12px; padding: 13px; font: inherit; font-weight: 800; font-size: 16px; background: var(--accent); color: #04210f; cursor: pointer; text-align: center; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="top">❓ Guide · Comment répartir sa mise ?</div>
+<div class="wrap">
+  <div class="bar"><nav><a href="index.html">🏠 Accueil</a><a href="matchs.html">⚽ Matchs</a><a href="classement.html">🏆 Classements</a><a href="coupon.html">🎟️ Coupon</a><a href="guide.html" class="on">❓ Guide</a><a href="installer.html" class="clignote">📲 Installer</a></nav></div>
+  
+  <h1>❓ Comment répartir sa mise ?</h1>
+  <p class="sub">Le guide complet, étape par étape, pour comprendre et utiliser la répartition de mise sur betPawa.</p>
+
+  <div class="etape">
+    <h3>1️⃣ Créer deux comptes betPawa</h3>
+    <p>Pour répartir une mise, il faut <b>deux comptes betPawa différents</b>. Si tu n'en as qu'un, tu ne peux pas répartir.</p>
+    <ul>
+      <li>Crée un premier compte sur <b>betPawa Bénin</b> (ou utilise celui que tu as déjà).</li>
+      <li>Crée un <b>deuxième compte</b> avec un autre numéro de téléphone ou un autre email.</li>
+      <li>Vérifie que les deux comptes sont bien <b>actifs et validés</b>.</li>
+    </ul>
+    <div class="exemple">
+      <b>💡 Exemple :</b> Tu as un compte principal (compte 1) et tu crées un compte secondaire (compte 2). Sur le site, tu vas mettre une partie de ta mise sur le compte 1 et l'autre sur le compte 2.
+    </div>
+  </div>
+
+  <div class="etape">
+    <h3>2️⃣ Comprendre le principe de la répartition</h3>
+    <p>La répartition consiste à <b>miser sur deux résultats différents</b> (par exemple, "Barcelone gagne" ET "Match nul") sur <b>deux comptes différents</b>. Comme ça, si l'un des deux résultats se produit, tu gagnes de l'argent. Si le troisième résultat arrive (par exemple, "Barcelone perd"), tu perds tout.</p>
+    <div class="exemple">
+      <b>💡 Exemple avec Barcelone vs Getafe :</b><br>
+      Le FC Barcelone joue contre Getafe (une équipe faible). Les cotes sont :
+      <br>• Victoire Barcelone : <b>1.20</b>
+      <br>• Match nul : <b>6.00</b>
+      <br>• Victoire Getafe : <b>15.00</b>
+      <br><br>
+      La probabilité que Barcelone gagne est <b>très forte</b>. Donc, on va miser sur <b>"Barcelone gagne" (1)</b> et sur <b>"Match nul" (X)</b>. Si Barcelone gagne ou fait match nul, on gagne. Si Getafe gagne (très improbable), on perd.
+    </div>
+  </div>
+
+  <div class="etape">
+    <h3>3️⃣ Calculer la répartition</h3>
+    <p>Le site fait le calcul pour toi. Tu dois juste :</p>
+    <ul>
+      <li>Saisir les <b>3 cotes</b> que tu vois sur betPawa (1, X, 2).</li>
+      <li>Saisir le <b>montant total</b> que tu veux miser (par exemple 1 000 F).</li>
+      <li>Le site te dit <b>combien mettre sur chaque compte</b>.</li>
+    </ul>
+    <div class="exemple">
+      <b>💡 Exemple :</b><br>
+      Tu saisis les cotes 1.20 (1), 6.00 (X), 15.00 (2) et une mise de 1 000 F.<br>
+      Le site calcule qu'il faut mettre <b>850 F sur le compte 1</b> (Barcelone gagne) et <b>150 F sur le compte 2</b> (Match nul).<br><br>
+      <b>Résultat :</b><br>
+      • Si Barcelone gagne : le compte 1 reçoit 850 × 1.20 = <b>1 020 F</b> (gain de +20 F).<br>
+      • Si match nul : le compte 2 reçoit 150 × 6.00 = <b>900 F</b> (perte de -100 F).<br>
+      • Si Getafe gagne : tu perds <b>1 000 F</b>.
+    </div>
+  </div>
+
+  <div class="etape">
+    <h3>4️⃣ Placer les paris sur betPawa</h3>
+    <p>Une fois que tu as les montants calculés :</p>
+    <ul>
+      <li>Connecte-toi sur le <b>compte 1</b> et mise le montant indiqué sur le résultat 1 (Barcelone gagne).</li>
+      <li>Connecte-toi sur le <b>compte 2</b> et mise le montant indiqué sur le résultat X (Match nul).</li>
+      <li>Vérifie que les deux paris sont bien validés.</li>
+    </ul>
+    <div class="warning">⚠️ Attention : si tu te trompes de montant ou de résultat, tu peux perdre de l'argent. Vérifie toujours avant de valider.</div>
+  </div>
+
+  <div class="etape">
+    <h3>5️⃣ Suivre le match</h3>
+    <p>Maintenant, tu n'as plus qu'à regarder le match :</p>
+    <ul>
+      <li>Si <b>Barcelone gagne</b> → tu récupères l'argent sur le compte 1.</li>
+      <li>Si <b>match nul</b> → tu récupères l'argent sur le compte 2.</li>
+      <li>Si <b>Getafe gagne</b> → tu perds tout.</li>
+    </ul>
+    <div class="exemple">
+      <b>💡 Conseil :</b> Choisis toujours un match où le favori est <b>très fort</b> (comme Barcelone contre une équipe faible) pour maximiser tes chances. Plus la cote du favori est basse, plus il est probable qu'il gagne.
+    </div>
+  </div>
+
+  <div class="etape">
+    <h3>6️⃣ Le badge "COTE SENSIBLE"</h3>
+    <p>Si tu vois le badge <b>"⚠️ COTE SENSIBLE"</b> sur un match, cela signifie que le match commence dans <b>moins de 3 heures</b>. Les cotes peuvent changer à tout moment. Vérifie toujours les cotes sur betPawa <b>juste avant de valider</b> tes paris.</p>
+  </div>
+
+  <div class="etape" style="background: var(--accent-soft); border-color: var(--accent);">
+    <h3 style="color: #04210f;">💡 En résumé</h3>
+    <p><b>La répartition de mise, c'est :</b></p>
+    <ol style="margin: 0; padding-left: 20px; font-size: 14.5px; line-height: 1.6;">
+      <li>Créer 2 comptes betPawa.</li>
+      <li>Saisir les 3 cotes (1, X, 2) sur le site.</li>
+      <li>Le site calcule combien miser sur chaque compte.</li>
+      <li>Placer les paris sur betPawa.</li>
+      <li>Regarder le match et récupérer l'argent.</li>
+    </ol>
+    <a href="matchs.html" class="btn-guide" style="margin-top: 16px;">⚽ Essayer maintenant sur un match</a>
+  </div>
+
+  <footer style="text-align: center; padding: 20px 0 100px 0; color: var(--muted); font-size: 12.5px;">
+    🔞 Réservé aux personnes de 18 ans et plus. Les paris comportent des risques. Ne misez que ce que vous pouvez perdre.
+  </footer>
+</div>
+<script src="auth.js"></script>
+<script src="notifs.js"></script>
+<script src="push.js"></script>
+<script src="bandeau.js" defer></script>
+</body>
+</html>
