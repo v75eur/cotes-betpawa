@@ -475,7 +475,83 @@ window.onerror = function(msg){ var l = document.getElementById("liste"); if (l 
     return p;
   }
 
-  function carte(m){
+  
+  function panelComparer(m) {
+    var p = el("div", "panel");
+    
+    // On cherche les infos des deux equipes dans le classement
+    function trouverEquipe(nom) {
+      if (!window.CLASSEMENTS) return null;
+      var ligueCode = { "England": "E0", "Spain": "SP1", "Italy": "I1", "Germany": "D1", "France": "F1" }[m.pays];
+      if (!ligueCode) return null;
+      var ligue = window.CLASSEMENTS.ligues.find(function(l) { return l.code === ligueCode; });
+      if (!ligue) return null;
+      var nomNorm = nom.toLowerCase().replace(/[^a-z0-9]/g, '');
+      return ligue.clubs.find(function(c) {
+        var cNorm = c.club.toLowerCase().replace(/[^a-z0-9]/g, '');
+        return cNorm.includes(nomNorm) || nomNorm.includes(cNorm);
+      });
+    }
+    
+    var e1 = trouverEquipe(m.equipe1);
+    var e2 = trouverEquipe(m.equipe2);
+    
+    if (!e1 || !e2) {
+      p.appendChild(el("p", "note", "Statistiques indisponibles pour ce match (championnat non couvert ou équipe non trouvée)."));
+      return p;
+    }
+    
+    // On crée le tableau comparatif
+    var tb = document.createElement("table");
+    tb.className = "cmp";
+    tb.style.width = "100%";
+    tb.style.borderCollapse = "collapse";
+    tb.style.fontSize = "14px";
+    
+    var lignes = [
+      ["Position", e1.rang, e2.rang],
+      ["Points", e1.pts, e2.pts],
+      ["Matchs joués", e1.j, e2.j],
+      ["Victoires", e1.v, e2.v],
+      ["Nuls", e1.n, e2.n],
+      ["Défaites", e1.d, e2.d],
+      ["Buts marqués", e1.bm, e2.bm],
+      ["Buts encaissés", e1.be, e2.be],
+      ["Différence", e1.diff, e2.diff],
+      ["Pts / match", e1.ppm, e2.ppm]
+    ];
+    
+    var thead = document.createElement("thead");
+    var hr = document.createElement("tr");
+    var th0 = document.createElement("th"); th0.textContent = ""; hr.appendChild(th0);
+    var th1 = document.createElement("th"); th1.textContent = m.equipe1; th1.style.fontSize = "12px"; hr.appendChild(th1);
+    var th2 = document.createElement("th"); th2.textContent = m.equipe2; th2.style.fontSize = "12px"; hr.appendChild(th2);
+    thead.appendChild(hr); tb.appendChild(thead);
+    
+    var tbody = document.createElement("tbody");
+    lignes.forEach(function(l) {
+      var tr = document.createElement("tr");
+      var td0 = document.createElement("td"); td0.textContent = l[0]; td0.style.color = "var(--muted)"; td0.style.fontSize = "12px"; tr.appendChild(td0);
+      
+      var val1 = l[1], val2 = l[2];
+      var td1 = document.createElement("td"); td1.textContent = val1; td1.style.textAlign = "center"; td1.style.fontWeight = "bold";
+      var td2 = document.createElement("td"); td2.textContent = val2; td2.style.textAlign = "center"; td2.style.fontWeight = "bold";
+      
+      // Mise en evidence du meilleur
+      if (typeof val1 === "number" && typeof val2 === "number") {
+        var meilleurEst1 = (l[0] === "Position" || l[0] === "Buts encaissés" || l[0] === "Défaites") ? (val1 < val2) : (val1 > val2);
+        if (meilleurEst1) { td1.style.background = "var(--accent-soft)"; td1.style.color = "var(--accent)"; td1.style.borderRadius = "6px"; }
+        else if (val1 !== val2) { td2.style.background = "var(--accent-soft)"; td2.style.color = "var(--accent)"; td2.style.borderRadius = "6px"; }
+      }
+      
+      tr.appendChild(td1); tr.appendChild(td2); tbody.appendChild(tr);
+    });
+    tb.appendChild(tbody);
+    p.appendChild(tb);
+    
+    return p;
+  }
+function carte(m){
     var c = el("article", "card");
     
     // --- CALCUL DU TEMPS RESTANT ---
@@ -540,20 +616,20 @@ window.onerror = function(msg){ var l = document.getElementById("liste"); if (l 
         Object.keys(nouvellesCotes).forEach(function(k) { cotesSaisies[k] = nouvellesCotes[k]; });
       }
     };
-    var makers = [panelMise];
-    var noms = ["Ma mise"];
-    var built = [null];
+    var makers = [panelMise, panelComparer];
+    var noms = ["Ma mise", "📊 Comparer"];
+    var built = [null, null];
     var tabs = el("div", "tabs"), zone = el("div");
     var boutons = [];
     function montrer(i){
       if (!built[i]) { built[i] = makers[i](m); zone.appendChild(built[i]); }
-      for (var j = 0; j < 1; j++){
+      for (var j = 0; j < 2; j++){
         boutons[j].classList.toggle("on", j === i);
         if (built[j]) built[j].classList.toggle("on", j === i);
       }
     }
     noms.forEach(function(nom, i){
-      var b = el("button", "", nom);
+      var b = el("button", i === 0 ? "on" : "", nom);
       b.onclick = function(){ montrer(i); };
       boutons.push(b);
       tabs.appendChild(b);
